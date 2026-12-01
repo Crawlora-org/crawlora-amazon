@@ -1,6 +1,6 @@
 {
   "name": "crawlora/amazon",
-  "description": "Crawlora Amazon API client with 5 endpoints for product search, suggestions, product details, and chart/category discovery",
+  "description": "PHP client for Crawlora's hosted Amazon API. Access product search, suggestions, product details, and chart/category discovery.",
   "keywords": [
     "crawlora",
     "api-client",
@@ -39,6 +39,6 @@
   "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=amazon-php-homepage",
   "support": {
     "source": "https://github.com/Crawlora-org/crawlora-amazon",
-    "docs": "https://crawlora.net/docs?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=amazon-php-api-docs"
+    "docs": "https://github.com/Crawlora-org/crawlora-amazon/blob/main/php/README.md"
   }
 }
