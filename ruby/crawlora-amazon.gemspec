@@ -4,7 +4,7 @@ Gem::Specification.new do |spec|
   spec.name = "crawlora-amazon"
   spec.version = Crawlora::Amazon::VERSION
   spec.summary = "Amazon API client for Crawlora (5 endpoints)"
-  spec.description = "Ruby client for Crawlora's hosted Amazon API. Covers product search, suggestions, product details, and chart/category discovery across 5 endpoints."
+  spec.description = "Ruby client for Crawlora's hosted Amazon API. Access product search, suggestions, product details, and chart/category discovery. Requires a Crawlora API key."
   spec.authors = ["Crawlora"]
   spec.license = "MIT"
   spec.required_ruby_version = ">= 2.6"
