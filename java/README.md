@@ -1,6 +1,6 @@
 # Crawlora Amazon API client for Java
 
-The official Java client for Crawlora's hosted Amazon API. It exposes 5 endpoints covering product search, suggestions, product details, and chart/category discovery. Requests use your `x-api-key`; the client does not connect to the upstream site directly.
+The official Java client for Crawlora's hosted Amazon API. It exposes 11 endpoints covering product search and filters, suggestions, departments, product details and offers, charts and categories, deals, seller profiles, and seller feedback. Requests use your `x-api-key`; the client does not connect to the upstream site directly.
 
 [Try in Playground](https://crawlora.net/playground?utm_source=maven-central&utm_medium=referral&utm_campaign=platform-clients&utm_content=amazon-java-playground) · [Sign up](https://crawlora.net/signup?utm_source=maven-central&utm_medium=referral&utm_campaign=platform-clients&utm_content=amazon-java-signup) · [Get an API key](https://crawlora.net/app/api-keys?utm_source=maven-central&utm_medium=referral&utm_campaign=platform-clients&utm_content=amazon-java-api-keys) · [Pricing](https://crawlora.net/pricing?utm_source=maven-central&utm_medium=referral&utm_campaign=platform-clients&utm_content=amazon-java-pricing)
 
@@ -10,7 +10,7 @@ The official Java client for Crawlora's hosted Amazon API. It exposes 5 endpoint
 <dependency>
   <groupId>net.crawlora</groupId>
   <artifactId>crawlora-amazon</artifactId>
-  <version>0.1.3</version>
+  <version>0.2.0</version>
 </dependency>
 ```
 
@@ -41,8 +41,14 @@ Browse every route included in this Java package. The [endpoint reference](https
 | --- | --- | --- | --- |
 | `GET` | `/amazon/charts` | `amazon-charts` | Amazon product charts |
 | `GET` | `/amazon/charts/categories` | `amazon-charts-categories` | Amazon chart categories |
+| `GET` | `/amazon/deals` | `amazon-deals` | List Amazon deals |
 | `GET` | `/amazon/product/{asin}` | `amazon-product` | Retrieve Amazon product details |
+| `GET` | `/amazon/product/{asin}/offers` | `amazon-product-offers` | List Amazon product offers |
 | `GET` | `/amazon/search` | `amazon-search` | Search Amazon products |
+| `GET` | `/amazon/search/departments` | `amazon-search-departments` | List Amazon search departments |
+| `GET` | `/amazon/search/filters` | `amazon-search-filters` | List Amazon search filters |
+| `GET` | `/amazon/seller/{seller_id}` | `amazon-seller` | Retrieve an Amazon seller profile |
+| `GET` | `/amazon/seller/{seller_id}/feedback` | `amazon-seller-feedback` | List Amazon seller feedback |
 | `GET` | `/amazon/suggest/{keyword}` | `amazon-suggest` | Retrieve Amazon search suggestions |
 
 ## Links

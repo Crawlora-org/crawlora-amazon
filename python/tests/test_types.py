@@ -11,38 +11,38 @@ import crawlora_amazon as client_package
 TYPECHECK_SOURCE = '''
 from typing_extensions import assert_type
 from crawlora_amazon import AsyncClient, AsyncAmazonClient, Client, AmazonClient
-from crawlora_amazon.platform import AmazonSearchResponse
+from crawlora_amazon.platform import AmazonSuggestResponse
 
 def check_sync() -> None:
     named: AmazonClient = Client(api_key="key")
     with Client(api_key="key") as client:
-        assert_type(client.search(k='test value', s='test value'), AmazonSearchResponse)
-        assert_type(client.search(_response_type='text', k='test value', s='test value'), str)
-        assert_type(client.search(_response_type='stream', k='test value', s='test value').read(), bytes)
-        assert_type(client.request('amazon-search', {'k': 'test value', 's': 'test value'}), AmazonSearchResponse)
-        assert_type(client.amazon.search(k='test value', s='test value'), AmazonSearchResponse)
-        assert_type(client.amazon.search(_response_type='text', k='test value', s='test value'), str)
-        assert_type(client.amazon.search(_response_type='stream', k='test value', s='test value').read(), bytes)
+        assert_type(client.suggest(department='test value', keyword='test value'), AmazonSuggestResponse)
+        assert_type(client.suggest(_response_type='text', department='test value', keyword='test value'), str)
+        assert_type(client.suggest(_response_type='stream', department='test value', keyword='test value').read(), bytes)
+        assert_type(client.request('amazon-suggest', {'department': 'test value', 'keyword': 'test value'}), AmazonSuggestResponse)
+        assert_type(client.amazon.suggest(department='test value', keyword='test value'), AmazonSuggestResponse)
+        assert_type(client.amazon.suggest(_response_type='text', department='test value', keyword='test value'), str)
+        assert_type(client.amazon.suggest(_response_type='stream', department='test value', keyword='test value').read(), bytes)
 
 
 
 async def check_async() -> None:
     named: AsyncAmazonClient = AsyncClient(api_key="key")
     async with AsyncClient(api_key="key") as client:
-        assert_type(await client.search(k='test value', s='test value'), AmazonSearchResponse)
-        assert_type(await client.search(_response_type='text', k='test value', s='test value'), str)
-        assert_type((await client.search(_response_type='stream', k='test value', s='test value')).read(), bytes)
-        assert_type(await client.amazon.search(k='test value', s='test value'), AmazonSearchResponse)
-        assert_type(await client.amazon.search(_response_type='text', k='test value', s='test value'), str)
-        assert_type((await client.amazon.search(_response_type='stream', k='test value', s='test value')).read(), bytes)
+        assert_type(await client.suggest(department='test value', keyword='test value'), AmazonSuggestResponse)
+        assert_type(await client.suggest(_response_type='text', department='test value', keyword='test value'), str)
+        assert_type((await client.suggest(_response_type='stream', department='test value', keyword='test value')).read(), bytes)
+        assert_type(await client.amazon.suggest(department='test value', keyword='test value'), AmazonSuggestResponse)
+        assert_type(await client.amazon.suggest(_response_type='text', department='test value', keyword='test value'), str)
+        assert_type((await client.amazon.suggest(_response_type='stream', department='test value', keyword='test value')).read(), bytes)
 
 
 '''
 
 NEGATIVE_SOURCE = '''
 from crawlora_amazon import Client
-Client().search(k=123, s='test value')
-Client().search()
+Client().suggest(department='test value', keyword=123)
+Client().suggest()
 '''
 
 
@@ -82,7 +82,7 @@ class PublicTypingTests(unittest.TestCase):
                 "--strict", "--python-version=3.10", "--no-incremental", "--follow-imports=silent", str(source_path),
             ])
         self.assertNotEqual(status, 0, stdout + stderr)
-        self.assertIn("k", stdout + stderr)
+        self.assertIn("keyword", stdout + stderr)
 
 
 if __name__ == "__main__":

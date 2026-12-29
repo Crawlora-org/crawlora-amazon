@@ -4,6 +4,16 @@ use serde_json::Value;
 use std::collections::BTreeMap;
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct ModelAmazonBestSellersRank {
+    #[serde(rename = "category", default, skip_serializing_if = "Option::is_none")]
+    pub category: Option<String>,
+    #[serde(rename = "rank", default, skip_serializing_if = "Option::is_none")]
+    pub rank: Option<i64>,
+    #[serde(flatten)]
+    pub additional: BTreeMap<String, Value>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelAmazonChartCategoriesResponse {
     #[serde(
         rename = "categories",
@@ -81,6 +91,8 @@ pub struct ModelAmazonChartResponse {
     pub category_name: Option<String>,
     #[serde(rename = "chart", default, skip_serializing_if = "Option::is_none")]
     pub chart: Option<String>,
+    #[serde(rename = "currency", default, skip_serializing_if = "Option::is_none")]
+    pub currency: Option<String>,
     #[serde(
         rename = "department",
         default,
@@ -110,6 +122,268 @@ pub struct ModelAmazonChartResponse {
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct ModelAmazonDeal {
+    #[serde(rename = "asin", default, skip_serializing_if = "Option::is_none")]
+    pub asin: Option<String>,
+    #[serde(rename = "badge", default, skip_serializing_if = "Option::is_none")]
+    pub badge: Option<String>,
+    #[serde(rename = "brand", default, skip_serializing_if = "Option::is_none")]
+    pub brand: Option<String>,
+    #[serde(rename = "brand_id", default, skip_serializing_if = "Option::is_none")]
+    pub brand_id: Option<String>,
+    #[serde(
+        rename = "deal_state",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub deal_state: Option<String>,
+    #[serde(rename = "deal_type", default, skip_serializing_if = "Option::is_none")]
+    pub deal_type: Option<String>,
+    #[serde(
+        rename = "department_ids",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub department_ids: Option<Vec<String>>,
+    #[serde(
+        rename = "discount_percent",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub discount_percent: Option<i64>,
+    #[serde(rename = "image", default, skip_serializing_if = "Option::is_none")]
+    pub image: Option<String>,
+    #[serde(rename = "link", default, skip_serializing_if = "Option::is_none")]
+    pub link: Option<String>,
+    #[serde(
+        rename = "list_price",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub list_price: Option<f64>,
+    #[serde(
+        rename = "list_price_label",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub list_price_label: Option<String>,
+    #[serde(
+        rename = "percent_claimed",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub percent_claimed: Option<f64>,
+    #[serde(rename = "price", default, skip_serializing_if = "Option::is_none")]
+    pub price: Option<f64>,
+    #[serde(
+        rename = "product_type",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub product_type: Option<String>,
+    #[serde(rename = "rating", default, skip_serializing_if = "Option::is_none")]
+    pub rating: Option<f64>,
+    #[serde(
+        rename = "review_count",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub review_count: Option<i64>,
+    #[serde(rename = "title", default, skip_serializing_if = "Option::is_none")]
+    pub title: Option<String>,
+    #[serde(
+        rename = "unit_price",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub unit_price: Option<String>,
+    #[serde(flatten)]
+    pub additional: BTreeMap<String, Value>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct ModelAmazonDealFilterOption {
+    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(
+        rename = "is_selected",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_selected: Option<bool>,
+    #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(flatten)]
+    pub additional: BTreeMap<String, Value>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct ModelAmazonDealFilters {
+    #[serde(rename = "brands", default, skip_serializing_if = "Option::is_none")]
+    pub brands: Option<Vec<ModelAmazonDealFilterOption>>,
+    #[serde(
+        rename = "departments",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub departments: Option<Vec<ModelAmazonDealFilterOption>>,
+    #[serde(
+        rename = "discount_range",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub discount_range: Option<ModelAmazonPriceRange>,
+    #[serde(
+        rename = "price_range",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub price_range: Option<ModelAmazonPriceRange>,
+    #[serde(flatten)]
+    pub additional: BTreeMap<String, Value>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct ModelAmazonDealsPage {
+    #[serde(rename = "currency", default, skip_serializing_if = "Option::is_none")]
+    pub currency: Option<String>,
+    #[serde(rename = "filters", default, skip_serializing_if = "Option::is_none")]
+    pub filters: Option<ModelAmazonDealFilters>,
+    #[serde(
+        rename = "has_next_page",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub has_next_page: Option<bool>,
+    #[serde(rename = "items", default, skip_serializing_if = "Option::is_none")]
+    pub items: Option<Vec<ModelAmazonDeal>>,
+    #[serde(rename = "page", default, skip_serializing_if = "Option::is_none")]
+    pub page: Option<i64>,
+    #[serde(flatten)]
+    pub additional: BTreeMap<String, Value>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct ModelAmazonOffer {
+    #[serde(rename = "condition", default, skip_serializing_if = "Option::is_none")]
+    pub condition: Option<String>,
+    #[serde(
+        rename = "condition_note",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub condition_note: Option<String>,
+    #[serde(rename = "delivery", default, skip_serializing_if = "Option::is_none")]
+    pub delivery: Option<Vec<ModelAmazonOfferDelivery>>,
+    #[serde(
+        rename = "list_price",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub list_price: Option<f64>,
+    #[serde(rename = "price", default, skip_serializing_if = "Option::is_none")]
+    pub price: Option<f64>,
+    #[serde(rename = "seller_id", default, skip_serializing_if = "Option::is_none")]
+    pub seller_id: Option<String>,
+    #[serde(
+        rename = "seller_name",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub seller_name: Option<String>,
+    #[serde(
+        rename = "seller_positive_percent",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub seller_positive_percent: Option<i64>,
+    #[serde(
+        rename = "seller_rating",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub seller_rating: Option<f64>,
+    #[serde(
+        rename = "seller_rating_count",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub seller_rating_count: Option<i64>,
+    #[serde(
+        rename = "ships_from",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ships_from: Option<String>,
+    #[serde(flatten)]
+    pub additional: BTreeMap<String, Value>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct ModelAmazonOfferDelivery {
+    #[serde(rename = "price", default, skip_serializing_if = "Option::is_none")]
+    pub price: Option<f64>,
+    #[serde(rename = "text", default, skip_serializing_if = "Option::is_none")]
+    pub text: Option<String>,
+    #[serde(rename = "time", default, skip_serializing_if = "Option::is_none")]
+    pub time: Option<String>,
+    #[serde(flatten)]
+    pub additional: BTreeMap<String, Value>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct ModelAmazonOfferList {
+    #[serde(rename = "asin", default, skip_serializing_if = "Option::is_none")]
+    pub asin: Option<String>,
+    #[serde(rename = "currency", default, skip_serializing_if = "Option::is_none")]
+    pub currency: Option<String>,
+    #[serde(
+        rename = "featured_offer",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub featured_offer: Option<ModelAmazonOffer>,
+    #[serde(
+        rename = "has_next_page",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub has_next_page: Option<bool>,
+    #[serde(rename = "offers", default, skip_serializing_if = "Option::is_none")]
+    pub offers: Option<Vec<ModelAmazonOffer>>,
+    #[serde(rename = "page", default, skip_serializing_if = "Option::is_none")]
+    pub page: Option<i64>,
+    #[serde(rename = "rating", default, skip_serializing_if = "Option::is_none")]
+    pub rating: Option<f64>,
+    #[serde(
+        rename = "review_count",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub review_count: Option<i64>,
+    #[serde(rename = "title", default, skip_serializing_if = "Option::is_none")]
+    pub title: Option<String>,
+    #[serde(
+        rename = "total_offers",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub total_offers: Option<i64>,
+    #[serde(flatten)]
+    pub additional: BTreeMap<String, Value>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct ModelAmazonPriceRange {
+    #[serde(rename = "max", default, skip_serializing_if = "Option::is_none")]
+    pub max: Option<f64>,
+    #[serde(rename = "min", default, skip_serializing_if = "Option::is_none")]
+    pub min: Option<f64>,
+    #[serde(flatten)]
+    pub additional: BTreeMap<String, Value>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelAmazonProduct {
     #[serde(rename = "about", default, skip_serializing_if = "Option::is_none")]
     pub about: Option<String>,
@@ -121,6 +395,20 @@ pub struct ModelAmazonProduct {
         skip_serializing_if = "Option::is_none"
     )]
     pub availability: Option<bool>,
+    #[serde(
+        rename = "availability_text",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub availability_text: Option<String>,
+    #[serde(rename = "badges", default, skip_serializing_if = "Option::is_none")]
+    pub badges: Option<Vec<String>>,
+    #[serde(
+        rename = "best_sellers_ranks",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub best_sellers_ranks: Option<Vec<ModelAmazonBestSellersRank>>,
     #[serde(
         rename = "brand_link",
         default,
@@ -134,17 +422,35 @@ pub struct ModelAmazonProduct {
     )]
     pub brand_name: Option<String>,
     #[serde(
+        rename = "categories",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub categories: Option<Vec<ModelAmazonProductCategory>>,
+    #[serde(
+        rename = "contributors",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub contributors: Option<Vec<ModelAmazonProductContributor>>,
+    #[serde(rename = "currency", default, skip_serializing_if = "Option::is_none")]
+    pub currency: Option<String>,
+    #[serde(
         rename = "customers_say",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub customers_say: Option<String>,
+    #[serde(rename = "delivery", default, skip_serializing_if = "Option::is_none")]
+    pub delivery: Option<String>,
     #[serde(
         rename = "description",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub description: Option<String>,
+    #[serde(rename = "format", default, skip_serializing_if = "Option::is_none")]
+    pub format: Option<String>,
     #[serde(rename = "images", default, skip_serializing_if = "Option::is_none")]
     pub images: Option<Vec<String>>,
     #[serde(
@@ -162,21 +468,57 @@ pub struct ModelAmazonProduct {
     #[serde(rename = "link", default, skip_serializing_if = "Option::is_none")]
     pub link: Option<String>,
     #[serde(
+        rename = "list_price",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub list_price: Option<f64>,
+    #[serde(
         rename = "low_confidence",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub low_confidence: Option<bool>,
     #[serde(
+        rename = "marketplace",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub marketplace: Option<String>,
+    #[serde(
         rename = "number_of_bought_in_last_month",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub number_of_bought_in_last_month: Option<i64>,
+    #[serde(
+        rename = "other_offers_count",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub other_offers_count: Option<i64>,
+    #[serde(
+        rename = "other_offers_from_price",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub other_offers_from_price: Option<f64>,
     #[serde(rename = "overview", default, skip_serializing_if = "Option::is_none")]
     pub overview: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(
+        rename = "parent_asin",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub parent_asin: Option<String>,
     #[serde(rename = "price", default, skip_serializing_if = "Option::is_none")]
     pub price: Option<f64>,
+    #[serde(
+        rename = "product_details",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub product_details: Option<std::collections::BTreeMap<String, String>>,
     #[serde(rename = "rating", default, skip_serializing_if = "Option::is_none")]
     pub rating: Option<f64>,
     #[serde(
@@ -205,6 +547,8 @@ pub struct ModelAmazonProduct {
     pub review_insights: Option<Vec<ModelAmazonReviewInsight>>,
     #[serde(rename = "reviews", default, skip_serializing_if = "Option::is_none")]
     pub reviews: Option<Vec<ModelAmazonReview>>,
+    #[serde(rename = "seller_id", default, skip_serializing_if = "Option::is_none")]
+    pub seller_id: Option<String>,
     #[serde(
         rename = "seller_link",
         default,
@@ -217,8 +561,52 @@ pub struct ModelAmazonProduct {
         skip_serializing_if = "Option::is_none"
     )]
     pub seller_name: Option<String>,
+    #[serde(
+        rename = "ships_from",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ships_from: Option<String>,
     #[serde(rename = "title", default, skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
+    #[serde(rename = "variants", default, skip_serializing_if = "Option::is_none")]
+    pub variants: Option<Vec<ModelAmazonProductVariant>>,
+    #[serde(flatten)]
+    pub additional: BTreeMap<String, Value>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct ModelAmazonProductCategory {
+    #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "node", default, skip_serializing_if = "Option::is_none")]
+    pub node: Option<String>,
+    #[serde(flatten)]
+    pub additional: BTreeMap<String, Value>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct ModelAmazonProductContributor {
+    #[serde(rename = "link", default, skip_serializing_if = "Option::is_none")]
+    pub link: Option<String>,
+    #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "role", default, skip_serializing_if = "Option::is_none")]
+    pub role: Option<String>,
+    #[serde(flatten)]
+    pub additional: BTreeMap<String, Value>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct ModelAmazonProductVariant {
+    #[serde(rename = "asin", default, skip_serializing_if = "Option::is_none")]
+    pub asin: Option<String>,
+    #[serde(
+        rename = "attributes",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub attributes: Option<std::collections::BTreeMap<String, String>>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
 }
@@ -294,9 +682,113 @@ pub struct ModelAmazonReviewInsight {
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct ModelAmazonSearchCategory {
+    #[serde(
+        rename = "is_current",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_current: Option<bool>,
+    #[serde(rename = "level", default, skip_serializing_if = "Option::is_none")]
+    pub level: Option<i64>,
+    #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "node", default, skip_serializing_if = "Option::is_none")]
+    pub node: Option<String>,
+    #[serde(flatten)]
+    pub additional: BTreeMap<String, Value>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct ModelAmazonSearchDepartment {
+    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(flatten)]
+    pub additional: BTreeMap<String, Value>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct ModelAmazonSearchFilterGroup {
+    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "options", default, skip_serializing_if = "Option::is_none")]
+    pub options: Option<Vec<ModelAmazonSearchFilterOption>>,
+    #[serde(flatten)]
+    pub additional: BTreeMap<String, Value>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct ModelAmazonSearchFilterOption {
+    #[serde(
+        rename = "is_selected",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_selected: Option<bool>,
+    #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(
+        rename = "refinement",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub refinement: Option<String>,
+    #[serde(flatten)]
+    pub additional: BTreeMap<String, Value>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct ModelAmazonSearchFilters {
+    #[serde(
+        rename = "categories",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub categories: Option<Vec<ModelAmazonSearchCategory>>,
+    #[serde(rename = "currency", default, skip_serializing_if = "Option::is_none")]
+    pub currency: Option<String>,
+    #[serde(rename = "filters", default, skip_serializing_if = "Option::is_none")]
+    pub filters: Option<Vec<ModelAmazonSearchFilterGroup>>,
+    #[serde(
+        rename = "price_range",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub price_range: Option<ModelAmazonPriceRange>,
+    #[serde(rename = "sorts", default, skip_serializing_if = "Option::is_none")]
+    pub sorts: Option<Vec<ModelAmazonSearchSortOption>>,
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub source_url: Option<String>,
+    #[serde(
+        rename = "total_results",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub total_results: Option<i64>,
+    #[serde(flatten)]
+    pub additional: BTreeMap<String, Value>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelAmazonSearchResponseItem {
     #[serde(rename = "asin", default, skip_serializing_if = "Option::is_none")]
     pub asin: Option<String>,
+    #[serde(rename = "badges", default, skip_serializing_if = "Option::is_none")]
+    pub badges: Option<Vec<String>>,
+    #[serde(rename = "coupon", default, skip_serializing_if = "Option::is_none")]
+    pub coupon: Option<String>,
+    #[serde(rename = "currency", default, skip_serializing_if = "Option::is_none")]
+    pub currency: Option<String>,
+    #[serde(rename = "delivery", default, skip_serializing_if = "Option::is_none")]
+    pub delivery: Option<String>,
     #[serde(rename = "image", default, skip_serializing_if = "Option::is_none")]
     pub image: Option<String>,
     #[serde(
@@ -343,6 +835,200 @@ pub struct ModelAmazonSearchResponseItem {
     pub review_count: Option<i64>,
     #[serde(rename = "title", default, skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
+    #[serde(
+        rename = "unit_price",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub unit_price: Option<String>,
+    #[serde(flatten)]
+    pub additional: BTreeMap<String, Value>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct ModelAmazonSearchSortOption {
+    #[serde(
+        rename = "is_selected",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_selected: Option<bool>,
+    #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
+    pub value: Option<String>,
+    #[serde(flatten)]
+    pub additional: BTreeMap<String, Value>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct ModelAmazonSeller {
+    #[serde(rename = "about", default, skip_serializing_if = "Option::is_none")]
+    pub about: Option<String>,
+    #[serde(
+        rename = "business_address",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub business_address: Option<Vec<String>>,
+    #[serde(
+        rename = "business_details",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub business_details: Option<std::collections::BTreeMap<String, String>>,
+    #[serde(
+        rename = "business_name",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub business_name: Option<String>,
+    #[serde(rename = "link", default, skip_serializing_if = "Option::is_none")]
+    pub link: Option<String>,
+    #[serde(rename = "logo", default, skip_serializing_if = "Option::is_none")]
+    pub logo: Option<String>,
+    #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(rename = "phone", default, skip_serializing_if = "Option::is_none")]
+    pub phone: Option<String>,
+    #[serde(
+        rename = "positive_percent",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub positive_percent: Option<i64>,
+    #[serde(rename = "rating", default, skip_serializing_if = "Option::is_none")]
+    pub rating: Option<f64>,
+    #[serde(rename = "ratings", default, skip_serializing_if = "Option::is_none")]
+    pub ratings: Option<ModelAmazonSellerRatings>,
+    #[serde(
+        rename = "return_policy",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub return_policy: Option<String>,
+    #[serde(rename = "seller_id", default, skip_serializing_if = "Option::is_none")]
+    pub seller_id: Option<String>,
+    #[serde(
+        rename = "shipping_policy",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub shipping_policy: Option<String>,
+    #[serde(
+        rename = "storefront_link",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub storefront_link: Option<String>,
+    #[serde(flatten)]
+    pub additional: BTreeMap<String, Value>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct ModelAmazonSellerFeedback {
+    #[serde(
+        rename = "has_next_page",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub has_next_page: Option<bool>,
+    #[serde(rename = "items", default, skip_serializing_if = "Option::is_none")]
+    pub items: Option<Vec<ModelAmazonSellerFeedbackItem>>,
+    #[serde(rename = "page", default, skip_serializing_if = "Option::is_none")]
+    pub page: Option<i64>,
+    #[serde(rename = "period", default, skip_serializing_if = "Option::is_none")]
+    pub period: Option<String>,
+    #[serde(rename = "rating", default, skip_serializing_if = "Option::is_none")]
+    pub rating: Option<String>,
+    #[serde(rename = "seller_id", default, skip_serializing_if = "Option::is_none")]
+    pub seller_id: Option<String>,
+    #[serde(flatten)]
+    pub additional: BTreeMap<String, Value>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct ModelAmazonSellerFeedbackItem {
+    #[serde(rename = "content", default, skip_serializing_if = "Option::is_none")]
+    pub content: Option<String>,
+    #[serde(rename = "date", default, skip_serializing_if = "Option::is_none")]
+    pub date: Option<String>,
+    #[serde(
+        rename = "is_suppressed",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_suppressed: Option<bool>,
+    #[serde(rename = "rating", default, skip_serializing_if = "Option::is_none")]
+    pub rating: Option<i64>,
+    #[serde(
+        rename = "seller_reply",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub seller_reply: Option<String>,
+    #[serde(
+        rename = "seller_reply_date",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub seller_reply_date: Option<String>,
+    #[serde(
+        rename = "suppress_reason",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub suppress_reason: Option<String>,
+    #[serde(
+        rename = "user_avatar",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub user_avatar: Option<String>,
+    #[serde(rename = "user_link", default, skip_serializing_if = "Option::is_none")]
+    pub user_link: Option<String>,
+    #[serde(rename = "user_name", default, skip_serializing_if = "Option::is_none")]
+    pub user_name: Option<String>,
+    #[serde(flatten)]
+    pub additional: BTreeMap<String, Value>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct ModelAmazonSellerRatingPeriod {
+    #[serde(rename = "count", default, skip_serializing_if = "Option::is_none")]
+    pub count: Option<i64>,
+    #[serde(
+        rename = "count_by_star",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub count_by_star: Option<std::collections::BTreeMap<String, i64>>,
+    #[serde(
+        rename = "count_with_text",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub count_with_text: Option<i64>,
+    #[serde(
+        rename = "percent_by_star",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub percent_by_star: Option<std::collections::BTreeMap<String, i64>>,
+    #[serde(flatten)]
+    pub additional: BTreeMap<String, Value>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct ModelAmazonSellerRatings {
+    #[serde(rename = "30d", default, skip_serializing_if = "Option::is_none")]
+    pub n_30d: Option<ModelAmazonSellerRatingPeriod>,
+    #[serde(rename = "365d", default, skip_serializing_if = "Option::is_none")]
+    pub n_365d: Option<ModelAmazonSellerRatingPeriod>,
+    #[serde(rename = "90d", default, skip_serializing_if = "Option::is_none")]
+    pub n_90d: Option<ModelAmazonSellerRatingPeriod>,
+    #[serde(rename = "lifetime", default, skip_serializing_if = "Option::is_none")]
+    pub lifetime: Option<ModelAmazonSellerRatingPeriod>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
 }
@@ -372,6 +1058,30 @@ pub struct ModelAmazonChartsResponseDoc {
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct ModelAmazonDealsResponseDoc {
+    #[serde(rename = "code", default, skip_serializing_if = "Option::is_none")]
+    pub code: Option<i64>,
+    #[serde(rename = "data", default, skip_serializing_if = "Option::is_none")]
+    pub data: Option<ModelAmazonDealsPage>,
+    #[serde(rename = "msg", default, skip_serializing_if = "Option::is_none")]
+    pub msg: Option<String>,
+    #[serde(flatten)]
+    pub additional: BTreeMap<String, Value>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct ModelAmazonProductOffersResponseDoc {
+    #[serde(rename = "code", default, skip_serializing_if = "Option::is_none")]
+    pub code: Option<i64>,
+    #[serde(rename = "data", default, skip_serializing_if = "Option::is_none")]
+    pub data: Option<ModelAmazonOfferList>,
+    #[serde(rename = "msg", default, skip_serializing_if = "Option::is_none")]
+    pub msg: Option<String>,
+    #[serde(flatten)]
+    pub additional: BTreeMap<String, Value>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelAmazonProductResponseDoc {
     #[serde(rename = "code", default, skip_serializing_if = "Option::is_none")]
     pub code: Option<i64>,
@@ -384,11 +1094,59 @@ pub struct ModelAmazonProductResponseDoc {
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct ModelAmazonSearchDepartmentsResponseDoc {
+    #[serde(rename = "code", default, skip_serializing_if = "Option::is_none")]
+    pub code: Option<i64>,
+    #[serde(rename = "data", default, skip_serializing_if = "Option::is_none")]
+    pub data: Option<Vec<ModelAmazonSearchDepartment>>,
+    #[serde(rename = "msg", default, skip_serializing_if = "Option::is_none")]
+    pub msg: Option<String>,
+    #[serde(flatten)]
+    pub additional: BTreeMap<String, Value>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct ModelAmazonSearchFiltersResponseDoc {
+    #[serde(rename = "code", default, skip_serializing_if = "Option::is_none")]
+    pub code: Option<i64>,
+    #[serde(rename = "data", default, skip_serializing_if = "Option::is_none")]
+    pub data: Option<ModelAmazonSearchFilters>,
+    #[serde(rename = "msg", default, skip_serializing_if = "Option::is_none")]
+    pub msg: Option<String>,
+    #[serde(flatten)]
+    pub additional: BTreeMap<String, Value>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelAmazonSearchResponseDoc {
     #[serde(rename = "code", default, skip_serializing_if = "Option::is_none")]
     pub code: Option<i64>,
     #[serde(rename = "data", default, skip_serializing_if = "Option::is_none")]
     pub data: Option<Vec<ModelAmazonSearchResponseItem>>,
+    #[serde(rename = "msg", default, skip_serializing_if = "Option::is_none")]
+    pub msg: Option<String>,
+    #[serde(flatten)]
+    pub additional: BTreeMap<String, Value>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct ModelAmazonSellerFeedbackResponseDoc {
+    #[serde(rename = "code", default, skip_serializing_if = "Option::is_none")]
+    pub code: Option<i64>,
+    #[serde(rename = "data", default, skip_serializing_if = "Option::is_none")]
+    pub data: Option<ModelAmazonSellerFeedback>,
+    #[serde(rename = "msg", default, skip_serializing_if = "Option::is_none")]
+    pub msg: Option<String>,
+    #[serde(flatten)]
+    pub additional: BTreeMap<String, Value>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct ModelAmazonSellerResponseDoc {
+    #[serde(rename = "code", default, skip_serializing_if = "Option::is_none")]
+    pub code: Option<i64>,
+    #[serde(rename = "data", default, skip_serializing_if = "Option::is_none")]
+    pub data: Option<ModelAmazonSeller>,
     #[serde(rename = "msg", default, skip_serializing_if = "Option::is_none")]
     pub msg: Option<String>,
     #[serde(flatten)]
@@ -413,8 +1171,16 @@ pub struct ModelAppResponse {
     pub code: Option<i64>,
     #[serde(rename = "data", default, skip_serializing_if = "Option::is_none")]
     pub data: Option<serde_json::Value>,
+    #[serde(
+        rename = "error_code",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub error_code: Option<String>,
     #[serde(rename = "msg", default, skip_serializing_if = "Option::is_none")]
     pub msg: Option<serde_json::Value>,
+    #[serde(rename = "retryable", default, skip_serializing_if = "Option::is_none")]
+    pub retryable: Option<bool>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
 }

@@ -13,29 +13,29 @@ $client = new Crawlora\Amazon\Client(
     baseUrl: 'https://api.example.test/api/v1',
     transport: $transport,
 );
-$result = $client->request("amazon-search", ['k' => 'sample']);
+$result = $client->request("amazon-search", []);
 if ($result !== ['ok' => true]) {
     throw new RuntimeException('Expected the mocked JSON response.');
 }
-if (count($calls) !== 1 || !str_contains($calls[0][0], '/amazon/')) {
+if (count($calls) !== 1 || !str_starts_with($calls[0][0], 'https://api.example.test/api/v1/amazon/search')) {
     throw new RuntimeException('The generated operation did not use the platform API path.');
 }
 if (!in_array('x-api-key: test-key', $calls[0][1], true)) {
     throw new RuntimeException('The API key header was not sent.');
 }
-if ($client->operationCount() !== 5) {
+if ($client->operationCount() !== 11) {
     throw new RuntimeException('The operation count did not match the generated contract.');
 }
 $defaultClient = new Crawlora\Amazon\Client(
     apiKey: 'test-key',
     transport: function ($url) {
-        if (!str_starts_with($url, 'https://api.crawlora.net/api/v1/amazon/')) {
+        if (!str_starts_with($url, 'https://api.crawlora.net/api/v1/amazon/search')) {
             throw new RuntimeException('The default API base URL did not include /api/v1.');
         }
         return ['status' => 200, 'content_type' => 'application/json', 'body' => '{"ok":true}'];
     },
 );
-$defaultClient->request("amazon-search", ['k' => 'sample']);
+$defaultClient->request("amazon-search", []);
 try {
     $client->request('unlisted-operation');
     throw new RuntimeException('An unlisted operation was accepted.');

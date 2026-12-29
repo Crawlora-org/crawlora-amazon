@@ -7,6 +7,52 @@ import json
 from collections.abc import Iterator
 
 PLATFORMS = {
+    "costco": ("Costco", "CostcoClient"),
+    "ikea": ("IKEA", "IKEAClient"),
+    "vinted": ("Vinted", "VintedClient"),
+    "epicgames": ("Epic Games Store", "EpicGamesClient"),
+    "mercari": ("Mercari", "MercariClient"),
+    "shop-app": ("Shop.app", "ShopAppClient"),
+    "kroger": ("Kroger", "KrogerClient"),
+    "firstdibs": ("1stDibs", "FirstDibsClient"),
+    "aliexpress": ("AliExpress", "AliExpressClient"),
+    "shopify": ("Shopify", "ShopifyClient"),
+    "etsy": ("Etsy", "EtsyClient"),
+    "shopee": ("Shopee", "ShopeeClient"),
+    "shein": ("SHEIN", "SheinClient"),
+    "craigslist": ("Craigslist", "CraigslistClient"),
+    "levelsfyi": ("Levels.fyi", "LevelsFyiClient"),
+    "sec": ("SEC EDGAR", "SecClient"),
+    "trustpilot": ("Trustpilot", "TrustpilotClient"),
+    "producthunt": ("Product Hunt", "ProductHuntClient"),
+    "bluesky": ("Bluesky", "BlueskyClient"),
+    "serebii": ("Serebii", "SerebiiClient"),
+    "psa": ("PSA", "PSAClient"),
+    "pokedata": ("PokeData", "PokeDataClient"),
+    "mtggoldfish": ("MTGGoldfish", "MTGGoldfishClient"),
+    "openf1": ("OpenF1", "OpenF1Client"),
+    "nascar": ("NASCAR", "NASCARClient"),
+    "spothero": ("SpotHero", "SpotHeroClient"),
+    "hemmings": ("Hemmings", "HemmingsClient"),
+    "seatgeek": ("SeatGeek", "SeatGeekClient"),
+    "stubhub": ("StubHub", "StubHubClient"),
+    "kalshi": ("Kalshi", "KalshiClient"),
+    "coingecko": ("CoinGecko", "CoinGeckoClient"),
+    "opensea": ("OpenSea", "OpenSeaClient"),
+    "formula1": ("Formula 1", "Formula1Client"),
+    "nhl": ("NHL", "NHLClient"),
+    "cricinfo": ("ESPNcricinfo", "CricinfoClient"),
+    "pgatour": ("PGA TOUR", "PGATourClient"),
+    "sportskeeda": ("Sportskeeda", "SportskeedaClient"),
+    "motogp": ("MotoGP", "MotoGPClient"),
+    "wta": ("WTA", "WTAClient"),
+    "goodreads": ("Goodreads", "GoodreadsClient"),
+    "substack": ("Substack", "SubstackClient"),
+    "justwatch": ("JustWatch", "JustWatchClient"),
+    "ticketmaster": ("Ticketmaster", "TicketmasterClient"),
+    "songkick": ("Songkick", "SongkickClient"),
+    "scryfall": ("Scryfall", "ScryfallClient"),
+    "itchio": ("itch.io", "ItchioClient"),
     "sofascore": ("SofaScore", "SofascoreClient"),
     "flashscore": ("Flashscore", "FlashscoreClient"),
     "fotmob": ("FotMob", "FotMobClient"),
@@ -65,11 +111,75 @@ PLATFORMS = {
     "fever": ("Fever", "FeverClient"),
     "boardgamegeek": ("BoardGameGeek", "BoardGameGeekClient"),
     "klook": ("Klook", "KlookClient"),
+    "hltv": ("HLTV", "HLTVClient"),
+    "livescore": ("LiveScore", "LiveScoreClient"),
+    "netshort": ("NetShort", "NetShortClient"),
+    "alt": ("Alt", "AltClient"),
+    "snkrdunk": ("SNKRDUNK", "SNKRDUNKClient"),
+    "tcgplayer": ("TCGplayer", "TCGplayerClient"),
+    "futgg": ("FUT.GG", "FUTGGClient"),
+    "fanaticscollect": ("Fanatics Collect", "FanaticsCollectClient"),
+    "pinedrama": ("PineDrama", "PineDramaClient"),
+    "playstation": ("PlayStation", "PlayStationClient"),
+    "limitless": ("Limitless TCG", "LimitlessClient"),
+    "vk": ("VK", "VKClient"),
+    "tradingview": ("TradingView", "TradingViewClient"),
+    "steam": ("Steam", "SteamClient"),
+    "crunchyroll": ("Crunchyroll", "CrunchyrollClient"),
+    "mastodon": ("Mastodon", "MastodonClient"),
+    "gab": ("Gab", "GabClient"),
+    "defillama": ("DefiLlama", "DefiLlamaClient"),
+    "flightaware": ("FlightAware", "FlightAwareClient"),
+    "christies": ("Christie’s", "ChristiesClient"),
+    "coinmarketcap": ("CoinMarketCap", "CoinMarketCapClient"),
+    "flightradar24": ("Flightradar24", "Flightradar24Client"),
+    "dexscreener": ("DEX Screener", "DexScreenerClient"),
+    "truthsocial": ("Truth Social", "TruthSocialClient"),
+    "eventbrite": ("Eventbrite", "EventbriteClient"),
+    "jobs": ("Jobs", "JobsClient"),
+    "threads": ("Threads", "ThreadsClient"),
+    "chromewebstore": ("Chrome Web Store", "ChromeWebStoreClient"),
+    "target": ("Target", "TargetClient"),
+    "pinterest": ("Pinterest", "PinterestClient"),
+    "comc": ("COMC", "COMCClient"),
+    "goldin": ("Goldin", "GoldinClient"),
+    "chewy": ("Chewy", "ChewyClient"),
+    "mapgenie": ("Map Genie", "MapGenieClient"),
+    "xbox": ("Xbox", "XboxClient"),
+    "metacritic": ("Metacritic", "MetacriticClient"),
+    "boxofficemojo": ("Box Office Mojo", "BoxOfficeMojoClient"),
+    "pricecharting": ("PriceCharting", "PriceChartingClient"),
+    "stockx": ("StockX", "StockXClient"),
+    "yelp": ("Yelp", "YelpClient"),
+    "courtyard": ("Courtyard", "CourtyardClient"),
+    "cbssports": ("CBS Sports", "CBSSportsClient"),
+    "fiverr": ("Fiverr", "FiverrClient"),
+    "apple-maps": ("Apple Maps", "AppleMapsClient"),
+    "googlepatents": ("Google Patents", "GooglePatentsClient"),
+    "espn": ("ESPN", "ESPNClient"),
+    "reverb": ("Reverb", "ReverbClient"),
+    "twitch": ("Twitch", "TwitchClient"),
+    "letterboxd": ("Letterboxd", "LetterboxdClient"),
+    "skyscanner": ("Skyscanner", "SkyscannerClient"),
+    "depop": ("Depop", "DepopClient"),
+    "grailed": ("Grailed", "GrailedClient"),
+    "poshmark": ("Poshmark", "PoshmarkClient"),
+    "walmart": ("Walmart", "WalmartClient"),
+    "web": ("Web Retrieval", "WebClient"),
+    "datasets": ("Datasets", "DatasetsClient"),
 }
 # TikTok's public API uses product-area tags for several operation groups. Keep
 # those in the TikTok package while excluding neighboring products that share
 # an operation-ID prefix (for example Amazon Jobs).
 PLATFORM_TAG_ALIASES = {
+    "epicgames": frozenset({"epicgames", "epic games store"}),
+    "firstdibs": frozenset({"1stdibs", "firstdibs"}),
+    "shop-app": frozenset({"shop.app", "shop-app"}),
+    "levelsfyi": frozenset({"levelsfyi", "levels.fyi"}),
+    "sec": frozenset({"sec", "sec edgar"}),
+    "producthunt": frozenset({"producthunt", "product hunt"}),
+    "pgatour": frozenset({"pgatour", "pga tour"}),
+    "itchio": frozenset({"itchio", "itch.io"}),
     "tiktok": frozenset({"tiktok", "tiktok creative center", "tiktok popular trend", "tiktok top ads"}),
     "tiktok-mobile": frozenset({"tiktok", "tiktok-mobile"}),
     "fussballde": frozenset({"fussball.de", "fussballde"}),
@@ -86,6 +196,17 @@ PLATFORM_TAG_ALIASES = {
     "x": frozenset({"x"}),
     "instagram": frozenset({"instagram"}),
     "linkedin": frozenset({"linkedin"}),
+    "futgg": frozenset({"futgg", "fut.gg"}),
+    "fanaticscollect": frozenset({"fanaticscollect", "fanatics collect"}),
+    "limitless": frozenset({"limitless", "limitless tcg"}),
+    "dexscreener": frozenset({"dexscreener", "dex screener"}),
+    "chromewebstore": frozenset({"chromewebstore", "chrome web store"}),
+    "mapgenie": frozenset({"mapgenie", "map genie"}),
+    "boxofficemojo": frozenset({"boxofficemojo", "box office mojo"}),
+    "cbssports": frozenset({"cbssports", "cbs sports"}),
+    "apple-maps": frozenset({"apple-maps", "apple maps"}),
+    "googlepatents": frozenset({"googlepatents", "google patents"}),
+    "web": frozenset({"web", "retrieval"}),
 }
 PLATFORM_EXCLUDED_TAGS = {
     "amazon": frozenset({"amazon jobs"}),
@@ -94,9 +215,47 @@ PLATFORM_EXCLUDED_TAGS = {
 # Spotify Podcasts is served from a sibling path family and belongs in the
 # Spotify package. TikTok Mobile uses the nested "/tiktok/mobile/" family.
 # Other platforms own exactly "/<platform>/".
+# Jobs brings together the dataset and its standalone employment sources.
+# Keep each source's path, operation ID prefix, and upstream tag aligned.
+JOBS_SOURCE_TAGS = {
+    "jobs": "jobs",
+    "amazon-jobs": "amazon jobs",
+    "apple-jobs": "apple jobs",
+    "arbeidsplassen": "nav arbeidsplassen",
+    "arbeitsagentur": "arbeitsagentur",
+    "buscadordeempleo": "buscador de empleo",
+    "dpsa": "dpsa vacancy circular",
+    "eures": "eures",
+    "findajob": "find a job (uk)",
+    "google-jobs": "google jobs",
+    "hellowork": "hello work",
+    "hkies": "hong kong ies (labour department)",
+    "ibm-jobs": "ibm jobs",
+    "indeed": "indeed",
+    "iskur": "i̇şkur (türkiye)",
+    "jobbank": "job bank",
+    "jobroom": "job-room",
+    "jobtech": "jobtech",
+    "karirhub": "karirhub",
+    "meta-jobs": "meta jobs",
+    "mpsv": "mpsv (czech labour office)",
+    "mycareersfuture": "mycareersfuture",
+    "mymsd": "mymsd jobs",
+    "ncs": "ncs",
+    "neaims": "neaims (kenya)",
+    "taiwanjobs": "taiwan jobs",
+    "tesla-jobs": "tesla jobs",
+    "tyomarkkinatori": "tyomarkkinatori",
+    "usajobs": "usajobs",
+    "work24": "work24",
+    "workforceaustralia": "workforce australia",
+}
 PLATFORM_PATH_PREFIXES = {
+    "firstdibs": ("/1stdibs/",),
+    "jobs": tuple(f"/{source}/" for source in JOBS_SOURCE_TAGS),
     "spotify": ("/spotify/", "/spotify-podcasts/"),
     "tiktok-mobile": ("/tiktok/mobile/",),
+    "web": ("/web/",),
 }
 # Operations kept out of a package even if the public contract lists them
 # again later. Google web search has no dependable upstream path, so the
@@ -105,6 +264,52 @@ PLATFORM_EXCLUDED_OPERATIONS = {
     "google": frozenset({"google-search"}),
 }
 PLATFORM_COVERAGE = {
+    "ikea": "product search, product details, categories, availability and store discovery",
+    "vinted": "marketplace catalog search, item details, brands and member listings",
+    "epicgames": "store catalog search, offers, editions, add-ons and achievements",
+    "costco": "product search, category discovery, product details, delivery estimates, reviews, and warehouse locations",
+    "mercari": "public marketplace search, item details, categories and search suggestions",
+    "shop-app": "cross-merchant product discovery, variants, reviews, shops and collections",
+    "kroger": "product search, categories, product details, reviews, coupons and store details",
+    "firstdibs": "luxury marketplace search, categories, designers and product details",
+    "aliexpress": "product search, search filters and suggestions, category navigation and listings, and product reviews",
+    "shopify": "store metadata, products, collections, pages, and sitemaps",
+    "etsy": "marketplace listings, shops, product discovery, and reviews",
+    "shopee": "regional storefronts, categories, flash sales, shop discovery, and search hints",
+    "shein": "country catalogs, brands, product categories, search, deals, and storefronts",
+    "craigslist": "classified listings, geographic discovery, category filters, and recent postings",
+    "levelsfyi": "salary benchmarks, company levels, job families, and public community threads",
+    "sec": "public filings, company submissions, financial statements, insider transactions, and institutional holdings",
+    "trustpilot": "business discovery, review summaries, reviews, and category rankings",
+    "producthunt": "product discovery, launches, alternatives, makers, reviews, and category listings",
+    "bluesky": "public profiles, feeds, social graphs, post threads, and trending topics",
+    "serebii": "Pokédex entries, moves, abilities, items, and Pokémon GO events and guides",
+    "psa": "certification, population reports, card prices, checklists, autographs, bats, and tickets",
+    "pokedata": "trading card and sealed product catalogs, sales history, statistics, and public portfolios",
+    "mtggoldfish": "Magic card prices, deck search, tournament results, and format metagames",
+    "openf1": "Formula 1 meetings, session results, lap data, telemetry, positions, and team radio",
+    "nascar": "race schedules, tracks, weekend results, driver standings, and lap data",
+    "spothero": "parking facilities, airport listings, event parking, and hourly and monthly searches",
+    "hemmings": "collector vehicle classifieds, auctions, parts, price guides, dealers, and events",
+    "seatgeek": "event search, performers, venues, taxonomies, and nearby event listings",
+    "stubhub": "ticketed event search, category browse, trending events, and venue and performer schedules",
+    "kalshi": "public prediction markets, events, order books, and historical trades",
+    "coingecko": "cryptocurrency markets, exchange details, categories, charts, and trending coins",
+    "opensea": "NFT collections, items, rankings, listings, offers, and marketplace activity",
+    "formula1": "race calendars, session results, driver and team standings, and fantasy data",
+    "nhl": "team schedules, rosters, scores, standings, game summaries, and player statistics",
+    "cricinfo": "cricket scores, match commentary, calendars, teams, and records",
+    "pgatour": "tournament schedules, leaderboards, player statistics, records, and scorecards",
+    "sportskeeda": "sports news, league schedules and standings, player profiles, and game wikis",
+    "motogp": "seasons, riders, race events, session classifications, and championship standings",
+    "wta": "tennis rankings, tournament schedules and draws, match statistics, and player records",
+    "goodreads": "book search, editions, reviews, authors, genres, and curated lists",
+    "substack": "public publications, posts, author profiles, notes, and category leaderboards",
+    "justwatch": "streaming availability, title discovery, episodes, country-specific offers, and providers",
+    "ticketmaster": "event discovery, attractions, venues, and city and category event listings",
+    "songkick": "concert discovery, artist tour dates and gigographies, venues, and festivals",
+    "scryfall": "Magic: The Gathering cards, sets, rulings, bulk data, and batch card lookup",
+    "itchio": "indie games, creators, game jam entries and results, devlogs, and sales",
     "sofascore": "live events, match details, lineups, statistics, tournaments, and player/team data",
     "flashscore": "scores, match details, competitions, teams, players, odds, and news",
     "fotmob": "leagues, matches, fixtures, teams, players, search, standings, news, and rankings",
@@ -163,6 +368,62 @@ PLATFORM_COVERAGE = {
     "fever": "public event and experience discovery, cities, and venues",
     "boardgamegeek": "public game, geeklist, review, thread, and taxonomy data",
     "klook": "public activity and attraction discovery, destinations, and reviews",
+    "hltv": "Counter-Strike fixtures, results, events, rankings, teams, players, coaches, transfers, and news",
+    "livescore": "live and dated scores, match statistics, competitions, teams, players, search, and news",
+    "netshort": "short-drama discovery, search, genres, labels, rankings, and public title details",
+    "alt": "trading card and auction search, listings, sales history, market trends, and top movers",
+    "snkrdunk": "sneakers and trading cards, active and used listings, pricing charts, and sales history",
+    "tcgplayer": "trading-card search, sets, listings, price guides, price history, and sales",
+    "futgg": "FC 27 players, managers, prices, evolutions, objectives, and squad-building challenges",
+    "fanaticscollect": "collectible auctions and listings, sold items, and Instant Rips packs and releases",
+    "pinedrama": "short-drama browsing, filters, recent releases, title details, and scenes",
+    "playstation": "PlayStation Store search, categories, latest releases, deals, products, and concept reviews",
+    "limitless": "trading-card catalogues, decklists, metagame data, tournament schedules, standings, and statistics",
+    "vk": "public groups, profiles, clips, photos, music, podcasts, and marketplace data",
+    "tradingview": "market screeners, symbols and price history, economic calendars, options, and news",
+    "steam": "store catalogue, app details, reviews, charts, community guides, and achievements",
+    "crunchyroll": "anime discovery, series, seasons and episodes, release schedules, and music videos",
+    "mastodon": "public profiles and posts, timelines, trends, search, and server directories",
+    "gab": "public profiles, posts, groups, timelines, business listings, and marketplace listings",
+    "defillama": "chain and protocol TVL, fees, decentralized exchanges, stablecoins, token prices, and yield pools",
+    "flightaware": "flight tracking, aircraft and fleet data, airports, delays, cancellations, and aviation advisories",
+    "christies": "auction calendars, lots, results, artists, departments, and private-sale listings",
+    "coinmarketcap": "cryptocurrency listings and quotes, asset categories, global metrics, and market indices",
+    "flightradar24": "flight search and history, airline and aircraft details, airport disruptions, and traffic statistics",
+    "dexscreener": "decentralized exchange pairs, multi-chain tokens, profiles, boosts, and orders",
+    "truthsocial": "public accounts, posts, group timelines, video, and live-show discovery",
+    "eventbrite": "event search, collections, organizers, locations, and local things to do",
+    "jobs": "job search, posting details and apply links across employer sites, public employment services, and job boards",
+    "threads": "public post details, replies, profiles and activity, and post and topic search",
+    "chromewebstore": "extension and theme search, charts, categories and collections, item details, developers, reviews, permissions, and privacy disclosures",
+    "target": "product search and details, categories, filters, customer questions and reviews, and store discovery",
+    "pinterest": "search, pins, boards, ideas, categories, and public user profiles",
+    "comc": "trading-card categories, listing details, and search",
+    "goldin": "collectible auctions, listing details, categories, search, and suggestions",
+    "chewy": "pet product search and details, brands, categories, facets, inventory, variants, identifiers, reviews, and questions",
+    "mapgenie": "game and map discovery, map data and heatmaps, location search, and checklists",
+    "xbox": "Xbox Store search and browsing, collections, game details, and reviews",
+    "metacritic": "game, movie, and TV browsing, title details, and critic and user reviews",
+    "boxofficemojo": "box office grosses, release calendars, weekend and annual charts, titles, franchises, brands, genres, and showdowns",
+    "pricecharting": "collectible search and details, categories and consoles, price history, and recent movers",
+    "stockx": "product search, details, brands, categories, and releases",
+    "yelp": "local business search, business details, reviews, menus, photos, and geocoding",
+    "courtyard": "collectible marketplace listings, offers, recent sales, vault activity, and price guides",
+    "cbssports": "sports news, headlines, sections, articles, and authors",
+    "fiverr": "freelance gig search, gig details, and public seller profiles",
+    "apple-maps": "place search and lookup, geocoding, directions, transit, and curated guides",
+    "googlepatents": "patent search, detail records, classification, citations, and similar patents",
+    "espn": "scores, standings, schedules, rosters, player statistics, and sports news",
+    "reverb": "musical instrument listings, categories, shops, and price guides",
+    "twitch": "channel profiles, categories, live streams, clips, videos, and schedules",
+    "letterboxd": "film discovery, ratings and reviews, public member activity, lists, and people",
+    "skyscanner": "flight and hotel search, flight status, price calendars, car hire, and market settings",
+    "depop": "fashion listing and seller search, product and seller details, categories, and facets",
+    "grailed": "active and sold fashion listings, designers, seller details, and categories",
+    "poshmark": "fashion listing search, listing details, categories, and public closets",
+    "walmart": "product search, product details, and customer reviews",
+    "web": "web search, page scraping, URL discovery, crawl jobs and results, and technology detection",
+    "datasets": "dataset catalogues, record search and lookup, facets, and dataset-specific summaries",
 }
 HTTP_METHODS = frozenset({"get", "put", "post", "delete", "options", "head", "patch"})
 
@@ -185,8 +446,10 @@ def config_for(platform: str, *, version: str = "0.1.0", revision: str = "") -> 
         "platform": platform,
         "display_name": display,
         "group_name": {
+            "shop-app": "shopApp",
             "tiktok-mobile": "tiktokMobile",
             "yahoo-sports": "yahooSports",
+            "apple-maps": "appleMaps",
             "yahoo-finance": "yahooFinance",
         }.get(platform, platform),
         "api_path_prefix": PLATFORM_PATH_PREFIXES.get(platform, ("/" + platform + "/",))[0],
@@ -240,6 +503,8 @@ def select(spec: dict, platform: str) -> dict:
     if spec.get("swagger") != "2.0":
         raise ValueError("expected a Swagger 2 public contract")
     paths: dict = {}
+    prefixes = PLATFORM_PATH_PREFIXES.get(platform, ("/" + platform + "/",))
+    allowed_tags = PLATFORM_TAG_ALIASES.get(platform, frozenset({platform}))
     seen: set[str] = set()
     for path, methods in sorted(spec["paths"].items()):
         for method, original in sorted(methods.items()):
@@ -249,15 +514,20 @@ def select(spec: dict, platform: str) -> dict:
             if original.get("deprecated"):
                 continue
             tags = {str(tag).strip().lower() for tag in original.get("tags", []) if str(tag).strip()}
-            allowed_tags = PLATFORM_TAG_ALIASES.get(platform, frozenset({platform}))
             if tags.intersection(PLATFORM_EXCLUDED_TAGS.get(platform, frozenset())):
                 continue
             if identifier in PLATFORM_EXCLUDED_OPERATIONS.get(platform, frozenset()):
                 continue
-            prefixes = PLATFORM_PATH_PREFIXES.get(platform, ("/" + platform + "/",))
-            path_matches = path.startswith(prefixes)
-            tag_matches = bool(tags.intersection(allowed_tags))
-            if not isinstance(identifier, str) or not identifier.startswith(platform + "-"):
+            path_matches = path.startswith(prefixes) or (platform == "datasets" and path == "/datasets")
+            operation_prefix = platform
+            operation_tags = allowed_tags
+            if platform == "jobs":
+                if not path_matches:
+                    continue
+                operation_prefix = path.split("/", 2)[1]
+                operation_tags = frozenset({platform, JOBS_SOURCE_TAGS[operation_prefix]})
+            tag_matches = bool(tags.intersection(operation_tags))
+            if not isinstance(identifier, str) or not identifier.startswith(operation_prefix + "-"):
                 # A nested client may share its upstream tag with a parent
                 # platform. Its explicit path prefix scopes the package; the
                 # shared tag alone must not claim the parent operations.
@@ -268,7 +538,7 @@ def select(spec: dict, platform: str) -> dict:
                 continue
             if not path_matches:
                 raise ValueError(f"unexpected path for {identifier}: {path}")
-            if tags and tags.isdisjoint(allowed_tags):
+            if tags and not tag_matches:
                 raise ValueError(f"unexpected tag for {identifier}: {sorted(tags)}")
             if identifier in seen:
                 raise ValueError(f"duplicate operation: {identifier}")

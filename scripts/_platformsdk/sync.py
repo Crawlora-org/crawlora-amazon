@@ -27,7 +27,8 @@ from .spec import HTTP_METHODS, PLATFORMS, dumps, refs, select
 
 
 DEFAULT_SOURCE = "https://api.crawlora.net/swagger/doc.json"
-MAX_SOURCE_BYTES = 32 * 1024 * 1024
+# The production Swagger snapshot exceeded 32 MiB in December 2026.
+MAX_SOURCE_BYTES = 48 * 1024 * 1024
 SOURCE_TIMEOUT_SECONDS = 45
 USER_AGENT = "Crawlora-Platform-Sync/1.0"
 _SEMVER = re.compile(

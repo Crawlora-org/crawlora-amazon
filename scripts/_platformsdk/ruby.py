@@ -7,6 +7,7 @@ import re
 from pathlib import Path
 from typing import Any
 
+from .documentation import _model_example_call
 from .utm import crawlora_url, start_links
 
 
@@ -22,12 +23,14 @@ def _replace(template: str, values: dict[str, str]) -> str:
 
 def _example_call(platform: str, model: Any) -> tuple[str, dict[str, Any]]:
     """Choose a contract-backed searchable operation and representative params."""
+    if example := _model_example_call(platform, model):
+        return example
     # README and generated-test calls use GET operations.
     operation_ids = [item for item in model.meta if model.operations[item]["method"] == "GET"]
     if not operation_ids:
         raise ValueError("focused client needs at least one GET operation")
     # Prefer the platform's own search over a sub-family search that lives under
-    # another path prefix (spotify-podcasts-search), which the generated tests reject.
+    # another path prefix (spotify-podcasts-search).
     operation_id = next(
         (item for item in operation_ids if item == platform + "-search"),
         next((item for item in operation_ids if item.endswith("-search")), operation_ids[0]),
@@ -82,7 +85,7 @@ def _operations(spec: dict[str, Any], model: Any) -> tuple[dict[str, Any], list[
         raise ValueError("platform operation aliases must be unique")
     for operation_id, parsed in model.operations.items():
         if parsed["method"] != "GET" and (
-            parsed["method"] != "POST" or not parsed.get("bodyParam") or parsed.get("formParams")
+            parsed["method"] != "POST" or parsed.get("formParams")
         ):
             raise ValueError(f"focused client supports GET and JSON-body POST only: {operation_id}")
         raw = source[operation_id]
@@ -135,11 +138,13 @@ def emit(root: Path, config: dict[str, Any], spec: dict[str, Any], assets: Path)
     from .documentation import endpoint_table_from_spec, public_api_summary
 
     template_root = Path(__file__).resolve().parent / "templates" / "ruby"
+    display = config.get("display_name", platform.title())
     values = {
         "PLATFORM": platform,
         "START_LINKS": start_links("rubygems", platform, "ruby"),
-        "API_PATH_PREFIX": str(config.get("api_path_prefix", "/" + platform + "/")),
-        "DISPLAY_NAME": config.get("display_name", platform.title()),
+        "EXAMPLE_PATH_PREFIX": operations[example_operation]["path"].split("{", 1)[0],
+        "DISPLAY_NAME": display,
+        "DIRECT_ACCESS_NOTE": "" if platform in {"jobs", "web", "datasets"} else f"; it does not call or scrape {display} directly",
         "CLASS_NAME": class_name,
         "GEM_NAME": gem_name,
         "VERSION": version,

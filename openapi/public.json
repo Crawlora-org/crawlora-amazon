@@ -1,6 +1,21 @@
 {
   "basePath": "/api/v1",
   "definitions": {
+    "amazon.BestSellersRank": {
+      "properties": {
+        "category": {
+          "description": "Name of the list.",
+          "example": "Books",
+          "type": "string"
+        },
+        "rank": {
+          "description": "Position in the list.",
+          "example": 36,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
     "amazon.ChartCategoriesResponse": {
       "properties": {
         "categories": {
@@ -95,6 +110,11 @@
           "example": "best_sellers",
           "type": "string"
         },
+        "currency": {
+          "description": "of the prices, ISO 4217",
+          "example": "USD",
+          "type": "string"
+        },
         "department": {
           "example": "electronics",
           "type": "string"
@@ -124,6 +144,355 @@
       },
       "type": "object"
     },
+    "amazon.Deal": {
+      "properties": {
+        "asin": {
+          "description": "Product id.",
+          "example": "B0BGPF71Q6",
+          "type": "string"
+        },
+        "badge": {
+          "description": "Deal label, for example `Limited time deal`. Omitted when none is shown.",
+          "example": "Limited time deal",
+          "type": "string"
+        },
+        "brand": {
+          "description": "Brand name. Omitted when Amazon gives none.",
+          "example": "Levoit",
+          "type": "string"
+        },
+        "brand_id": {
+          "description": "Brand id, usable in `brands`. Omitted when Amazon gives none.",
+          "example": "558260",
+          "type": "string"
+        },
+        "deal_state": {
+          "description": "State of the deal, for example `AVAILABLE`. Omitted when none is given.",
+          "example": "AVAILABLE",
+          "type": "string"
+        },
+        "deal_type": {
+          "description": "Kind of deal in Amazon's own terms, such as `BEST_DEAL` or `LIGHTNING_DEAL`. Omitted when none is given.",
+          "example": "BEST_DEAL",
+          "type": "string"
+        },
+        "department_ids": {
+          "description": "Department ids the deal is listed under, usable as `department`.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "discount_percent": {
+          "description": "Discount in percent. Omitted when none is shown.",
+          "example": 16,
+          "type": "integer"
+        },
+        "image": {
+          "description": "Link to the product picture.",
+          "example": "https://m.media-amazon.com/images/I/710w2H0ip+L.jpg",
+          "type": "string"
+        },
+        "link": {
+          "description": "Link to the product page.",
+          "example": "https://www.amazon.com/dp/B0BGPF71Q6",
+          "type": "string"
+        },
+        "list_price": {
+          "description": "Price the discount is measured against. Omitted when none is shown.",
+          "example": 189.99,
+          "type": "number"
+        },
+        "list_price_label": {
+          "description": "What the higher price is, for example `List` or `Typical`. Omitted when none is shown.",
+          "example": "List",
+          "type": "string"
+        },
+        "percent_claimed": {
+          "description": "Share of a limited deal already taken, in percent. Omitted when Amazon does not report it.",
+          "example": 35,
+          "type": "number"
+        },
+        "price": {
+          "description": "Deal price. 0 when Amazon does not show it, which happens for bundles and items not sold to the request's location.",
+          "example": 159.99,
+          "type": "number"
+        },
+        "product_type": {
+          "description": "Amazon's product type, for example `AIR_PURIFIER`. Omitted when none is given.",
+          "example": "AIR_PURIFIER",
+          "type": "string"
+        },
+        "rating": {
+          "description": "Average rating, out of 5. 0 when there is none.",
+          "example": 4.7,
+          "type": "number"
+        },
+        "review_count": {
+          "description": "Number of ratings.",
+          "example": 16131,
+          "type": "integer"
+        },
+        "title": {
+          "description": "Product title. Amazon shortens long titles on this page.",
+          "example": "LEVOIT Smart Air Purifier for Home Large Room",
+          "type": "string"
+        },
+        "unit_price": {
+          "description": "Price per unit, for example `$0.33/ounce`. Omitted when none is shown.",
+          "example": "$0.33/ounce",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "amazon.DealFilterOption": {
+      "properties": {
+        "id": {
+          "description": "Id to pass.",
+          "example": "172282",
+          "type": "string"
+        },
+        "is_selected": {
+          "description": "True when the filter is on in this request.",
+          "example": false,
+          "type": "boolean"
+        },
+        "name": {
+          "description": "Name shown to shoppers.",
+          "example": "Electronics",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "amazon.DealFilters": {
+      "properties": {
+        "brands": {
+          "description": "Brands, usable in `brands`. Amazon lists about 20 at a time, for the current selection.",
+          "items": {
+            "$ref": "#/definitions/amazon.DealFilterOption"
+          },
+          "type": "array"
+        },
+        "departments": {
+          "description": "Departments, usable as `department`.",
+          "items": {
+            "$ref": "#/definitions/amazon.DealFilterOption"
+          },
+          "type": "array"
+        },
+        "discount_range": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/amazon.PriceRange"
+            }
+          ],
+          "description": "Discounts found in this selection, in percent. Omitted when Amazon gives no range."
+        },
+        "price_range": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/amazon.PriceRange"
+            }
+          ],
+          "description": "Prices found in this selection. Omitted when Amazon gives no range."
+        }
+      },
+      "type": "object"
+    },
+    "amazon.DealsPage": {
+      "properties": {
+        "currency": {
+          "description": "Currency of the prices, as an ISO 4217 code.",
+          "example": "USD",
+          "type": "string"
+        },
+        "filters": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/amazon.DealFilters"
+            }
+          ],
+          "description": "Filter values Amazon offers for this selection."
+        },
+        "has_next_page": {
+          "description": "True when a later page has more deals.",
+          "example": true,
+          "type": "boolean"
+        },
+        "items": {
+          "description": "Deals in Amazon's order.",
+          "items": {
+            "$ref": "#/definitions/amazon.Deal"
+          },
+          "type": "array"
+        },
+        "page": {
+          "description": "Page number.",
+          "example": 1,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "amazon.Offer": {
+      "properties": {
+        "condition": {
+          "description": "Condition, for example `New` or `Used - Very Good`. In English on every site.",
+          "example": "Used - Very Good",
+          "type": "string"
+        },
+        "condition_note": {
+          "description": "Seller's note on the item's condition. Omitted when there is none.",
+          "example": "Light wear on the cover.",
+          "type": "string"
+        },
+        "delivery": {
+          "description": "Delivery terms. More than one when a faster option is sold separately. They are for an address in the country on uk, de, fr, it, es, jp, sg and au, and for the location Amazon assumes elsewhere.",
+          "items": {
+            "$ref": "#/definitions/amazon.OfferDelivery"
+          },
+          "type": "array"
+        },
+        "list_price": {
+          "description": "List price. Omitted when the offer shows none.",
+          "example": 27,
+          "type": "number"
+        },
+        "price": {
+          "description": "Price, without delivery. 0 when Amazon hides it until the item is in the cart.",
+          "example": 15.46,
+          "type": "number"
+        },
+        "seller_id": {
+          "description": "Merchant id of the seller, usable with amazon-seller. Omitted for Amazon's own offers.",
+          "example": "A7U4UYH09X98S",
+          "type": "string"
+        },
+        "seller_name": {
+          "description": "Name of the seller.",
+          "example": "NovelDelights",
+          "type": "string"
+        },
+        "seller_positive_percent": {
+          "description": "Share of positive ratings over the last 12 months, in percent. Omitted when the seller has none.",
+          "example": 91,
+          "type": "integer"
+        },
+        "seller_rating": {
+          "description": "Seller's average rating, out of 5. Omitted when the seller has none.",
+          "example": 4.5,
+          "type": "number"
+        },
+        "seller_rating_count": {
+          "description": "Number of ratings of the seller. Omitted when the seller has none.",
+          "example": 72220,
+          "type": "integer"
+        },
+        "ships_from": {
+          "description": "Who sends the item.",
+          "example": "Amazon.com",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "amazon.OfferDelivery": {
+      "properties": {
+        "price": {
+          "description": "Delivery charge. Omitted when Amazon does not state a charge for this option.",
+          "example": 0,
+          "type": "number"
+        },
+        "text": {
+          "description": "Text shown to shoppers.",
+          "example": "FREE delivery January 6 - 12.",
+          "type": "string"
+        },
+        "time": {
+          "description": "Expected delivery day or range.",
+          "example": "January 6 - 12",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "amazon.OfferList": {
+      "properties": {
+        "asin": {
+          "description": "Product the offers are for.",
+          "example": "0735211299",
+          "type": "string"
+        },
+        "currency": {
+          "description": "Currency of the prices, as an ISO 4217 code.",
+          "example": "USD",
+          "type": "string"
+        },
+        "featured_offer": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/amazon.Offer"
+            }
+          ],
+          "description": "Offer behind the product page's own buy button. Omitted when Amazon features none."
+        },
+        "has_next_page": {
+          "description": "True when a later page has more offers.",
+          "example": true,
+          "type": "boolean"
+        },
+        "offers": {
+          "description": "Offers, cheapest first by price plus delivery.",
+          "items": {
+            "$ref": "#/definitions/amazon.Offer"
+          },
+          "type": "array"
+        },
+        "page": {
+          "description": "Page number.",
+          "example": 1,
+          "type": "integer"
+        },
+        "rating": {
+          "description": "Average customer rating of the product, out of 5. 0 when it has none.",
+          "example": 4.8,
+          "type": "number"
+        },
+        "review_count": {
+          "description": "Number of customer ratings of the product.",
+          "example": 150978,
+          "type": "integer"
+        },
+        "title": {
+          "description": "Product title.",
+          "example": "Atomic Habits: An Easy & Proven Way to Build Good Habits & Break Bad Ones",
+          "type": "string"
+        },
+        "total_offers": {
+          "description": "Number of offers that match the filters. The featured offer is not counted.",
+          "example": 139,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "amazon.PriceRange": {
+      "properties": {
+        "max": {
+          "description": "Highest price.",
+          "example": 2750,
+          "type": "number"
+        },
+        "min": {
+          "description": "Lowest price.",
+          "example": 1,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
     "amazon.Product": {
       "properties": {
         "about": {
@@ -136,9 +505,31 @@
           "type": "string"
         },
         "availability": {
-          "description": "True when the product page shows the item as in stock.",
+          "description": "True when the product page shows the item as in stock, or sells it without a stock message, as for a Kindle book.",
           "example": true,
           "type": "boolean"
+        },
+        "availability_text": {
+          "description": "Stock message as shown on the page. Omitted when there is none.",
+          "example": "Only 3 left in stock (more on the way).",
+          "type": "string"
+        },
+        "badges": {
+          "description": "Labels on the page, for example `Amazon's Choice`, `Limited time deal` or `#1 Best Seller in USB Cables`. Omitted when it has none.",
+          "example": [
+            "Amazon's Choice"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "best_sellers_ranks": {
+          "description": "Positions in Amazon's best seller lists. Omitted when the page shows none.",
+          "items": {
+            "$ref": "#/definitions/amazon.BestSellersRank"
+          },
+          "type": "array"
         },
         "brand_link": {
           "description": "URL of the brand's store page on Amazon. Omitted when the page shows none.",
@@ -150,16 +541,45 @@
           "example": "Apple Store",
           "type": "string"
         },
+        "categories": {
+          "description": "Category path of the product, from the widest to the narrowest. Omitted when the page shows none.",
+          "items": {
+            "$ref": "#/definitions/amazon.ProductCategory"
+          },
+          "type": "array"
+        },
+        "contributors": {
+          "description": "Authors, artists and other contributors of a book, album or film. Omitted for other products.",
+          "items": {
+            "$ref": "#/definitions/amazon.ProductContributor"
+          },
+          "type": "array"
+        },
+        "currency": {
+          "description": "Currency of the prices, as an ISO 4217 code.",
+          "example": "USD",
+          "type": "string"
+        },
         "customers_say": {
           "description": "Summary of what customers say about the product, from the \"Customers say\" section.",
+          "type": "string"
+        },
+        "delivery": {
+          "description": "Delivery promise shown on the page. It is for an address in the country on uk, de, fr, it, es, jp, sg and au, and for the location Amazon assumes elsewhere. Omitted when there is none.",
+          "example": "FREE delivery Saturday, January 2 on orders shipped by Amazon over $35",
           "type": "string"
         },
         "description": {
           "description": "Product description text, converted to Markdown.",
           "type": "string"
         },
+        "format": {
+          "description": "Format of a book, album or film, for example `Hardcover`. Omitted for other products.",
+          "example": "Hardcover",
+          "type": "string"
+        },
         "images": {
-          "description": "URLs of the product's gallery images.",
+          "description": "URLs of the product's gallery images, in the largest size Amazon has.",
           "items": {
             "type": "string"
           },
@@ -180,15 +600,35 @@
           "example": "https://www.amazon.com/dp/B0DGJ736JM/",
           "type": "string"
         },
+        "list_price": {
+          "description": "List price before any discount. Omitted when the page shows none.",
+          "example": 249,
+          "type": "number"
+        },
         "low_confidence": {
           "description": "LowConfidence is true when the rating widget failed to parse (rating=0\nalongside a nonzero review count) on every hedge attempt, so the result\nis handed back unfiltered rather than discarded, but flagged as\nuntrusted and never cached as fresh.",
           "example": false,
           "type": "boolean"
         },
+        "marketplace": {
+          "description": "Amazon country site the product was read from.",
+          "example": "us",
+          "type": "string"
+        },
         "number_of_bought_in_last_month": {
           "description": "Number of units bought in the past month, as shown on the page (for example 1000 for \"1K+ bought\"). Zero when the page shows none.",
           "example": 1000,
           "type": "integer"
+        },
+        "other_offers_count": {
+          "description": "Number of other sellers' offers, listed in full by amazon-product-offers. Omitted when the page shows none.",
+          "example": 140,
+          "type": "integer"
+        },
+        "other_offers_from_price": {
+          "description": "Lowest price among the other offers. Omitted when the page shows none.",
+          "example": 7.75,
+          "type": "number"
         },
         "overview": {
           "additionalProperties": {
@@ -197,10 +637,22 @@
           "description": "Key product facts from the overview table, as pairs of label and value.",
           "type": "object"
         },
+        "parent_asin": {
+          "description": "ASIN that groups all variants of the product. Omitted when it has none.",
+          "example": "B0DRYBKGR2",
+          "type": "string"
+        },
         "price": {
-          "description": "Current price of the product, in US dollars.",
+          "description": "Current price of the product.",
           "example": 189,
           "type": "number"
+        },
+        "product_details": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Rows of the \"Product information\" section further down the page\n(Technical Details, Additional Information, Product details), as label\nto value: dimensions, weight, manufacturer, model number, batteries, the\ndate the item was first available, best sellers rank. Omitted when the\npage has no such section.",
+          "type": "object"
         },
         "rating": {
           "description": "Average customer rating, out of 5.",
@@ -241,6 +693,11 @@
           },
           "type": "array"
         },
+        "seller_id": {
+          "description": "Merchant id of the seller, usable with amazon-seller. Omitted when the page gives none, as for Amazon's own offers.",
+          "example": "A294P4X9EWVXLJ",
+          "type": "string"
+        },
         "seller_link": {
           "description": "URL of the seller's page on Amazon.",
           "example": "https://www.amazon.com/b?node=10158976011",
@@ -251,10 +708,74 @@
           "example": "Amazon Resale",
           "type": "string"
         },
+        "ships_from": {
+          "description": "Who sends the item, when the page names it apart from the seller. Omitted otherwise.",
+          "example": "Amazon",
+          "type": "string"
+        },
         "title": {
           "description": "Product title as shown on the Amazon product page.",
           "example": "Apple Watch SE (2nd Gen) [GPS 40mm] Smartwatch with Midnight Aluminium Case with Midnight Sport Band S/M. Fitness and Sleep Trackers, Crash Detection, Heart Rate Monitor, Retina Display",
           "type": "string"
+        },
+        "variants": {
+          "description": "Every size, color or style of the product, this one included. Omitted when it has none.",
+          "items": {
+            "$ref": "#/definitions/amazon.ProductVariant"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "amazon.ProductCategory": {
+      "properties": {
+        "name": {
+          "description": "Category name.",
+          "example": "USB Cables",
+          "type": "string"
+        },
+        "node": {
+          "description": "Browse node id, usable as `node` in amazon-search. Omitted when the page gives none.",
+          "example": "464394",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "amazon.ProductContributor": {
+      "properties": {
+        "link": {
+          "description": "Link to the contributor's page. Omitted when there is none.",
+          "example": "https://www.amazon.com/James-Clear/e/B07DJTJC3X/",
+          "type": "string"
+        },
+        "name": {
+          "description": "Name.",
+          "example": "James Clear",
+          "type": "string"
+        },
+        "role": {
+          "description": "Role, for example `Author`. Omitted when the page gives none.",
+          "example": "Author",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "amazon.ProductVariant": {
+      "properties": {
+        "asin": {
+          "description": "Product id of the variant.",
+          "example": "B088NRLMPV",
+          "type": "string"
+        },
+        "attributes": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "What sets the variant apart, by name.",
+          "type": "object"
         }
       },
       "type": "object"
@@ -266,7 +787,7 @@
           "type": "string"
         },
         "country": {
-          "description": "Country the review was written in, as shown in \"Reviewed in ...\".",
+          "description": "Country the review was written in, as shown in \"Reviewed in ...\" and in the page's language.",
           "example": "United States",
           "type": "string"
         },
@@ -358,11 +879,167 @@
       },
       "type": "object"
     },
+    "amazon.SearchCategory": {
+      "properties": {
+        "is_current": {
+          "description": "True for the category the results are in.",
+          "example": true,
+          "type": "boolean"
+        },
+        "level": {
+          "description": "Depth in the list, starting at 0.",
+          "example": 1,
+          "type": "integer"
+        },
+        "name": {
+          "description": "Category name.",
+          "example": "Headphones & Earbuds",
+          "type": "string"
+        },
+        "node": {
+          "description": "Browse node id, usable as `node`.",
+          "example": "172541",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "amazon.SearchDepartment": {
+      "properties": {
+        "id": {
+          "description": "Department id, usable as `department`.",
+          "example": "electronics",
+          "type": "string"
+        },
+        "name": {
+          "description": "Name shown to shoppers.",
+          "example": "Electronics",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "amazon.SearchFilterGroup": {
+      "properties": {
+        "id": {
+          "description": "Group id, the part of a refinement before the colon.",
+          "example": "p_123",
+          "type": "string"
+        },
+        "name": {
+          "description": "Heading shown to shoppers.",
+          "example": "Brands",
+          "type": "string"
+        },
+        "options": {
+          "description": "Options in page order.",
+          "items": {
+            "$ref": "#/definitions/amazon.SearchFilterOption"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "amazon.SearchFilterOption": {
+      "properties": {
+        "is_selected": {
+          "description": "True when the filter is on in this search.",
+          "example": false,
+          "type": "boolean"
+        },
+        "name": {
+          "description": "Name shown to shoppers.",
+          "example": "Sony",
+          "type": "string"
+        },
+        "refinement": {
+          "description": "Value to pass in `refinements`.",
+          "example": "p_123:237204",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "amazon.SearchFilters": {
+      "properties": {
+        "categories": {
+          "description": "Category list beside the results, from the widest to the narrowest. Empty when Amazon shows none.",
+          "items": {
+            "$ref": "#/definitions/amazon.SearchCategory"
+          },
+          "type": "array"
+        },
+        "currency": {
+          "description": "Currency of the price range, as an ISO 4217 code.",
+          "example": "USD",
+          "type": "string"
+        },
+        "filters": {
+          "description": "Filter groups beside the results, in page order.",
+          "items": {
+            "$ref": "#/definitions/amazon.SearchFilterGroup"
+          },
+          "type": "array"
+        },
+        "price_range": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/amazon.PriceRange"
+            }
+          ],
+          "description": "Price range offered by the page's price slider. Omitted when the page has none."
+        },
+        "sorts": {
+          "description": "Sort orders offered for this search, usable as `s`.",
+          "items": {
+            "$ref": "#/definitions/amazon.SearchSortOption"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "description": "Link of the result page the filters were read from.",
+          "example": "https://www.amazon.com/s?k=headphones",
+          "type": "string"
+        },
+        "total_results": {
+          "description": "Amazon's own count of matching products. An estimate on large result sets.",
+          "example": 12205,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
     "amazon.SearchResponseItem": {
       "properties": {
         "asin": {
           "description": "Amazon Standard Identification Number of the product.",
           "example": "B0DGJ736JM",
+          "type": "string"
+        },
+        "badges": {
+          "description": "Labels on the card, for example `Overall Pick`, `Best Seller` or `Limited time deal`. Omitted when the card has none.",
+          "example": [
+            "Overall Pick"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "coupon": {
+          "description": "Coupon offer shown on the card. Omitted when the card has none.",
+          "example": "You pay $17.99 with coupon",
+          "type": "string"
+        },
+        "currency": {
+          "description": "Currency of the prices, as an ISO 4217 code.",
+          "example": "USD",
+          "type": "string"
+        },
+        "delivery": {
+          "description": "Delivery promise shown on the card. It is for an address in the country on uk, de, fr, it, es, jp, sg and au, and for the location Amazon assumes elsewhere. Omitted when the card has none.",
+          "example": "FREE delivery Fri, Jan 8 on $35 of items shipped by Amazon",
           "type": "string"
         },
         "image": {
@@ -381,7 +1058,7 @@
           "type": "boolean"
         },
         "link": {
-          "description": "Link to the product page on amazon.com.",
+          "description": "Link to the product page.",
           "example": "https://www.amazon.com/Apple-Smartwatch-Midnight-Aluminium-Detection/dp/B0DGJ736JM/",
           "type": "string"
         },
@@ -419,6 +1096,281 @@
           "description": "Product title as shown on the result card.",
           "example": "Watch SE (2nd Gen) [GPS 40mm] Smartwatch with Midnight Aluminium Case with Midnight Sport Band S/M. Fitness and Sleep Trackers, Crash Detection, Heart Rate Monitor, Retina Display",
           "type": "string"
+        },
+        "unit_price": {
+          "description": "Price per unit as shown on the card, for example `$5.00/count`. Omitted when the card shows none.",
+          "example": "$5.00/count",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "amazon.SearchSortOption": {
+      "properties": {
+        "is_selected": {
+          "description": "True for the order in use.",
+          "example": false,
+          "type": "boolean"
+        },
+        "name": {
+          "description": "Name shown to shoppers.",
+          "example": "Price: Low to High",
+          "type": "string"
+        },
+        "value": {
+          "description": "Value to pass as `s`.",
+          "example": "price-asc-rank",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "amazon.Seller": {
+      "properties": {
+        "about": {
+          "description": "Text the seller wrote about the store, as Markdown. Omitted when there is none.",
+          "example": "Anker is a global smart hardware technology company.",
+          "type": "string"
+        },
+        "business_address": {
+          "description": "Registered business address, one entry per line. Omitted when Amazon shows none.",
+          "example": [
+            "5350 ONTARIO MILLS PKWY STE 100"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "business_details": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Other rows of the \"Detailed Seller Information\" box, such as registration numbers, by label. Omitted when there are none.",
+          "type": "object"
+        },
+        "business_name": {
+          "description": "Registered business name. Omitted when Amazon shows none.",
+          "example": "FANTASIA TRADING LLC",
+          "type": "string"
+        },
+        "link": {
+          "description": "Link to the profile.",
+          "example": "https://www.amazon.com/sp?seller=A294P4X9EWVXLJ",
+          "type": "string"
+        },
+        "logo": {
+          "description": "Link to the store logo. Omitted when the seller has none.",
+          "example": "https://m.media-amazon.com/images/I/11gMHZIzdOL.jpg",
+          "type": "string"
+        },
+        "name": {
+          "description": "Store name.",
+          "example": "AnkerDirect",
+          "type": "string"
+        },
+        "phone": {
+          "description": "Customer service phone number. Omitted when the seller shows none.",
+          "example": "800-988-7973",
+          "type": "string"
+        },
+        "positive_percent": {
+          "description": "Share of positive ratings over the last 12 months, in percent. Omitted when the seller has no ratings.",
+          "example": 99,
+          "type": "integer"
+        },
+        "rating": {
+          "description": "Star rating shown beside the name, out of 5. Omitted when the seller has no ratings.",
+          "example": 5,
+          "type": "number"
+        },
+        "ratings": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/amazon.SellerRatings"
+            }
+          ],
+          "description": "Rating counts by period."
+        },
+        "return_policy": {
+          "description": "Return and refund policy text, as Markdown. Omitted when there is none.",
+          "example": "Please refer to the Amazon.com Return Policy.",
+          "type": "string"
+        },
+        "seller_id": {
+          "description": "Merchant id.",
+          "example": "A294P4X9EWVXLJ",
+          "type": "string"
+        },
+        "shipping_policy": {
+          "description": "Shipping policy text, as Markdown. Omitted when there is none.",
+          "example": "Shipping rates are shown at checkout.",
+          "type": "string"
+        },
+        "storefront_link": {
+          "description": "Link to the seller's products.",
+          "example": "https://www.amazon.com/s?me=A294P4X9EWVXLJ",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "amazon.SellerFeedback": {
+      "properties": {
+        "has_next_page": {
+          "description": "True when there is a later page.",
+          "example": true,
+          "type": "boolean"
+        },
+        "items": {
+          "description": "Feedback entries, newest first.",
+          "items": {
+            "$ref": "#/definitions/amazon.SellerFeedbackItem"
+          },
+          "type": "array"
+        },
+        "page": {
+          "description": "Page number.",
+          "example": 1,
+          "type": "integer"
+        },
+        "period": {
+          "description": "Period used.",
+          "example": "lifetime",
+          "type": "string"
+        },
+        "rating": {
+          "description": "Rating filter used.",
+          "example": "all",
+          "type": "string"
+        },
+        "seller_id": {
+          "description": "Merchant id.",
+          "example": "A294P4X9EWVXLJ",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "amazon.SellerFeedbackItem": {
+      "properties": {
+        "content": {
+          "description": "Feedback text.",
+          "example": "Exactly as described.",
+          "type": "string"
+        },
+        "date": {
+          "description": "Date of the feedback, `YYYY-MM-DD`.",
+          "example": "2026-12-28",
+          "type": "string"
+        },
+        "is_suppressed": {
+          "description": "True when Amazon struck the feedback through, which it does when it takes the blame for the delivery.",
+          "example": false,
+          "type": "boolean"
+        },
+        "rating": {
+          "description": "Stars given, from 1 to 5.",
+          "example": 5,
+          "type": "integer"
+        },
+        "seller_reply": {
+          "description": "The seller's reply. Omitted when there is none.",
+          "example": "Thank you for your feedback.",
+          "type": "string"
+        },
+        "seller_reply_date": {
+          "description": "Date of the seller's reply, `YYYY-MM-DD`. Omitted when there is none.",
+          "example": "2026-12-29",
+          "type": "string"
+        },
+        "suppress_reason": {
+          "description": "Amazon's reason for striking the feedback through. Omitted when it did not.",
+          "example": "This item was fulfilled by Amazon, and we take responsibility for this fulfillment experience.",
+          "type": "string"
+        },
+        "user_avatar": {
+          "description": "Link to the buyer's picture. Omitted when Amazon gives none.",
+          "example": "https://m.media-amazon.com/images/S/amazon-avatars-global/default.png",
+          "type": "string"
+        },
+        "user_link": {
+          "description": "Link to the buyer's profile. Omitted when Amazon gives none.",
+          "example": "https://www.amazon.com/gp/profile/amzn1.account.AEGHUH7DKP6PVWT6HKOV7YXA6IVQ",
+          "type": "string"
+        },
+        "user_name": {
+          "description": "Display name of the buyer.",
+          "example": "The Book Hoarder",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "amazon.SellerRatingPeriod": {
+      "properties": {
+        "count": {
+          "description": "Number of ratings.",
+          "example": 24137,
+          "type": "integer"
+        },
+        "count_by_star": {
+          "additionalProperties": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "description": "Number of ratings by star, keyed from `1` to `5`.",
+          "type": "object"
+        },
+        "count_with_text": {
+          "description": "Number of ratings that include written feedback.",
+          "example": 24137,
+          "type": "integer"
+        },
+        "percent_by_star": {
+          "additionalProperties": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "description": "Share of ratings by star in percent, keyed from `1` to `5`.",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "amazon.SellerRatings": {
+      "properties": {
+        "30d": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/amazon.SellerRatingPeriod"
+            }
+          ],
+          "description": "Last 30 days. Omitted when Amazon gives no figures."
+        },
+        "365d": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/amazon.SellerRatingPeriod"
+            }
+          ],
+          "description": "Last 12 months. Omitted when Amazon gives no figures."
+        },
+        "90d": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/amazon.SellerRatingPeriod"
+            }
+          ],
+          "description": "Last 90 days. Omitted when Amazon gives no figures."
+        },
+        "lifetime": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/amazon.SellerRatingPeriod"
+            }
+          ],
+          "description": "All time. Omitted when Amazon gives no figures."
         }
       },
       "type": "object"
@@ -455,6 +1407,38 @@
       },
       "type": "object"
     },
+    "amazon.dealsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/amazon.DealsPage"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "amazon.productOffersResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/amazon.OfferList"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "amazon.productResponseDoc": {
       "properties": {
         "code": {
@@ -463,6 +1447,41 @@
         },
         "data": {
           "$ref": "#/definitions/amazon.Product"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "amazon.searchDepartmentsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "items": {
+            "$ref": "#/definitions/amazon.SearchDepartment"
+          },
+          "type": "array"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "amazon.searchFiltersResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/amazon.SearchFilters"
         },
         "msg": {
           "example": "OK",
@@ -482,6 +1501,38 @@
             "$ref": "#/definitions/amazon.SearchResponseItem"
           },
           "type": "array"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "amazon.sellerFeedbackResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/amazon.SellerFeedback"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "amazon.sellerResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/amazon.Seller"
         },
         "msg": {
           "example": "OK",
@@ -519,8 +1570,16 @@
         "data": {
           "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
         },
+        "error_code": {
+          "description": "ErrorCode is a stable text code for the failure. Only errors have it.",
+          "type": "string"
+        },
         "msg": {
           "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        },
+        "retryable": {
+          "description": "Retryable tells whether the same request may succeed later without a change. Only errors have it.",
+          "type": "boolean"
         }
       },
       "type": "object"
@@ -553,7 +1612,7 @@
         "consumes": [
           "application/json"
         ],
-        "description": "Returns one page of a ranked Amazon chart (Best Sellers, New Releases, or Most Wished For) for a department or department subcategory on `amazon.com`. Discover valid department/node values with amazon-charts-categories.",
+        "description": "Returns one page of a ranked Amazon chart (Best Sellers, New Releases, or Most Wished For) for a department or department subcategory. Discover valid department/node values with amazon-charts-categories. Reads amazon.com by default; `marketplace` selects another of Amazon's 23 country sites.",
         "operationId": "amazon-charts",
         "parameters": [
           {
@@ -590,6 +1649,38 @@
             "name": "page",
             "type": "integer",
             "x-example": 1
+          },
+          {
+            "default": "us",
+            "description": "Amazon country site",
+            "enum": [
+              "us",
+              "ca",
+              "mx",
+              "br",
+              "uk",
+              "ie",
+              "de",
+              "fr",
+              "it",
+              "es",
+              "nl",
+              "be",
+              "se",
+              "pl",
+              "tr",
+              "ae",
+              "sa",
+              "eg",
+              "in",
+              "jp",
+              "sg",
+              "au",
+              "za"
+            ],
+            "in": "query",
+            "name": "marketplace",
+            "type": "string"
           }
         ],
         "produces": [
@@ -649,7 +1740,7 @@
         "consumes": [
           "application/json"
         ],
-        "description": "Returns the department and subcategory values amazon-charts accepts for a given chart. Omit department to list a chart's top-level departments; pass a department (and optionally a node) to get that category's own name plus its immediate child categories.",
+        "description": "Returns the department and subcategory values amazon-charts accepts for a given chart. Omit department to list a chart's top-level departments; pass a department (and optionally a node) to get that category's own name plus its immediate child categories. Reads amazon.com by default; `marketplace` selects another of Amazon's 23 country sites, each with its own departments.",
         "operationId": "amazon-charts-categories",
         "parameters": [
           {
@@ -678,6 +1769,38 @@
             "name": "node",
             "type": "string",
             "x-example": "172541"
+          },
+          {
+            "default": "us",
+            "description": "Amazon country site",
+            "enum": [
+              "us",
+              "ca",
+              "mx",
+              "br",
+              "uk",
+              "ie",
+              "de",
+              "fr",
+              "it",
+              "es",
+              "nl",
+              "be",
+              "se",
+              "pl",
+              "tr",
+              "ae",
+              "sa",
+              "eg",
+              "in",
+              "jp",
+              "sg",
+              "au",
+              "za"
+            ],
+            "in": "query",
+            "name": "marketplace",
+            "type": "string"
           }
         ],
         "produces": [
@@ -732,12 +1855,173 @@
         ]
       }
     },
+    "/amazon/deals": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the products on the deals page, thirty per page: deal price, list price, discount, deal label and state, rating, brand and departments. Filter by department, brand, price, discount, rating and Prime program; the response lists the department and brand ids it accepts. Reads amazon.com by default; `marketplace` selects another of Amazon's 23 country sites.",
+        "operationId": "amazon-deals",
+        "parameters": [
+          {
+            "description": "Numeric department id from filters.departments",
+            "in": "query",
+            "name": "department",
+            "type": "string",
+            "x-example": "172282"
+          },
+          {
+            "description": "Numeric brand ids from filters.brands, comma-separated",
+            "in": "query",
+            "name": "brands",
+            "type": "string",
+            "x-example": "323125"
+          },
+          {
+            "description": "Lowest price in the marketplace's currency",
+            "in": "query",
+            "name": "min_price",
+            "type": "number",
+            "x-example": 20
+          },
+          {
+            "description": "Highest price in the marketplace's currency",
+            "in": "query",
+            "name": "max_price",
+            "type": "number",
+            "x-example": 100
+          },
+          {
+            "description": "Lowest discount in percent",
+            "in": "query",
+            "name": "min_discount",
+            "type": "integer",
+            "x-example": 50
+          },
+          {
+            "description": "Highest discount in percent",
+            "in": "query",
+            "name": "max_discount",
+            "type": "integer",
+            "x-example": 80
+          },
+          {
+            "description": "4 keeps products rated 4 stars and up",
+            "enum": [
+              4
+            ],
+            "in": "query",
+            "name": "min_rating",
+            "type": "integer"
+          },
+          {
+            "description": "Prime program",
+            "enum": [
+              "exclusive",
+              "early_access"
+            ],
+            "in": "query",
+            "name": "prime",
+            "type": "string"
+          },
+          {
+            "description": "1-based page number",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "default": "us",
+            "description": "Amazon country site",
+            "enum": [
+              "us",
+              "ca",
+              "mx",
+              "br",
+              "uk",
+              "ie",
+              "de",
+              "fr",
+              "it",
+              "es",
+              "nl",
+              "be",
+              "se",
+              "pl",
+              "tr",
+              "ae",
+              "sa",
+              "eg",
+              "in",
+              "jp",
+              "sg",
+              "au",
+              "za"
+            ],
+            "in": "query",
+            "name": "marketplace",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/amazon.dealsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Amazon deals",
+        "tags": [
+          "amazon"
+        ]
+      }
+    },
     "/amazon/product/{asin}": {
       "get": {
         "consumes": [
           "application/json"
         ],
-        "description": "Returns product details for an Amazon ASIN on `amazon.com`, including pricing, availability, overview data, inline review samples, and descriptive content.",
+        "description": "Returns product details for an Amazon ASIN, including price and list price, stock message, seller, delivery, category path, variants, labels, best seller ranks, competing offers, overview data, inline review samples, and descriptive content. Reads amazon.com by default; `marketplace` selects another of Amazon's 23 country sites, in English where Amazon offers it.",
         "operationId": "amazon-product",
         "parameters": [
           {
@@ -749,23 +2033,81 @@
             "x-example": "B0DGJ736JM"
           },
           {
-            "default": "en_US",
-            "description": "Amazon language",
+            "description": "Page language. Each marketplace has one, so it can be left out",
             "enum": [
-              "en_US"
+              "en_US",
+              "en_CA",
+              "es_MX",
+              "pt_BR",
+              "en_GB",
+              "en_IE",
+              "pl_PL",
+              "tr_TR",
+              "en_AE",
+              "en_IN",
+              "en_SG",
+              "en_AU",
+              "en_ZA"
             ],
             "in": "query",
             "name": "language",
             "type": "string"
           },
           {
-            "default": "USD",
-            "description": "Amazon currency",
+            "description": "Currency of the prices. Each marketplace has one, so it can be left out",
             "enum": [
-              "USD"
+              "USD",
+              "CAD",
+              "MXN",
+              "BRL",
+              "GBP",
+              "EUR",
+              "SEK",
+              "PLN",
+              "TRY",
+              "AED",
+              "SAR",
+              "EGP",
+              "INR",
+              "JPY",
+              "SGD",
+              "AUD",
+              "ZAR"
             ],
             "in": "query",
             "name": "currency",
+            "type": "string"
+          },
+          {
+            "default": "us",
+            "description": "Amazon country site",
+            "enum": [
+              "us",
+              "ca",
+              "mx",
+              "br",
+              "uk",
+              "ie",
+              "de",
+              "fr",
+              "it",
+              "es",
+              "nl",
+              "be",
+              "se",
+              "pl",
+              "tr",
+              "ae",
+              "sa",
+              "eg",
+              "in",
+              "jp",
+              "sg",
+              "au",
+              "za"
+            ],
+            "in": "query",
+            "name": "marketplace",
             "type": "string"
           }
         ],
@@ -821,24 +2163,213 @@
         ]
       }
     },
+    "/amazon/product/{asin}/offers": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns every seller's offer for an Amazon ASIN, ten per page and cheapest first: price, condition and condition note, delivery terms, who ships and who sells it, and the seller's rating. The featured offer behind the buy button comes separately. Filter by condition, Prime delivery and free shipping. Reads amazon.com by default; `marketplace` selects another of Amazon's 23 country sites.",
+        "operationId": "amazon-product-offers",
+        "parameters": [
+          {
+            "description": "Amazon ASIN",
+            "in": "path",
+            "name": "asin",
+            "required": true,
+            "type": "string",
+            "x-example": "0735211299"
+          },
+          {
+            "description": "Condition; join several with commas",
+            "enum": [
+              "new",
+              "used",
+              "used_like_new",
+              "used_very_good",
+              "used_good",
+              "used_acceptable",
+              "collectible"
+            ],
+            "in": "query",
+            "name": "condition",
+            "type": "string",
+            "x-example": "new"
+          },
+          {
+            "description": "Only offers with Prime delivery",
+            "in": "query",
+            "name": "prime",
+            "type": "boolean",
+            "x-example": false
+          },
+          {
+            "description": "Only offers with free shipping",
+            "in": "query",
+            "name": "free_shipping",
+            "type": "boolean",
+            "x-example": false
+          },
+          {
+            "description": "1-based page number",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "default": "us",
+            "description": "Amazon country site",
+            "enum": [
+              "us",
+              "ca",
+              "mx",
+              "br",
+              "uk",
+              "ie",
+              "de",
+              "fr",
+              "it",
+              "es",
+              "nl",
+              "be",
+              "se",
+              "pl",
+              "tr",
+              "ae",
+              "sa",
+              "eg",
+              "in",
+              "jp",
+              "sg",
+              "au",
+              "za"
+            ],
+            "in": "query",
+            "name": "marketplace",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/amazon.productOffersResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Amazon product offers",
+        "tags": [
+          "amazon"
+        ]
+      }
+    },
     "/amazon/search": {
       "get": {
         "consumes": [
           "application/json"
         ],
-        "description": "Searches `amazon.com` by keyword, with optional sort order and page. Each result card has the ASIN, title, link, image, price and list price, rating and review count, the bought-in-last-month figure, and flags for sponsored placement and free delivery.",
+        "description": "Searches Amazon by keyword, department, category, seller, price range and any filter Amazon shows beside its results, with optional sort order and page. Each result card has the ASIN, title, link, image, price, list price and unit price, rating and review count, labels, coupon, delivery promise, the bought-in-last-month figure, and flags for sponsored placement and free delivery. Reads amazon.com by default; `marketplace` selects another of Amazon's 23 country sites, with prices in that site's currency.",
         "operationId": "amazon-search",
         "parameters": [
           {
-            "description": "Search keyword",
+            "description": "Search keyword. Required unless department, node, refinements or seller_id is given",
             "in": "query",
             "name": "k",
-            "required": true,
             "type": "string",
             "x-example": "apple watch"
           },
           {
+            "description": "Department id from amazon-search-departments",
+            "in": "query",
+            "name": "department",
+            "type": "string",
+            "x-example": "electronics"
+          },
+          {
+            "description": "Numeric browse node (category) id from amazon-search-filters",
+            "in": "query",
+            "name": "node",
+            "type": "string",
+            "x-example": "172541"
+          },
+          {
+            "description": "Comma-separated group:value filters from amazon-search-filters. Join values of one group with a pipe",
+            "in": "query",
+            "name": "refinements",
+            "type": "string",
+            "x-example": "p_72:1248879011"
+          },
+          {
+            "description": "Lowest price in the marketplace's currency",
+            "in": "query",
+            "name": "min_price",
+            "type": "number",
+            "x-example": 50
+          },
+          {
+            "description": "Highest price in the marketplace's currency",
+            "in": "query",
+            "name": "max_price",
+            "type": "number",
+            "x-example": 100
+          },
+          {
+            "description": "Merchant id: only this seller's products",
+            "in": "query",
+            "name": "seller_id",
+            "type": "string",
+            "x-example": "A294P4X9EWVXLJ"
+          },
+          {
             "description": "Sort order",
+            "enum": [
+              "relevanceblender",
+              "relevancerank",
+              "featured-rank",
+              "price-asc-rank",
+              "price-desc-rank",
+              "review-rank",
+              "date-desc-rank",
+              "exact-aware-popularity-rank"
+            ],
             "in": "query",
             "name": "s",
             "type": "string",
@@ -850,6 +2381,38 @@
             "name": "page",
             "type": "integer",
             "x-example": 1
+          },
+          {
+            "default": "us",
+            "description": "Amazon country site",
+            "enum": [
+              "us",
+              "ca",
+              "mx",
+              "br",
+              "uk",
+              "ie",
+              "de",
+              "fr",
+              "it",
+              "es",
+              "nl",
+              "be",
+              "se",
+              "pl",
+              "tr",
+              "ae",
+              "sa",
+              "eg",
+              "in",
+              "jp",
+              "sg",
+              "au",
+              "za"
+            ],
+            "in": "query",
+            "name": "marketplace",
+            "type": "string"
           }
         ],
         "produces": [
@@ -904,12 +2467,503 @@
         ]
       }
     },
+    "/amazon/search/departments": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the departments in the search menu, read live, each with the id that amazon-search, amazon-search-filters and amazon-suggest accept as `department`. Reads amazon.com by default; `marketplace` selects another of Amazon's 23 country sites, each with its own departments.",
+        "operationId": "amazon-search-departments",
+        "parameters": [
+          {
+            "default": "us",
+            "description": "Amazon country site",
+            "enum": [
+              "us",
+              "ca",
+              "mx",
+              "br",
+              "uk",
+              "ie",
+              "de",
+              "fr",
+              "it",
+              "es",
+              "nl",
+              "be",
+              "se",
+              "pl",
+              "tr",
+              "ae",
+              "sa",
+              "eg",
+              "in",
+              "jp",
+              "sg",
+              "au",
+              "za"
+            ],
+            "in": "query",
+            "name": "marketplace",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/amazon.searchDepartmentsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Amazon search departments",
+        "tags": [
+          "amazon"
+        ]
+      }
+    },
+    "/amazon/search/filters": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns what Amazon offers to narrow a search: the number of matches, sort orders, the category list, every filter group with its options (brand, rating, delivery, condition, seller and category-specific ones) and the price range. Each value can be passed to amazon-search. Takes the same parameters as amazon-search, so filters can be added step by step. Reads amazon.com by default; `marketplace` selects another of Amazon's 23 country sites, each with its own filters.",
+        "operationId": "amazon-search-filters",
+        "parameters": [
+          {
+            "description": "Search keyword. Required unless department, node, refinements or seller_id is given",
+            "in": "query",
+            "name": "k",
+            "type": "string",
+            "x-example": "apple watch"
+          },
+          {
+            "description": "Department id from amazon-search-departments",
+            "in": "query",
+            "name": "department",
+            "type": "string",
+            "x-example": "electronics"
+          },
+          {
+            "description": "Numeric browse node (category) id from amazon-search-filters",
+            "in": "query",
+            "name": "node",
+            "type": "string",
+            "x-example": "172541"
+          },
+          {
+            "description": "Comma-separated group:value filters from amazon-search-filters. Join values of one group with a pipe",
+            "in": "query",
+            "name": "refinements",
+            "type": "string",
+            "x-example": "p_72:1248879011"
+          },
+          {
+            "description": "Lowest price in the marketplace's currency",
+            "in": "query",
+            "name": "min_price",
+            "type": "number",
+            "x-example": 50
+          },
+          {
+            "description": "Highest price in the marketplace's currency",
+            "in": "query",
+            "name": "max_price",
+            "type": "number",
+            "x-example": 100
+          },
+          {
+            "description": "Merchant id: only this seller's products",
+            "in": "query",
+            "name": "seller_id",
+            "type": "string",
+            "x-example": "A294P4X9EWVXLJ"
+          },
+          {
+            "description": "Sort order",
+            "enum": [
+              "relevanceblender",
+              "relevancerank",
+              "featured-rank",
+              "price-asc-rank",
+              "price-desc-rank",
+              "review-rank",
+              "date-desc-rank",
+              "exact-aware-popularity-rank"
+            ],
+            "in": "query",
+            "name": "s",
+            "type": "string",
+            "x-example": "review-rank"
+          },
+          {
+            "default": "us",
+            "description": "Amazon country site",
+            "enum": [
+              "us",
+              "ca",
+              "mx",
+              "br",
+              "uk",
+              "ie",
+              "de",
+              "fr",
+              "it",
+              "es",
+              "nl",
+              "be",
+              "se",
+              "pl",
+              "tr",
+              "ae",
+              "sa",
+              "eg",
+              "in",
+              "jp",
+              "sg",
+              "au",
+              "za"
+            ],
+            "in": "query",
+            "name": "marketplace",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/amazon.searchFiltersResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Amazon search filters",
+        "tags": [
+          "amazon"
+        ]
+      }
+    },
+    "/amazon/seller/{seller_id}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the public profile of a third-party seller: name, logo, description, phone, registered business name and address, star breakdowns for 30, 90 and 365 days and all time, and the return and shipping policies. Reads amazon.com by default; `marketplace` selects another of Amazon's 23 country sites.",
+        "operationId": "amazon-seller",
+        "parameters": [
+          {
+            "description": "Amazon merchant id",
+            "in": "path",
+            "name": "seller_id",
+            "required": true,
+            "type": "string",
+            "x-example": "A294P4X9EWVXLJ"
+          },
+          {
+            "default": "us",
+            "description": "Amazon country site",
+            "enum": [
+              "us",
+              "ca",
+              "mx",
+              "br",
+              "uk",
+              "ie",
+              "de",
+              "fr",
+              "it",
+              "es",
+              "nl",
+              "be",
+              "se",
+              "pl",
+              "tr",
+              "ae",
+              "sa",
+              "eg",
+              "in",
+              "jp",
+              "sg",
+              "au",
+              "za"
+            ],
+            "in": "query",
+            "name": "marketplace",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/amazon.sellerResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Retrieve an Amazon seller profile",
+        "tags": [
+          "amazon"
+        ]
+      }
+    },
+    "/amazon/seller/{seller_id}/feedback": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the feedback buyers left for a third-party seller, newest first and five per page: buyer, stars, text, date, the seller's reply, and whether Amazon struck the entry through. Filter by stars and period. Reads amazon.com by default; `marketplace` selects another of Amazon's 23 country sites.",
+        "operationId": "amazon-seller-feedback",
+        "parameters": [
+          {
+            "description": "Amazon merchant id",
+            "in": "path",
+            "name": "seller_id",
+            "required": true,
+            "type": "string",
+            "x-example": "A294P4X9EWVXLJ"
+          },
+          {
+            "default": "all",
+            "description": "Rating filter. positive is 4 and 5 stars, critical is 1 to 3",
+            "enum": [
+              "all",
+              "5",
+              "4",
+              "3",
+              "2",
+              "1",
+              "positive",
+              "critical"
+            ],
+            "in": "query",
+            "name": "rating",
+            "type": "string"
+          },
+          {
+            "default": "lifetime",
+            "description": "Period",
+            "enum": [
+              "lifetime",
+              "365d",
+              "90d",
+              "30d"
+            ],
+            "in": "query",
+            "name": "period",
+            "type": "string"
+          },
+          {
+            "description": "1-based page number",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "default": "us",
+            "description": "Amazon country site",
+            "enum": [
+              "us",
+              "ca",
+              "mx",
+              "br",
+              "uk",
+              "ie",
+              "de",
+              "fr",
+              "it",
+              "es",
+              "nl",
+              "be",
+              "se",
+              "pl",
+              "tr",
+              "ae",
+              "sa",
+              "eg",
+              "in",
+              "jp",
+              "sg",
+              "au",
+              "za"
+            ],
+            "in": "query",
+            "name": "marketplace",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/amazon.sellerFeedbackResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Amazon seller feedback",
+        "tags": [
+          "amazon"
+        ]
+      }
+    },
     "/amazon/suggest/{keyword}": {
       "get": {
         "consumes": [
           "application/json"
         ],
-        "description": "Returns Amazon's search-box autocomplete suggestions for a keyword prefix on `amazon.com`, as a plain list of suggested search phrases such as `apple watch bands`.",
+        "description": "Returns Amazon's search-box autocomplete suggestions for a keyword prefix, for the whole store or one department, as a plain list of suggested search phrases such as `apple watch bands`. Reads amazon.com by default; `marketplace` selects another of Amazon's 23 country sites.",
         "operationId": "amazon-suggest",
         "parameters": [
           {
@@ -919,6 +2973,45 @@
             "required": true,
             "type": "string",
             "x-example": "apple"
+          },
+          {
+            "description": "Department id from amazon-search-departments: suggest within it",
+            "in": "query",
+            "name": "department",
+            "type": "string",
+            "x-example": "electronics"
+          },
+          {
+            "default": "us",
+            "description": "Amazon country site",
+            "enum": [
+              "us",
+              "ca",
+              "mx",
+              "br",
+              "uk",
+              "ie",
+              "de",
+              "fr",
+              "it",
+              "es",
+              "nl",
+              "be",
+              "se",
+              "pl",
+              "tr",
+              "ae",
+              "sa",
+              "eg",
+              "in",
+              "jp",
+              "sg",
+              "au",
+              "za"
+            ],
+            "in": "query",
+            "name": "marketplace",
+            "type": "string"
           }
         ],
         "produces": [

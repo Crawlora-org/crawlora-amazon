@@ -22,23 +22,35 @@ import java.util.TreeSet;
 /** Client for the Amazon endpoints hosted by Crawlora. */
 public final class Client implements AutoCloseable {
     public static final String DEFAULT_BASE_URL = "https://api.crawlora.net/api/v1";
-    public static final int OPERATION_COUNT = 5;
+    public static final int OPERATION_COUNT = 11;
     public static final List<String> OPERATION_IDS = List.of(
             "amazon-charts",
             "amazon-charts-categories",
+            "amazon-deals",
             "amazon-product",
+            "amazon-product-offers",
             "amazon-search",
+            "amazon-search-departments",
+            "amazon-search-filters",
+            "amazon-seller",
+            "amazon-seller-feedback",
             "amazon-suggest"
     );
 
     private static final Map<String, Operation> OPERATIONS;
     static {
         Map<String, Operation> operations = new LinkedHashMap<>();
-        operations.put("amazon-charts", new Operation("amazon-charts", "GET", "/amazon/charts", Map.ofEntries(Map.entry("chart", new Param("chart", "query", true, "string", List.of("best_sellers", "new_releases", "most_wished_for"), "csv")), Map.entry("department", new Param("department", "query", true, "string", List.of(), "csv")), Map.entry("node", new Param("node", "query", false, "string", List.of(), "csv")), Map.entry("page", new Param("page", "query", false, "integer", List.of(), "csv"))), List.of("application/json")));
-        operations.put("amazon-charts-categories", new Operation("amazon-charts-categories", "GET", "/amazon/charts/categories", Map.ofEntries(Map.entry("chart", new Param("chart", "query", true, "string", List.of("best_sellers", "new_releases", "most_wished_for"), "csv")), Map.entry("department", new Param("department", "query", false, "string", List.of(), "csv")), Map.entry("node", new Param("node", "query", false, "string", List.of(), "csv"))), List.of("application/json")));
-        operations.put("amazon-product", new Operation("amazon-product", "GET", "/amazon/product/{asin}", Map.ofEntries(Map.entry("asin", new Param("asin", "path", true, "string", List.of(), "csv")), Map.entry("language", new Param("language", "query", false, "string", List.of("en_US"), "csv")), Map.entry("currency", new Param("currency", "query", false, "string", List.of("USD"), "csv"))), List.of("application/json")));
-        operations.put("amazon-search", new Operation("amazon-search", "GET", "/amazon/search", Map.ofEntries(Map.entry("k", new Param("k", "query", true, "string", List.of(), "csv")), Map.entry("s", new Param("s", "query", false, "string", List.of(), "csv")), Map.entry("page", new Param("page", "query", false, "integer", List.of(), "csv"))), List.of("application/json")));
-        operations.put("amazon-suggest", new Operation("amazon-suggest", "GET", "/amazon/suggest/{keyword}", Map.ofEntries(Map.entry("keyword", new Param("keyword", "path", true, "string", List.of(), "csv"))), List.of("application/json")));
+        operations.put("amazon-charts", new Operation("amazon-charts", "GET", "/amazon/charts", Map.ofEntries(Map.entry("chart", new Param("chart", "query", true, "string", List.of("best_sellers", "new_releases", "most_wished_for"), "csv")), Map.entry("department", new Param("department", "query", true, "string", List.of(), "csv")), Map.entry("node", new Param("node", "query", false, "string", List.of(), "csv")), Map.entry("page", new Param("page", "query", false, "integer", List.of(), "csv")), Map.entry("marketplace", new Param("marketplace", "query", false, "string", List.of("us", "ca", "mx", "br", "uk", "ie", "de", "fr", "it", "es", "nl", "be", "se", "pl", "tr", "ae", "sa", "eg", "in", "jp", "sg", "au", "za"), "csv"))), List.of("application/json")));
+        operations.put("amazon-charts-categories", new Operation("amazon-charts-categories", "GET", "/amazon/charts/categories", Map.ofEntries(Map.entry("chart", new Param("chart", "query", true, "string", List.of("best_sellers", "new_releases", "most_wished_for"), "csv")), Map.entry("department", new Param("department", "query", false, "string", List.of(), "csv")), Map.entry("node", new Param("node", "query", false, "string", List.of(), "csv")), Map.entry("marketplace", new Param("marketplace", "query", false, "string", List.of("us", "ca", "mx", "br", "uk", "ie", "de", "fr", "it", "es", "nl", "be", "se", "pl", "tr", "ae", "sa", "eg", "in", "jp", "sg", "au", "za"), "csv"))), List.of("application/json")));
+        operations.put("amazon-deals", new Operation("amazon-deals", "GET", "/amazon/deals", Map.ofEntries(Map.entry("department", new Param("department", "query", false, "string", List.of(), "csv")), Map.entry("brands", new Param("brands", "query", false, "string", List.of(), "csv")), Map.entry("min_price", new Param("min_price", "query", false, "number", List.of(), "csv")), Map.entry("max_price", new Param("max_price", "query", false, "number", List.of(), "csv")), Map.entry("min_discount", new Param("min_discount", "query", false, "integer", List.of(), "csv")), Map.entry("max_discount", new Param("max_discount", "query", false, "integer", List.of(), "csv")), Map.entry("min_rating", new Param("min_rating", "query", false, "integer", List.of("4"), "csv")), Map.entry("prime", new Param("prime", "query", false, "string", List.of("exclusive", "early_access"), "csv")), Map.entry("page", new Param("page", "query", false, "integer", List.of(), "csv")), Map.entry("marketplace", new Param("marketplace", "query", false, "string", List.of("us", "ca", "mx", "br", "uk", "ie", "de", "fr", "it", "es", "nl", "be", "se", "pl", "tr", "ae", "sa", "eg", "in", "jp", "sg", "au", "za"), "csv"))), List.of("application/json")));
+        operations.put("amazon-product", new Operation("amazon-product", "GET", "/amazon/product/{asin}", Map.ofEntries(Map.entry("asin", new Param("asin", "path", true, "string", List.of(), "csv")), Map.entry("language", new Param("language", "query", false, "string", List.of("en_US", "en_CA", "es_MX", "pt_BR", "en_GB", "en_IE", "pl_PL", "tr_TR", "en_AE", "en_IN", "en_SG", "en_AU", "en_ZA"), "csv")), Map.entry("currency", new Param("currency", "query", false, "string", List.of("USD", "CAD", "MXN", "BRL", "GBP", "EUR", "SEK", "PLN", "TRY", "AED", "SAR", "EGP", "INR", "JPY", "SGD", "AUD", "ZAR"), "csv")), Map.entry("marketplace", new Param("marketplace", "query", false, "string", List.of("us", "ca", "mx", "br", "uk", "ie", "de", "fr", "it", "es", "nl", "be", "se", "pl", "tr", "ae", "sa", "eg", "in", "jp", "sg", "au", "za"), "csv"))), List.of("application/json")));
+        operations.put("amazon-product-offers", new Operation("amazon-product-offers", "GET", "/amazon/product/{asin}/offers", Map.ofEntries(Map.entry("asin", new Param("asin", "path", true, "string", List.of(), "csv")), Map.entry("condition", new Param("condition", "query", false, "string", List.of("new", "used", "used_like_new", "used_very_good", "used_good", "used_acceptable", "collectible"), "csv")), Map.entry("prime", new Param("prime", "query", false, "boolean", List.of(), "csv")), Map.entry("free_shipping", new Param("free_shipping", "query", false, "boolean", List.of(), "csv")), Map.entry("page", new Param("page", "query", false, "integer", List.of(), "csv")), Map.entry("marketplace", new Param("marketplace", "query", false, "string", List.of("us", "ca", "mx", "br", "uk", "ie", "de", "fr", "it", "es", "nl", "be", "se", "pl", "tr", "ae", "sa", "eg", "in", "jp", "sg", "au", "za"), "csv"))), List.of("application/json")));
+        operations.put("amazon-search", new Operation("amazon-search", "GET", "/amazon/search", Map.ofEntries(Map.entry("k", new Param("k", "query", false, "string", List.of(), "csv")), Map.entry("department", new Param("department", "query", false, "string", List.of(), "csv")), Map.entry("node", new Param("node", "query", false, "string", List.of(), "csv")), Map.entry("refinements", new Param("refinements", "query", false, "string", List.of(), "csv")), Map.entry("min_price", new Param("min_price", "query", false, "number", List.of(), "csv")), Map.entry("max_price", new Param("max_price", "query", false, "number", List.of(), "csv")), Map.entry("seller_id", new Param("seller_id", "query", false, "string", List.of(), "csv")), Map.entry("s", new Param("s", "query", false, "string", List.of("relevanceblender", "relevancerank", "featured-rank", "price-asc-rank", "price-desc-rank", "review-rank", "date-desc-rank", "exact-aware-popularity-rank"), "csv")), Map.entry("page", new Param("page", "query", false, "integer", List.of(), "csv")), Map.entry("marketplace", new Param("marketplace", "query", false, "string", List.of("us", "ca", "mx", "br", "uk", "ie", "de", "fr", "it", "es", "nl", "be", "se", "pl", "tr", "ae", "sa", "eg", "in", "jp", "sg", "au", "za"), "csv"))), List.of("application/json")));
+        operations.put("amazon-search-departments", new Operation("amazon-search-departments", "GET", "/amazon/search/departments", Map.ofEntries(Map.entry("marketplace", new Param("marketplace", "query", false, "string", List.of("us", "ca", "mx", "br", "uk", "ie", "de", "fr", "it", "es", "nl", "be", "se", "pl", "tr", "ae", "sa", "eg", "in", "jp", "sg", "au", "za"), "csv"))), List.of("application/json")));
+        operations.put("amazon-search-filters", new Operation("amazon-search-filters", "GET", "/amazon/search/filters", Map.ofEntries(Map.entry("k", new Param("k", "query", false, "string", List.of(), "csv")), Map.entry("department", new Param("department", "query", false, "string", List.of(), "csv")), Map.entry("node", new Param("node", "query", false, "string", List.of(), "csv")), Map.entry("refinements", new Param("refinements", "query", false, "string", List.of(), "csv")), Map.entry("min_price", new Param("min_price", "query", false, "number", List.of(), "csv")), Map.entry("max_price", new Param("max_price", "query", false, "number", List.of(), "csv")), Map.entry("seller_id", new Param("seller_id", "query", false, "string", List.of(), "csv")), Map.entry("s", new Param("s", "query", false, "string", List.of("relevanceblender", "relevancerank", "featured-rank", "price-asc-rank", "price-desc-rank", "review-rank", "date-desc-rank", "exact-aware-popularity-rank"), "csv")), Map.entry("marketplace", new Param("marketplace", "query", false, "string", List.of("us", "ca", "mx", "br", "uk", "ie", "de", "fr", "it", "es", "nl", "be", "se", "pl", "tr", "ae", "sa", "eg", "in", "jp", "sg", "au", "za"), "csv"))), List.of("application/json")));
+        operations.put("amazon-seller", new Operation("amazon-seller", "GET", "/amazon/seller/{seller_id}", Map.ofEntries(Map.entry("seller_id", new Param("seller_id", "path", true, "string", List.of(), "csv")), Map.entry("marketplace", new Param("marketplace", "query", false, "string", List.of("us", "ca", "mx", "br", "uk", "ie", "de", "fr", "it", "es", "nl", "be", "se", "pl", "tr", "ae", "sa", "eg", "in", "jp", "sg", "au", "za"), "csv"))), List.of("application/json")));
+        operations.put("amazon-seller-feedback", new Operation("amazon-seller-feedback", "GET", "/amazon/seller/{seller_id}/feedback", Map.ofEntries(Map.entry("seller_id", new Param("seller_id", "path", true, "string", List.of(), "csv")), Map.entry("rating", new Param("rating", "query", false, "string", List.of("all", "5", "4", "3", "2", "1", "positive", "critical"), "csv")), Map.entry("period", new Param("period", "query", false, "string", List.of("lifetime", "365d", "90d", "30d"), "csv")), Map.entry("page", new Param("page", "query", false, "integer", List.of(), "csv")), Map.entry("marketplace", new Param("marketplace", "query", false, "string", List.of("us", "ca", "mx", "br", "uk", "ie", "de", "fr", "it", "es", "nl", "be", "se", "pl", "tr", "ae", "sa", "eg", "in", "jp", "sg", "au", "za"), "csv"))), List.of("application/json")));
+        operations.put("amazon-suggest", new Operation("amazon-suggest", "GET", "/amazon/suggest/{keyword}", Map.ofEntries(Map.entry("keyword", new Param("keyword", "path", true, "string", List.of(), "csv")), Map.entry("department", new Param("department", "query", false, "string", List.of(), "csv")), Map.entry("marketplace", new Param("marketplace", "query", false, "string", List.of("us", "ca", "mx", "br", "uk", "ie", "de", "fr", "it", "es", "nl", "be", "se", "pl", "tr", "ae", "sa", "eg", "in", "jp", "sg", "au", "za"), "csv"))), List.of("application/json")));
         OPERATIONS = Collections.unmodifiableMap(operations);
     }
 
@@ -77,10 +89,11 @@ public final class Client implements AutoCloseable {
         if (operation == null) throw new IllegalArgumentException("unknown Amazon operation: " + operationId);
         Map<String, ?> values = params == null ? Map.of() : params;
         boolean post = operation.method().equals("POST");
+        boolean hasBodyParam = !operation.bodyParam().isEmpty();
         Set<String> unknown = new TreeSet<>(values.keySet());
         unknown.removeAll(operation.params().keySet());
         // POST operations take their JSON body under the body parameter name or "body".
-        if (post) {
+        if (hasBodyParam) {
             unknown.remove("body");
             unknown.remove(operation.bodyParam());
         }
@@ -111,13 +124,15 @@ public final class Client implements AutoCloseable {
                 .timeout(timeout)
                 .header("x-api-key", apiKey)
                 .header("Accept", acceptHeader(operation));
-        if (post) {
+        if (hasBodyParam) {
             Object body = values.get(operation.bodyParam());
             if (body == null) body = values.get("body");
             if (body == null) throw new IllegalArgumentException("missing request body for " + operationId);
             String payload = body instanceof String text ? text : Json.write(body);
             builder.header("Content-Type", "application/json")
                     .POST(HttpRequest.BodyPublishers.ofString(payload, StandardCharsets.UTF_8));
+        } else if (post) {
+            builder.POST(HttpRequest.BodyPublishers.noBody());
         } else {
             builder.GET();
         }
@@ -147,8 +162,14 @@ public final class Client implements AutoCloseable {
 
     public Object charts(Map<String, ?> params) { return request("amazon-charts", params); }
     public Object chartsCategories(Map<String, ?> params) { return request("amazon-charts-categories", params); }
+    public Object deals(Map<String, ?> params) { return request("amazon-deals", params); }
     public Object product(Map<String, ?> params) { return request("amazon-product", params); }
+    public Object productOffers(Map<String, ?> params) { return request("amazon-product-offers", params); }
     public Object search(Map<String, ?> params) { return request("amazon-search", params); }
+    public Object searchDepartments(Map<String, ?> params) { return request("amazon-search-departments", params); }
+    public Object searchFilters(Map<String, ?> params) { return request("amazon-search-filters", params); }
+    public Object seller(Map<String, ?> params) { return request("amazon-seller", params); }
+    public Object sellerFeedback(Map<String, ?> params) { return request("amazon-seller-feedback", params); }
     public Object suggest(Map<String, ?> params) { return request("amazon-suggest", params); }
 
     private static String acceptHeader(Operation operation) {

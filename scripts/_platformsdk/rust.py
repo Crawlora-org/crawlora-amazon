@@ -149,10 +149,30 @@ def emit(root: Path, config: dict[str, Any], spec: dict[str, Any], assets: Path)
 
     example = _quickstart(model, generator, config, spec, assets)
 
+    display = str(config["display_name"])
+    if platform == "jobs":
+        service_description = (
+            "It retrieves public job board data through Crawlora's hosted API.\n"
+            "Requests use your Crawlora account and follow its billing plan. Crawlora operates\n"
+            "independently of the job board providers."
+        )
+    elif platform in {"web", "datasets"}:
+        service_description = (
+            "Requests go to Crawlora's hosted API and follow your account's billing plan."
+        )
+    else:
+        service_description = (
+            f"It calls Crawlora's hosted service; it does not scrape {display}\n"
+            "locally. Requests use your Crawlora account and follow its billing plan. Crawlora\n"
+            f"is independent from and not affiliated with or endorsed by {display} or\n"
+            "its owners."
+        )
+
     values = {
         "PLATFORM": platform,
         "START_LINKS": start_links("crates.io", platform, "rust"),
-        "DISPLAY_NAME": str(config["display_name"]),
+        "DISPLAY_NAME": display,
+        "RUST_SERVICE_DESCRIPTION": service_description,
         "CLASS_NAME": str(config["class_name"]),
         "RUST_MODULE_NAME": module_name,
         "RUST_CRATE_NAME": crate_name,

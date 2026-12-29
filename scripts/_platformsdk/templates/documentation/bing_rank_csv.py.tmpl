@@ -33,7 +33,7 @@ def main() -> None:
                 hostname = (urlsplit(url).hostname or "").lower().rstrip(".")
                 position = item.get("position")
                 if isinstance(position, int) and (hostname == domain or hostname.endswith("." + domain)):
-                    rank = (page - 1) * count + position
+                    rank = position
                     match_url = url
                     break
             next_page = data.get("pagination", {}).get("next_page")

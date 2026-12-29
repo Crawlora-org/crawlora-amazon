@@ -42,24 +42,24 @@ class ClientTest {
     @AfterEach void stopServer() { if (server != null) server.stop(0); }
 
     @Test void platformCatalogIsAnExactAllowlistAndExposesDirectMethod() throws Exception {
-        assertEquals(5, Client.OPERATION_IDS.size());
-        assertEquals(List.of("amazon-charts", "amazon-charts-categories", "amazon-product", "amazon-search", "amazon-suggest"), Client.OPERATION_IDS);
+        assertEquals(11, Client.OPERATION_IDS.size());
+        assertEquals(List.of("amazon-charts", "amazon-charts-categories", "amazon-deals", "amazon-product", "amazon-product-offers", "amazon-search", "amazon-search-departments", "amazon-search-filters", "amazon-seller", "amazon-seller-feedback", "amazon-suggest"), Client.OPERATION_IDS);
         assertEquals(new java.util.TreeSet<>(Client.OPERATION_IDS), new java.util.TreeSet<>(Client.operations().keySet()));
         assertEquals(Client.OPERATION_IDS.size(), new Client("key").getOperationCount());
         try (Client client = new Client("test-key", baseUrl, Duration.ofSeconds(2))) {
             assertThrows(IllegalArgumentException.class, () -> client.request("instagram-search", Map.of()));
-            Object result = client.request("amazon-charts", Map.ofEntries(Map.entry("chart", "best_sellers"), Map.entry("department", "value &/one")));
+            Object result = client.request("amazon-suggest", Map.ofEntries(Map.entry("keyword", "path /one"), Map.entry("department", "value &/one")));
             assertInstanceOf(Map.class, result);
             assertEquals("test-key", seenKey.get());
             assertTrue(seenUri.get().startsWith("/api/v1/"));
             assertTrue(seenUri.get().contains("%26"), "query values should be URL encoded");
-            // This operation has no path parameters to encode.
+            assertTrue(seenUri.get().contains("path%20%2Fone"), "path values should be URL encoded");
         }
     }
 
     @Test void directMethodUsesTheSameOperationDispatch() throws Exception {
         try (Client client = new Client("test-key", baseUrl, Duration.ofSeconds(2))) {
-            Object result = Client.class.getMethod("charts", Map.class).invoke(client, Map.ofEntries(Map.entry("chart", "best_sellers"), Map.entry("department", "value &/one")));
+            Object result = Client.class.getMethod("suggest", Map.class).invoke(client, Map.ofEntries(Map.entry("keyword", "path /one"), Map.entry("department", "value &/one")));
             assertInstanceOf(Map.class, result);
         }
     }
@@ -77,14 +77,14 @@ class ClientTest {
         body = "{\"code\":422,\"msg\":\"bad input\"}";
         try (Client client = new Client("test-key", baseUrl, Duration.ofSeconds(2))) {
             CrawloraException error = assertThrows(CrawloraException.class,
-                    () -> client.request("amazon-charts", Map.ofEntries(Map.entry("chart", "best_sellers"), Map.entry("department", "value &/one"))));
+                    () -> client.request("amazon-suggest", Map.ofEntries(Map.entry("keyword", "path /one"), Map.entry("department", "value &/one"))));
             assertEquals(422, error.statusCode());
             assertTrue(error.getMessage().contains("bad input"));
         }
         status = 200;
         delayMillis = 250;
         try (Client client = new Client("test-key", baseUrl, Duration.ofMillis(20))) {
-            assertThrows(CrawloraException.class, () -> client.request("amazon-charts", Map.ofEntries(Map.entry("chart", "best_sellers"), Map.entry("department", "value &/one"))));
+            assertThrows(CrawloraException.class, () -> client.request("amazon-suggest", Map.ofEntries(Map.entry("keyword", "path /one"), Map.entry("department", "value &/one"))));
         }
     }
 
@@ -92,6 +92,6 @@ class ClientTest {
         assertThrows(IllegalArgumentException.class, () -> new Client("key", baseUrl, Duration.ofSeconds(1)).request("amazon-charts", Map.ofEntries(Map.entry("chart", "__invalid_java_test_enum__"), Map.entry("department", "sample"))));
         Client client = new Client("key", baseUrl, Duration.ofSeconds(1));
         client.close();
-        assertThrows(IllegalStateException.class, () -> client.request("amazon-charts", Map.ofEntries(Map.entry("chart", "best_sellers"), Map.entry("department", "value &/one"))));
+        assertThrows(IllegalStateException.class, () -> client.request("amazon-suggest", Map.ofEntries(Map.entry("keyword", "path /one"), Map.entry("department", "value &/one"))));
     }
 }

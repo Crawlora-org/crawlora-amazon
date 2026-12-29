@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any
 from xml.sax.saxutils import escape
 
+from .documentation import _model_example_call
 from .utm import crawlora_url, start_links
 
 
@@ -153,7 +154,7 @@ def emit(root: Path, config: dict, spec: dict, assets: Path) -> None:
         raise ValueError("the sliced specification contains no operations")
     for op_id, operation in model.operations.items():
         if operation["method"] != "GET" and (
-            operation["method"] != "POST" or not operation.get("bodyParam") or operation.get("formParams")
+            operation["method"] != "POST" or operation.get("formParams")
         ):
             raise ValueError(f"platform Java client supports GET and JSON-body POST only: {op_id}")
 
@@ -166,6 +167,22 @@ def emit(root: Path, config: dict, spec: dict, assets: Path) -> None:
     )
     package_slug = re.sub(r"[^a-z0-9_]", "_", platform.lower())
     package_name = f"net.crawlora.{package_slug}"
+    operation_rows = [
+        _operation_source(op_id, op, model.meta[op_id]["params"])
+        for op_id, op in model.operations.items()
+    ]
+    operation_chunk_methods = ""
+    # The JVM limits the bytecode of the static initializer to 64 KiB.
+    # Large catalogs populate the same map in smaller methods.
+    if len(operation_rows) > 40:
+        chunks = [operation_rows[start:start + 40] for start in range(0, len(operation_rows), 40)]
+        operation_rows = [f"        addOperations{index}(operations);" for index in range(len(chunks))]
+        operation_chunk_methods = "".join(
+            f"\n    private static void addOperations{index}(Map<String, Operation> operations) {{\n"
+            + "\n".join(chunk)
+            + "\n    }\n"
+            for index, chunk in enumerate(chunks)
+        )
     values = {
         "platform": platform,
         "display_name": config["display_name"],
@@ -190,10 +207,8 @@ def emit(root: Path, config: dict, spec: dict, assets: Path) -> None:
         "operation_count": str(model.operation_count),
         "operation_ids": ",\n".join(f"            {_quote(op_id)}" for op_id in sorted(model.operations)),
         "operation_id_values": ", ".join(_quote(op_id) for op_id in sorted(model.operations)),
-        "operation_rows": "\n".join(
-            _operation_source(op_id, op, model.meta[op_id]["params"])
-            for op_id, op in model.operations.items()
-        ),
+        "operation_rows": "\n".join(operation_rows),
+        "operation_chunk_methods": operation_chunk_methods,
         "direct_methods": "\n".join(
             f"    public Object {name}(Map<String, ?> params) {{ return request({_quote(op_id)}, params); }}"
             for name, op_id in _method_aliases(model)
@@ -230,7 +245,7 @@ def emit(root: Path, config: dict, spec: dict, assets: Path) -> None:
         else "            // This operation has no query parameters to encode."
     )
     aliases = {op_id: method for group in model.groups.values() for method, op_id in group.items()}
-    java_example = _JAVA_EXAMPLE_CALLS.get(platform)
+    java_example = _JAVA_EXAMPLE_CALLS.get(platform) or _model_example_call(platform, model)
     if java_example:
         usage_operation, example_params = java_example
         if usage_operation not in model.meta:

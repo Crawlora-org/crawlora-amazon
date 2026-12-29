@@ -55,11 +55,13 @@ def emit(root: Path, config: dict[str, Any], spec: dict[str, Any], assets: Path)
     from .documentation import endpoint_table_from_spec, public_api_summary, seo_keywords
 
     templates = Path(__file__).resolve().parent / "templates" / "php"
+    display = config.get("display_name", platform.title())
     values = {
         "PLATFORM": platform,
         "START_LINKS": start_links("packagist", platform, "php"),
-        "API_PATH_PREFIX": str(config.get("api_path_prefix", "/" + platform + "/")),
-        "DISPLAY_NAME": config.get("display_name", platform.title()),
+        "EXAMPLE_PATH_PREFIX": operations[example_operation]["path"].split("{", 1)[0],
+        "DISPLAY_NAME": display,
+        "DIRECT_ACCESS_NOTE": "" if platform in {"jobs", "web", "datasets"} else f" It does not call or scrape {display} directly.",
         "CLASS_NAME": class_name,
         "PACKAGE_NAME": package_name,
         "VERSION": version,
