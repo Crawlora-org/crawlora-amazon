@@ -1,6 +1,6 @@
 # crawlora-amazon — Amazon API client for Python
 
-Python client for Crawlora's hosted Amazon API. It exposes 5 API endpoints covering product search, suggestions, product details, and chart/category discovery. Requests go to [Crawlora](https://crawlora.net/?utm_source=pypi&utm_medium=referral&utm_campaign=platform-clients&utm_content=amazon-python-homepage); the package does not run a browser or scrape
+Python client for Crawlora's hosted Amazon API. It exposes 11 API endpoints covering product search and filters, suggestions, departments, product details and offers, charts and categories, deals, seller profiles, and seller feedback. Requests go to [Crawlora](https://crawlora.net/?utm_source=pypi&utm_medium=referral&utm_campaign=platform-clients&utm_content=amazon-python-homepage); the package does not run a browser or scrape
 Amazon locally. A Crawlora account and `CRAWLORA_API_KEY` are required,
 and API use is billed under your Crawlora account. Crawlora is independent from and not endorsed by
 Amazon or its owners.
@@ -77,8 +77,14 @@ This package exposes every route below through direct snake_case methods and the
 | --- | --- | --- | --- |
 | `GET` | `/amazon/charts` | `amazon-charts` | Amazon product charts |
 | `GET` | `/amazon/charts/categories` | `amazon-charts-categories` | Amazon chart categories |
+| `GET` | `/amazon/deals` | `amazon-deals` | List Amazon deals |
 | `GET` | `/amazon/product/{asin}` | `amazon-product` | Retrieve Amazon product details |
+| `GET` | `/amazon/product/{asin}/offers` | `amazon-product-offers` | List Amazon product offers |
 | `GET` | `/amazon/search` | `amazon-search` | Search Amazon products |
+| `GET` | `/amazon/search/departments` | `amazon-search-departments` | List Amazon search departments |
+| `GET` | `/amazon/search/filters` | `amazon-search-filters` | List Amazon search filters |
+| `GET` | `/amazon/seller/{seller_id}` | `amazon-seller` | Retrieve an Amazon seller profile |
+| `GET` | `/amazon/seller/{seller_id}/feedback` | `amazon-seller-feedback` | List Amazon seller feedback |
 | `GET` | `/amazon/suggest/{keyword}` | `amazon-suggest` | Retrieve Amazon search suggestions |
 
 ## Configuration

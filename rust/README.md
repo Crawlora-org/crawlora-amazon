@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 Official async Rust client for Crawlora's hosted Amazon API. It exposes
-typed request parameters and response handling for 5 public
+typed request parameters and response handling for 11 public
 operations. It calls Crawlora's hosted service; it does not scrape Amazon
 locally. Requests use your Crawlora account and follow its billing plan. Crawlora
 is independent from and not affiliated with or endorsed by Amazon or
@@ -29,7 +29,7 @@ To pin a release directly in `Cargo.toml`:
 
 ```toml
 [dependencies]
-crawlora-amazon = "0.1.3"
+crawlora-amazon = "0.2.0"
 ```
 
 Create an account at [crawlora.net](https://crawlora.net/signup?utm_source=crates.io&utm_medium=referral&utm_campaign=platform-clients&utm_content=amazon-rust-signup), then [create an API key](https://crawlora.net/app/api-keys?utm_source=crates.io&utm_medium=referral&utm_campaign=platform-clients&utm_content=amazon-rust-api-keys). Keep the key out of source control and load it from the environment:

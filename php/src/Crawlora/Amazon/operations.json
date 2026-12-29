@@ -1,18 +1,30 @@
 {
   "platform": "amazon",
-  "operationCount": 5,
+  "operationCount": 11,
   "operationIds": [
     "amazon-charts",
     "amazon-charts-categories",
+    "amazon-deals",
     "amazon-product",
+    "amazon-product-offers",
     "amazon-search",
+    "amazon-search-departments",
+    "amazon-search-filters",
+    "amazon-seller",
+    "amazon-seller-feedback",
     "amazon-suggest"
   ],
   "methods": {
     "charts": "amazon-charts",
     "charts_categories": "amazon-charts-categories",
+    "deals": "amazon-deals",
     "product": "amazon-product",
+    "product_offers": "amazon-product-offers",
     "search": "amazon-search",
+    "search_departments": "amazon-search-departments",
+    "search_filters": "amazon-search-filters",
+    "seller": "amazon-seller",
+    "seller_feedback": "amazon-seller-feedback",
     "suggest": "amazon-suggest"
   },
   "operations": {
@@ -48,6 +60,36 @@
           "name": "page",
           "in": "query",
           "type": "integer"
+        },
+        {
+          "name": "marketplace",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "us",
+            "ca",
+            "mx",
+            "br",
+            "uk",
+            "ie",
+            "de",
+            "fr",
+            "it",
+            "es",
+            "nl",
+            "be",
+            "se",
+            "pl",
+            "tr",
+            "ae",
+            "sa",
+            "eg",
+            "in",
+            "jp",
+            "sg",
+            "au",
+            "za"
+          ]
         }
       ],
       "bodyParam": null,
@@ -87,6 +129,38 @@
           "name": "page",
           "type": "integer",
           "x-example": 1
+        },
+        {
+          "default": "us",
+          "description": "Amazon country site",
+          "enum": [
+            "us",
+            "ca",
+            "mx",
+            "br",
+            "uk",
+            "ie",
+            "de",
+            "fr",
+            "it",
+            "es",
+            "nl",
+            "be",
+            "se",
+            "pl",
+            "tr",
+            "ae",
+            "sa",
+            "eg",
+            "in",
+            "jp",
+            "sg",
+            "au",
+            "za"
+          ],
+          "in": "query",
+          "name": "marketplace",
+          "type": "string"
         }
       ],
       "produces": [
@@ -122,6 +196,36 @@
           "name": "node",
           "in": "query",
           "type": "string"
+        },
+        {
+          "name": "marketplace",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "us",
+            "ca",
+            "mx",
+            "br",
+            "uk",
+            "ie",
+            "de",
+            "fr",
+            "it",
+            "es",
+            "nl",
+            "be",
+            "se",
+            "pl",
+            "tr",
+            "ae",
+            "sa",
+            "eg",
+            "in",
+            "jp",
+            "sg",
+            "au",
+            "za"
+          ]
         }
       ],
       "bodyParam": null,
@@ -153,6 +257,238 @@
           "name": "node",
           "type": "string",
           "x-example": "172541"
+        },
+        {
+          "default": "us",
+          "description": "Amazon country site",
+          "enum": [
+            "us",
+            "ca",
+            "mx",
+            "br",
+            "uk",
+            "ie",
+            "de",
+            "fr",
+            "it",
+            "es",
+            "nl",
+            "be",
+            "se",
+            "pl",
+            "tr",
+            "ae",
+            "sa",
+            "eg",
+            "in",
+            "jp",
+            "sg",
+            "au",
+            "za"
+          ],
+          "in": "query",
+          "name": "marketplace",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "amazon-deals": {
+      "id": "amazon-deals",
+      "method": "GET",
+      "path": "/amazon/deals",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "department",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "brands",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "min_price",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "max_price",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "min_discount",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "max_discount",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "min_rating",
+          "in": "query",
+          "type": "integer",
+          "enum": [
+            "4"
+          ]
+        },
+        {
+          "name": "prime",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "exclusive",
+            "early_access"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "marketplace",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "us",
+            "ca",
+            "mx",
+            "br",
+            "uk",
+            "ie",
+            "de",
+            "fr",
+            "it",
+            "es",
+            "nl",
+            "be",
+            "se",
+            "pl",
+            "tr",
+            "ae",
+            "sa",
+            "eg",
+            "in",
+            "jp",
+            "sg",
+            "au",
+            "za"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric department id from filters.departments",
+          "in": "query",
+          "name": "department",
+          "type": "string",
+          "x-example": "172282"
+        },
+        {
+          "description": "Numeric brand ids from filters.brands, comma-separated",
+          "in": "query",
+          "name": "brands",
+          "type": "string",
+          "x-example": "323125"
+        },
+        {
+          "description": "Lowest price in the marketplace's currency",
+          "in": "query",
+          "name": "min_price",
+          "type": "number",
+          "x-example": 20
+        },
+        {
+          "description": "Highest price in the marketplace's currency",
+          "in": "query",
+          "name": "max_price",
+          "type": "number",
+          "x-example": 100
+        },
+        {
+          "description": "Lowest discount in percent",
+          "in": "query",
+          "name": "min_discount",
+          "type": "integer",
+          "x-example": 50
+        },
+        {
+          "description": "Highest discount in percent",
+          "in": "query",
+          "name": "max_discount",
+          "type": "integer",
+          "x-example": 80
+        },
+        {
+          "description": "4 keeps products rated 4 stars and up",
+          "enum": [
+            4
+          ],
+          "in": "query",
+          "name": "min_rating",
+          "type": "integer"
+        },
+        {
+          "description": "Prime program",
+          "enum": [
+            "exclusive",
+            "early_access"
+          ],
+          "in": "query",
+          "name": "prime",
+          "type": "string"
+        },
+        {
+          "description": "1-based page number",
+          "in": "query",
+          "name": "page",
+          "type": "integer",
+          "x-example": 1
+        },
+        {
+          "default": "us",
+          "description": "Amazon country site",
+          "enum": [
+            "us",
+            "ca",
+            "mx",
+            "br",
+            "uk",
+            "ie",
+            "de",
+            "fr",
+            "it",
+            "es",
+            "nl",
+            "be",
+            "se",
+            "pl",
+            "tr",
+            "ae",
+            "sa",
+            "eg",
+            "in",
+            "jp",
+            "sg",
+            "au",
+            "za"
+          ],
+          "in": "query",
+          "name": "marketplace",
+          "type": "string"
         }
       ],
       "produces": [
@@ -175,7 +511,19 @@
           "in": "query",
           "type": "string",
           "enum": [
-            "en_US"
+            "en_US",
+            "en_CA",
+            "es_MX",
+            "pt_BR",
+            "en_GB",
+            "en_IE",
+            "pl_PL",
+            "tr_TR",
+            "en_AE",
+            "en_IN",
+            "en_SG",
+            "en_AU",
+            "en_ZA"
           ]
         },
         {
@@ -183,7 +531,53 @@
           "in": "query",
           "type": "string",
           "enum": [
-            "USD"
+            "USD",
+            "CAD",
+            "MXN",
+            "BRL",
+            "GBP",
+            "EUR",
+            "SEK",
+            "PLN",
+            "TRY",
+            "AED",
+            "SAR",
+            "EGP",
+            "INR",
+            "JPY",
+            "SGD",
+            "AUD",
+            "ZAR"
+          ]
+        },
+        {
+          "name": "marketplace",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "us",
+            "ca",
+            "mx",
+            "br",
+            "uk",
+            "ie",
+            "de",
+            "fr",
+            "it",
+            "es",
+            "nl",
+            "be",
+            "se",
+            "pl",
+            "tr",
+            "ae",
+            "sa",
+            "eg",
+            "in",
+            "jp",
+            "sg",
+            "au",
+            "za"
           ]
         }
       ],
@@ -199,23 +593,237 @@
           "x-example": "B0DGJ736JM"
         },
         {
-          "default": "en_US",
-          "description": "Amazon language",
+          "description": "Page language. Each marketplace has one, so it can be left out",
           "enum": [
-            "en_US"
+            "en_US",
+            "en_CA",
+            "es_MX",
+            "pt_BR",
+            "en_GB",
+            "en_IE",
+            "pl_PL",
+            "tr_TR",
+            "en_AE",
+            "en_IN",
+            "en_SG",
+            "en_AU",
+            "en_ZA"
           ],
           "in": "query",
           "name": "language",
           "type": "string"
         },
         {
-          "default": "USD",
-          "description": "Amazon currency",
+          "description": "Currency of the prices. Each marketplace has one, so it can be left out",
           "enum": [
-            "USD"
+            "USD",
+            "CAD",
+            "MXN",
+            "BRL",
+            "GBP",
+            "EUR",
+            "SEK",
+            "PLN",
+            "TRY",
+            "AED",
+            "SAR",
+            "EGP",
+            "INR",
+            "JPY",
+            "SGD",
+            "AUD",
+            "ZAR"
           ],
           "in": "query",
           "name": "currency",
+          "type": "string"
+        },
+        {
+          "default": "us",
+          "description": "Amazon country site",
+          "enum": [
+            "us",
+            "ca",
+            "mx",
+            "br",
+            "uk",
+            "ie",
+            "de",
+            "fr",
+            "it",
+            "es",
+            "nl",
+            "be",
+            "se",
+            "pl",
+            "tr",
+            "ae",
+            "sa",
+            "eg",
+            "in",
+            "jp",
+            "sg",
+            "au",
+            "za"
+          ],
+          "in": "query",
+          "name": "marketplace",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "amazon-product-offers": {
+      "id": "amazon-product-offers",
+      "method": "GET",
+      "path": "/amazon/product/{asin}/offers",
+      "pathParams": [
+        "asin"
+      ],
+      "queryParams": [
+        {
+          "name": "condition",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "new",
+            "used",
+            "used_like_new",
+            "used_very_good",
+            "used_good",
+            "used_acceptable",
+            "collectible"
+          ]
+        },
+        {
+          "name": "prime",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "free_shipping",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "marketplace",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "us",
+            "ca",
+            "mx",
+            "br",
+            "uk",
+            "ie",
+            "de",
+            "fr",
+            "it",
+            "es",
+            "nl",
+            "be",
+            "se",
+            "pl",
+            "tr",
+            "ae",
+            "sa",
+            "eg",
+            "in",
+            "jp",
+            "sg",
+            "au",
+            "za"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Amazon ASIN",
+          "in": "path",
+          "name": "asin",
+          "required": true,
+          "type": "string",
+          "x-example": "0735211299"
+        },
+        {
+          "description": "Condition; join several with commas",
+          "enum": [
+            "new",
+            "used",
+            "used_like_new",
+            "used_very_good",
+            "used_good",
+            "used_acceptable",
+            "collectible"
+          ],
+          "in": "query",
+          "name": "condition",
+          "type": "string",
+          "x-example": "new"
+        },
+        {
+          "description": "Only offers with Prime delivery",
+          "in": "query",
+          "name": "prime",
+          "type": "boolean",
+          "x-example": false
+        },
+        {
+          "description": "Only offers with free shipping",
+          "in": "query",
+          "name": "free_shipping",
+          "type": "boolean",
+          "x-example": false
+        },
+        {
+          "description": "1-based page number",
+          "in": "query",
+          "name": "page",
+          "type": "integer",
+          "x-example": 1
+        },
+        {
+          "default": "us",
+          "description": "Amazon country site",
+          "enum": [
+            "us",
+            "ca",
+            "mx",
+            "br",
+            "uk",
+            "ie",
+            "de",
+            "fr",
+            "it",
+            "es",
+            "nl",
+            "be",
+            "se",
+            "pl",
+            "tr",
+            "ae",
+            "sa",
+            "eg",
+            "in",
+            "jp",
+            "sg",
+            "au",
+            "za"
+          ],
+          "in": "query",
+          "name": "marketplace",
           "type": "string"
         }
       ],
@@ -235,33 +843,153 @@
         {
           "name": "k",
           "in": "query",
-          "type": "string",
-          "required": true
+          "type": "string"
+        },
+        {
+          "name": "department",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "node",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "refinements",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "min_price",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "max_price",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "seller_id",
+          "in": "query",
+          "type": "string"
         },
         {
           "name": "s",
           "in": "query",
-          "type": "string"
+          "type": "string",
+          "enum": [
+            "relevanceblender",
+            "relevancerank",
+            "featured-rank",
+            "price-asc-rank",
+            "price-desc-rank",
+            "review-rank",
+            "date-desc-rank",
+            "exact-aware-popularity-rank"
+          ]
         },
         {
           "name": "page",
           "in": "query",
           "type": "integer"
+        },
+        {
+          "name": "marketplace",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "us",
+            "ca",
+            "mx",
+            "br",
+            "uk",
+            "ie",
+            "de",
+            "fr",
+            "it",
+            "es",
+            "nl",
+            "be",
+            "se",
+            "pl",
+            "tr",
+            "ae",
+            "sa",
+            "eg",
+            "in",
+            "jp",
+            "sg",
+            "au",
+            "za"
+          ]
         }
       ],
       "bodyParam": null,
       "bodyRequired": false,
       "params": [
         {
-          "description": "Search keyword",
+          "description": "Search keyword. Required unless department, node, refinements or seller_id is given",
           "in": "query",
           "name": "k",
-          "required": true,
           "type": "string",
           "x-example": "apple watch"
         },
         {
+          "description": "Department id from amazon-search-departments",
+          "in": "query",
+          "name": "department",
+          "type": "string",
+          "x-example": "electronics"
+        },
+        {
+          "description": "Numeric browse node (category) id from amazon-search-filters",
+          "in": "query",
+          "name": "node",
+          "type": "string",
+          "x-example": "172541"
+        },
+        {
+          "description": "Comma-separated group:value filters from amazon-search-filters. Join values of one group with a pipe",
+          "in": "query",
+          "name": "refinements",
+          "type": "string",
+          "x-example": "p_72:1248879011"
+        },
+        {
+          "description": "Lowest price in the marketplace's currency",
+          "in": "query",
+          "name": "min_price",
+          "type": "number",
+          "x-example": 50
+        },
+        {
+          "description": "Highest price in the marketplace's currency",
+          "in": "query",
+          "name": "max_price",
+          "type": "number",
+          "x-example": 100
+        },
+        {
+          "description": "Merchant id: only this seller's products",
+          "in": "query",
+          "name": "seller_id",
+          "type": "string",
+          "x-example": "A294P4X9EWVXLJ"
+        },
+        {
           "description": "Sort order",
+          "enum": [
+            "relevanceblender",
+            "relevancerank",
+            "featured-rank",
+            "price-asc-rank",
+            "price-desc-rank",
+            "review-rank",
+            "date-desc-rank",
+            "exact-aware-popularity-rank"
+          ],
           "in": "query",
           "name": "s",
           "type": "string",
@@ -273,6 +1001,562 @@
           "name": "page",
           "type": "integer",
           "x-example": 1
+        },
+        {
+          "default": "us",
+          "description": "Amazon country site",
+          "enum": [
+            "us",
+            "ca",
+            "mx",
+            "br",
+            "uk",
+            "ie",
+            "de",
+            "fr",
+            "it",
+            "es",
+            "nl",
+            "be",
+            "se",
+            "pl",
+            "tr",
+            "ae",
+            "sa",
+            "eg",
+            "in",
+            "jp",
+            "sg",
+            "au",
+            "za"
+          ],
+          "in": "query",
+          "name": "marketplace",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "amazon-search-departments": {
+      "id": "amazon-search-departments",
+      "method": "GET",
+      "path": "/amazon/search/departments",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "marketplace",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "us",
+            "ca",
+            "mx",
+            "br",
+            "uk",
+            "ie",
+            "de",
+            "fr",
+            "it",
+            "es",
+            "nl",
+            "be",
+            "se",
+            "pl",
+            "tr",
+            "ae",
+            "sa",
+            "eg",
+            "in",
+            "jp",
+            "sg",
+            "au",
+            "za"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "us",
+          "description": "Amazon country site",
+          "enum": [
+            "us",
+            "ca",
+            "mx",
+            "br",
+            "uk",
+            "ie",
+            "de",
+            "fr",
+            "it",
+            "es",
+            "nl",
+            "be",
+            "se",
+            "pl",
+            "tr",
+            "ae",
+            "sa",
+            "eg",
+            "in",
+            "jp",
+            "sg",
+            "au",
+            "za"
+          ],
+          "in": "query",
+          "name": "marketplace",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "amazon-search-filters": {
+      "id": "amazon-search-filters",
+      "method": "GET",
+      "path": "/amazon/search/filters",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "k",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "department",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "node",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "refinements",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "min_price",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "max_price",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "seller_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "s",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "relevanceblender",
+            "relevancerank",
+            "featured-rank",
+            "price-asc-rank",
+            "price-desc-rank",
+            "review-rank",
+            "date-desc-rank",
+            "exact-aware-popularity-rank"
+          ]
+        },
+        {
+          "name": "marketplace",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "us",
+            "ca",
+            "mx",
+            "br",
+            "uk",
+            "ie",
+            "de",
+            "fr",
+            "it",
+            "es",
+            "nl",
+            "be",
+            "se",
+            "pl",
+            "tr",
+            "ae",
+            "sa",
+            "eg",
+            "in",
+            "jp",
+            "sg",
+            "au",
+            "za"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Search keyword. Required unless department, node, refinements or seller_id is given",
+          "in": "query",
+          "name": "k",
+          "type": "string",
+          "x-example": "apple watch"
+        },
+        {
+          "description": "Department id from amazon-search-departments",
+          "in": "query",
+          "name": "department",
+          "type": "string",
+          "x-example": "electronics"
+        },
+        {
+          "description": "Numeric browse node (category) id from amazon-search-filters",
+          "in": "query",
+          "name": "node",
+          "type": "string",
+          "x-example": "172541"
+        },
+        {
+          "description": "Comma-separated group:value filters from amazon-search-filters. Join values of one group with a pipe",
+          "in": "query",
+          "name": "refinements",
+          "type": "string",
+          "x-example": "p_72:1248879011"
+        },
+        {
+          "description": "Lowest price in the marketplace's currency",
+          "in": "query",
+          "name": "min_price",
+          "type": "number",
+          "x-example": 50
+        },
+        {
+          "description": "Highest price in the marketplace's currency",
+          "in": "query",
+          "name": "max_price",
+          "type": "number",
+          "x-example": 100
+        },
+        {
+          "description": "Merchant id: only this seller's products",
+          "in": "query",
+          "name": "seller_id",
+          "type": "string",
+          "x-example": "A294P4X9EWVXLJ"
+        },
+        {
+          "description": "Sort order",
+          "enum": [
+            "relevanceblender",
+            "relevancerank",
+            "featured-rank",
+            "price-asc-rank",
+            "price-desc-rank",
+            "review-rank",
+            "date-desc-rank",
+            "exact-aware-popularity-rank"
+          ],
+          "in": "query",
+          "name": "s",
+          "type": "string",
+          "x-example": "review-rank"
+        },
+        {
+          "default": "us",
+          "description": "Amazon country site",
+          "enum": [
+            "us",
+            "ca",
+            "mx",
+            "br",
+            "uk",
+            "ie",
+            "de",
+            "fr",
+            "it",
+            "es",
+            "nl",
+            "be",
+            "se",
+            "pl",
+            "tr",
+            "ae",
+            "sa",
+            "eg",
+            "in",
+            "jp",
+            "sg",
+            "au",
+            "za"
+          ],
+          "in": "query",
+          "name": "marketplace",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "amazon-seller": {
+      "id": "amazon-seller",
+      "method": "GET",
+      "path": "/amazon/seller/{seller_id}",
+      "pathParams": [
+        "seller_id"
+      ],
+      "queryParams": [
+        {
+          "name": "marketplace",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "us",
+            "ca",
+            "mx",
+            "br",
+            "uk",
+            "ie",
+            "de",
+            "fr",
+            "it",
+            "es",
+            "nl",
+            "be",
+            "se",
+            "pl",
+            "tr",
+            "ae",
+            "sa",
+            "eg",
+            "in",
+            "jp",
+            "sg",
+            "au",
+            "za"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Amazon merchant id",
+          "in": "path",
+          "name": "seller_id",
+          "required": true,
+          "type": "string",
+          "x-example": "A294P4X9EWVXLJ"
+        },
+        {
+          "default": "us",
+          "description": "Amazon country site",
+          "enum": [
+            "us",
+            "ca",
+            "mx",
+            "br",
+            "uk",
+            "ie",
+            "de",
+            "fr",
+            "it",
+            "es",
+            "nl",
+            "be",
+            "se",
+            "pl",
+            "tr",
+            "ae",
+            "sa",
+            "eg",
+            "in",
+            "jp",
+            "sg",
+            "au",
+            "za"
+          ],
+          "in": "query",
+          "name": "marketplace",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "amazon-seller-feedback": {
+      "id": "amazon-seller-feedback",
+      "method": "GET",
+      "path": "/amazon/seller/{seller_id}/feedback",
+      "pathParams": [
+        "seller_id"
+      ],
+      "queryParams": [
+        {
+          "name": "rating",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "all",
+            "5",
+            "4",
+            "3",
+            "2",
+            "1",
+            "positive",
+            "critical"
+          ]
+        },
+        {
+          "name": "period",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "lifetime",
+            "365d",
+            "90d",
+            "30d"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "marketplace",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "us",
+            "ca",
+            "mx",
+            "br",
+            "uk",
+            "ie",
+            "de",
+            "fr",
+            "it",
+            "es",
+            "nl",
+            "be",
+            "se",
+            "pl",
+            "tr",
+            "ae",
+            "sa",
+            "eg",
+            "in",
+            "jp",
+            "sg",
+            "au",
+            "za"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Amazon merchant id",
+          "in": "path",
+          "name": "seller_id",
+          "required": true,
+          "type": "string",
+          "x-example": "A294P4X9EWVXLJ"
+        },
+        {
+          "default": "all",
+          "description": "Rating filter. positive is 4 and 5 stars, critical is 1 to 3",
+          "enum": [
+            "all",
+            "5",
+            "4",
+            "3",
+            "2",
+            "1",
+            "positive",
+            "critical"
+          ],
+          "in": "query",
+          "name": "rating",
+          "type": "string"
+        },
+        {
+          "default": "lifetime",
+          "description": "Period",
+          "enum": [
+            "lifetime",
+            "365d",
+            "90d",
+            "30d"
+          ],
+          "in": "query",
+          "name": "period",
+          "type": "string"
+        },
+        {
+          "description": "1-based page number",
+          "in": "query",
+          "name": "page",
+          "type": "integer",
+          "x-example": 1
+        },
+        {
+          "default": "us",
+          "description": "Amazon country site",
+          "enum": [
+            "us",
+            "ca",
+            "mx",
+            "br",
+            "uk",
+            "ie",
+            "de",
+            "fr",
+            "it",
+            "es",
+            "nl",
+            "be",
+            "se",
+            "pl",
+            "tr",
+            "ae",
+            "sa",
+            "eg",
+            "in",
+            "jp",
+            "sg",
+            "au",
+            "za"
+          ],
+          "in": "query",
+          "name": "marketplace",
+          "type": "string"
         }
       ],
       "produces": [
@@ -289,7 +1573,43 @@
       "pathParams": [
         "keyword"
       ],
-      "queryParams": [],
+      "queryParams": [
+        {
+          "name": "department",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "marketplace",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "us",
+            "ca",
+            "mx",
+            "br",
+            "uk",
+            "ie",
+            "de",
+            "fr",
+            "it",
+            "es",
+            "nl",
+            "be",
+            "se",
+            "pl",
+            "tr",
+            "ae",
+            "sa",
+            "eg",
+            "in",
+            "jp",
+            "sg",
+            "au",
+            "za"
+          ]
+        }
+      ],
       "bodyParam": null,
       "bodyRequired": false,
       "params": [
@@ -300,6 +1620,45 @@
           "required": true,
           "type": "string",
           "x-example": "apple"
+        },
+        {
+          "description": "Department id from amazon-search-departments: suggest within it",
+          "in": "query",
+          "name": "department",
+          "type": "string",
+          "x-example": "electronics"
+        },
+        {
+          "default": "us",
+          "description": "Amazon country site",
+          "enum": [
+            "us",
+            "ca",
+            "mx",
+            "br",
+            "uk",
+            "ie",
+            "de",
+            "fr",
+            "it",
+            "es",
+            "nl",
+            "be",
+            "se",
+            "pl",
+            "tr",
+            "ae",
+            "sa",
+            "eg",
+            "in",
+            "jp",
+            "sg",
+            "au",
+            "za"
+          ],
+          "in": "query",
+          "name": "marketplace",
+          "type": "string"
         }
       ],
       "produces": [

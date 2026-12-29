@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0 — 2026-12-29
+
+- Added operations: amazon-deals, amazon-product-offers, amazon-search-departments, amazon-search-filters, amazon-seller, amazon-seller-feedback.
+- Updated operation contracts: amazon-charts, amazon-charts-categories, amazon-product, amazon-search, amazon-suggest.
+
 ## 0.1.3 — 2026-10-14
 
 - Updated operation contracts: amazon-product, amazon-search, amazon-suggest.

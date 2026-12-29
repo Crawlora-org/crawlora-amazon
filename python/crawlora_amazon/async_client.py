@@ -224,7 +224,7 @@ class AsyncCrawloraClient:
             error_class = _api_error_class(status)
             raise error_class(message, status=status, code=code, body=parsed, raw_body=raw_body, headers=resp_headers, request_id=req_id)
         if c.after_response:
-            parsed = _run_after_response(c.after_response, operation.get("id"), status, resp_headers, parsed)
+            parsed = _run_after_response(c.after_response, operation["id"], status, resp_headers, parsed)
         return parsed
 
     async def paginate(

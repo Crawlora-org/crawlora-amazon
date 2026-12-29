@@ -340,11 +340,12 @@ class CrawloraClient:
             ) from exc
         if response.status < 200 or response.status >= 300:
             code = parsed.get("code") if isinstance(parsed, dict) else None
-            message = parsed.get("msg") if isinstance(parsed, dict) and parsed.get("msg") else f"HTTP {response.status}"
+            raw_msg = parsed.get("msg") if isinstance(parsed, dict) else None
+            message = str(raw_msg) if raw_msg else f"HTTP {response.status}"
             error_class = _api_error_class(response.status)
             raise error_class(message, status=response.status, code=code, body=parsed, raw_body=raw_body, headers=response.headers, request_id=req_id)
         if self.after_response:
-            parsed = _run_after_response(self.after_response, operation.get("id"), response.status, response.headers, parsed)
+            parsed = _run_after_response(self.after_response, operation["id"], response.status, response.headers, parsed)
         return parsed
 
     def paginate(
@@ -517,14 +518,14 @@ def _validate_required_params(operation: Mapping[str, Any], params: Mapping[str,
                 raise ValueError(f"missing required {param_location} parameter: {parameter['name']}")
     if operation.get("bodyRequired"):
         body_param = operation.get("bodyParam")
-        if _is_missing(params.get(body_param)) and _is_missing(params.get("body")):
+        if _is_missing(params.get(body_param) if isinstance(body_param, str) else None) and _is_missing(params.get("body")):
             raise ValueError(f"missing required body parameter: {body_param}")
 
 
 def _validate_enum_params(operation: Mapping[str, Any], params: Mapping[str, Any]) -> None:
     for location in ("queryParams", "formParams"):
         for parameter in operation.get(location, []):
-            enum_values = parameter.get("enum") or []
+            enum_values = [_stringify_param(item) for item in (parameter.get("enum") or [])]
             value = params.get(parameter["name"])
             if not enum_values or _is_missing(value):
                 continue

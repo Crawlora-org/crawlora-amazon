@@ -6,11 +6,11 @@ import crawlora_amazon as client_package
 from crawlora_amazon.client import _Response
 
 
-TEST_OPERATION_ID = 'amazon-search'
-TEST_METHOD_NAME = 'search'
+TEST_OPERATION_ID = 'amazon-suggest'
+TEST_METHOD_NAME = 'suggest'
 TEST_GROUP_NAME = 'amazon'
-TEST_PARAMS = {'k': 'test value', 's': 'test value'}
-TEST_URL = 'https://api.example.test/amazon/search?k=test+value&s=test+value'
+TEST_PARAMS = {'department': 'test value', 'keyword': 'test value'}
+TEST_URL = 'https://api.example.test/amazon/suggest/test%20value?department=test+value'
 TEST_HAS_API_KEY = True
 
 
@@ -28,7 +28,7 @@ class MockTransport:
 class PackageTests(unittest.TestCase):
     def test_platform_metadata_and_aliases(self):
         self.assertEqual(client_package.PLATFORM, "amazon")
-        self.assertEqual(client_package.__version__, "0.1.3")
+        self.assertEqual(client_package.__version__, "0.2.0")
         self.assertIs(client_package.Client, client_package.AmazonClient)
         self.assertIs(client_package.AsyncClient, client_package.AsyncAmazonClient)
         self.assertEqual(client_package.OPERATION_COUNT, len(client_package.OPERATION_IDS))

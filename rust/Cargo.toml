@@ -1,9 +1,9 @@
 [package]
 name = "crawlora-amazon"
-version = "0.1.3"
+version = "0.2.0"
 edition = "2021"
 rust-version = "1.88"
-description = "Async Rust client for Crawlora's hosted Amazon API. Access product search, suggestions, product details, and chart/category discovery. Requires a Crawlora API key."
+description = "Async Rust client for Crawlora's hosted Amazon API. Access product search and filters, suggestions, departments, product details and offers, charts and categories, deals, seller profiles, and seller feedback. Requires a Crawlora API key."
 license = "MIT"
 homepage = "https://crawlora.net/?utm_source=crates.io&utm_medium=referral&utm_campaign=platform-clients&utm_content=amazon-rust-homepage"
 repository = "https://github.com/Crawlora-org/crawlora-amazon"

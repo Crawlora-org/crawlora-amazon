@@ -11,15 +11,23 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 import xml.etree.ElementTree as ET
 try:
     import tomllib
 except ImportError:  # pragma: no cover - Python 3.10 compatibility for public repositories.
     tomllib = None
-from typing import Any, Callable
+from typing import Any, Callable, Iterator
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urlparse
 from urllib.request import Request, urlopen
+
+
+if __package__ in {None, ""}:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    __package__ = "platformsdk"
+
+from .spec import PLATFORMS, config_for
 
 
 GITHUB_API = "https://api.github.com"
@@ -32,190 +40,22 @@ GO_PROXY = "https://proxy.golang.org"
 CRATES_IO_API = "https://crates.io/api/v1/crates"
 GITHUB_PACKAGES_API = f"{GITHUB_API}/orgs/Crawlora-org/packages"
 TIMEOUT_SECONDS = 20
-SUPPORTED = {
-    "sofascore": {
-        "repository": "Crawlora-org/crawlora-sofascore",
-        "npm": "@crawlora-org/sofascore",
-        "pypi": "crawlora-sofascore",
-        "go": "github.com/Crawlora-org/crawlora-sofascore",
-        "ruby": "crawlora-sofascore",
-        "maven_group": "net.crawlora",
-        "maven_artifact": "crawlora-sofascore",
-        "packagist": "crawlora/sofascore",
-    },
-    "flashscore": {
-        "repository": "Crawlora-org/crawlora-flashscore",
-        "npm": "@crawlora-org/flashscore",
-        "pypi": "crawlora-flashscore",
-        "go": "github.com/Crawlora-org/crawlora-flashscore",
-        "ruby": "crawlora-flashscore",
-        "maven_group": "net.crawlora",
-        "maven_artifact": "crawlora-flashscore",
-        "packagist": "crawlora/flashscore",
-    },
-    "fotmob": {
-        "repository": "Crawlora-org/crawlora-fotmob",
-        "npm": "@crawlora-org/fotmob",
-        "pypi": "crawlora-fotmob",
-        "go": "github.com/Crawlora-org/crawlora-fotmob",
-        "ruby": "crawlora-fotmob",
-        "maven_group": "net.crawlora",
-        "maven_artifact": "crawlora-fotmob",
-        "packagist": "crawlora/fotmob",
-    },
-    "youtube": {
-        "repository": "Crawlora-org/crawlora-youtube",
-        "npm": "@crawlora-org/youtube",
-        "pypi": "crawlora-youtube",
-        "go": "github.com/Crawlora-org/crawlora-youtube",
-        "ruby": "crawlora-youtube",
-        "maven_group": "net.crawlora",
-        "maven_artifact": "crawlora-youtube",
-        "packagist": "crawlora/youtube",
-    },
-    "bbb": {
-        "repository": "Crawlora-org/crawlora-bbb",
-        "npm": "@crawlora-org/bbb",
-        "pypi": "crawlora-bbb",
-        "go": "github.com/Crawlora-org/crawlora-bbb",
-        "ruby": "crawlora-bbb",
-        "maven_group": "net.crawlora",
-        "maven_artifact": "crawlora-bbb",
-        "packagist": "crawlora/bbb",
-    },
-    "reddit": {
-        "repository": "Crawlora-org/crawlora-reddit",
-        "npm": "@crawlora-org/reddit",
-        "pypi": "crawlora-reddit",
-        "go": "github.com/Crawlora-org/crawlora-reddit",
-        "ruby": "crawlora-reddit",
-        "maven_group": "net.crawlora",
-        "maven_artifact": "crawlora-reddit",
-        "packagist": "crawlora/reddit",
-    },
-    "tiktok": {
-        "repository": "Crawlora-org/crawlora-tiktok",
-        "npm": "@crawlora-org/tiktok",
-        "pypi": "crawlora-tiktok",
-        "go": "github.com/Crawlora-org/crawlora-tiktok",
-        "ruby": "crawlora-tiktok",
-        "maven_group": "net.crawlora",
-        "maven_artifact": "crawlora-tiktok",
-        "packagist": "crawlora/tiktok",
-    },
-    "amazon": {
-        "repository": "Crawlora-org/crawlora-amazon",
-        "npm": "@crawlora-org/amazon",
-        "pypi": "crawlora-amazon",
-        "go": "github.com/Crawlora-org/crawlora-amazon",
-        "ruby": "crawlora-amazon",
-        "maven_group": "net.crawlora",
-        "maven_artifact": "crawlora-amazon",
-        "packagist": "crawlora/amazon",
-    },
-    "imdb": {
-        "repository": "Crawlora-org/crawlora-imdb",
-        "npm": "@crawlora-org/imdb",
-        "pypi": "crawlora-imdb",
-        "go": "github.com/Crawlora-org/crawlora-imdb",
-        "ruby": "crawlora-imdb",
-        "maven_group": "net.crawlora",
-        "maven_artifact": "crawlora-imdb",
-        "packagist": "crawlora/imdb",
-    },
-    "google": {
-        "repository": "Crawlora-org/crawlora-google",
-        "npm": "@crawlora-org/google",
-        "pypi": "crawlora-google",
-        "go": "github.com/Crawlora-org/crawlora-google",
-        "ruby": "crawlora-google",
-        "maven_group": "net.crawlora",
-        "maven_artifact": "crawlora-google",
-        "packagist": "crawlora/google",
-    },
-    "bing": {
-        "repository": "Crawlora-org/crawlora-bing",
-        "npm": "@crawlora-org/bing",
-        "pypi": "crawlora-bing",
-        "go": "github.com/Crawlora-org/crawlora-bing",
-        "ruby": "crawlora-bing",
-        "maven_group": "net.crawlora",
-        "maven_artifact": "crawlora-bing",
-        "packagist": "crawlora/bing",
-    },
-    "brave": {
-        "repository": "Crawlora-org/crawlora-brave",
-        "npm": "@crawlora-org/brave",
-        "pypi": "crawlora-brave",
-        "go": "github.com/Crawlora-org/crawlora-brave",
-        "ruby": "crawlora-brave",
-        "maven_group": "net.crawlora",
-        "maven_artifact": "crawlora-brave",
-        "packagist": "crawlora/brave",
-    },
-    "duckduckgo": {
-        "repository": "Crawlora-org/crawlora-duckduckgo",
-        "npm": "@crawlora-org/duckduckgo",
-        "pypi": "crawlora-duckduckgo",
-        "go": "github.com/Crawlora-org/crawlora-duckduckgo",
-        "ruby": "crawlora-duckduckgo",
-        "maven_group": "net.crawlora",
-        "maven_artifact": "crawlora-duckduckgo",
-        "packagist": "crawlora/duckduckgo",
-    },
-    "ebay": {
-        "repository": "Crawlora-org/crawlora-ebay",
-        "npm": "@crawlora-org/ebay",
-        "pypi": "crawlora-ebay",
-        "go": "github.com/Crawlora-org/crawlora-ebay",
-        "ruby": "crawlora-ebay",
-        "maven_group": "net.crawlora",
-        "maven_artifact": "crawlora-ebay",
-        "packagist": "crawlora/ebay",
-    },
-    "googleplay": {
-        "repository": "Crawlora-org/crawlora-googleplay",
-        "npm": "@crawlora-org/googleplay",
-        "pypi": "crawlora-googleplay",
-        "go": "github.com/Crawlora-org/crawlora-googleplay",
-        "ruby": "crawlora-googleplay",
-        "maven_group": "net.crawlora",
-        "maven_artifact": "crawlora-googleplay",
-        "packagist": "crawlora/googleplay",
-    },
-    "appstore": {
-        "repository": "Crawlora-org/crawlora-appstore",
-        "npm": "@crawlora-org/appstore",
-        "pypi": "crawlora-appstore",
-        "go": "github.com/Crawlora-org/crawlora-appstore",
-        "ruby": "crawlora-appstore",
-        "maven_group": "net.crawlora",
-        "maven_artifact": "crawlora-appstore",
-        "packagist": "crawlora/appstore",
-    },
-    "airbnb": {
-        "repository": "Crawlora-org/crawlora-airbnb",
-        "npm": "@crawlora-org/airbnb",
-        "pypi": "crawlora-airbnb",
-        "go": "github.com/Crawlora-org/crawlora-airbnb",
-        "ruby": "crawlora-airbnb",
-        "maven_group": "net.crawlora",
-        "maven_artifact": "crawlora-airbnb",
-        "packagist": "crawlora/airbnb",
-    },
-    "spotify": {
-        "repository": "Crawlora-org/crawlora-spotify",
-        "npm": "@crawlora-org/spotify",
-        "pypi": "crawlora-spotify",
-        "go": "github.com/Crawlora-org/crawlora-spotify",
-        "ruby": "crawlora-spotify",
-        "maven_group": "net.crawlora",
-        "maven_artifact": "crawlora-spotify",
-        "packagist": "crawlora/spotify",
-    },
-}
-for _platform, _packages in SUPPORTED.items():
-    _packages["rust"] = f"crawlora-{_platform}"
+def _package_coordinates(platform: str) -> dict[str, str]:
+    config = config_for(platform)
+    return {
+        "repository": config["repository"].removeprefix("https://github.com/"),
+        "npm": config["npm_name"],
+        "pypi": config["python_name"],
+        "go": config["golang_module_name"],
+        "ruby": config["ruby_gem_name"],
+        "maven_group": config["maven_group_id"],
+        "maven_artifact": config["maven_artifact_id"],
+        "packagist": config["php_package_name"],
+        "rust": config["rust_crate_name"],
+    }
+
+
+SUPPORTED = {platform: _package_coordinates(platform) for platform in PLATFORMS}
 _VERSION = re.compile(
     r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)"
     r"(?:-((?:0|[1-9]\d*|\d*[A-Za-z-][0-9A-Za-z-]*)(?:\.(?:0|[1-9]\d*|\d*[A-Za-z-][0-9A-Za-z-]*))*))?"
@@ -235,7 +75,7 @@ def _http_json(
     opener: Callable[..., Any],
     missing_ok: bool = False,
 ) -> dict[str, Any] | None:
-    headers = {"Accept": "application/json", "User-Agent": "Crawlora-Platform-Release-Sync/1.0"}
+    headers = {"Accept": "application/json", "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"}
     if token:
         headers["Authorization"] = f"Bearer {token}"
     request = Request(url, headers=headers)
@@ -264,43 +104,69 @@ def _http_json(
     return value
 
 
-def _http_json_array(
+_GITHUB_LINK = re.compile(r'<([^<>]+)>;\s*rel="([^"]+)"')
+
+
+def _github_package_items(
     url: str,
     *,
     token: str,
     opener: Callable[..., Any],
-    missing_ok: bool = False,
-) -> list[Any] | None:
+    deadline: float | None,
+) -> Iterator[dict[str, Any]]:
     headers = {
         "Accept": "application/vnd.github+json",
-        "User-Agent": "Crawlora-Platform-Release-Sync/1.0",
+        # Outbound to api.github.com, so it must not carry the operator/product
+        # identity (repo-wide User-Agent rule, architecture_rules_test.go).
+        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
         "X-GitHub-Api-Version": "2022-11-28",
         "Authorization": f"Bearer {token}",
     }
-    request = Request(url, headers=headers)
-    try:
-        with opener(request, timeout=TIMEOUT_SECONDS) as response:
-            status = getattr(response, "status", response.getcode())
-            body = response.read()
-    except HTTPError as exc:
-        code, reason = exc.code, exc.reason
-        exc.close()
-        if missing_ok and code == 404:
-            return None
-        raise ReleaseSyncError(f"GET {url} returned HTTP {code}: {reason}") from exc
-    except (URLError, TimeoutError, OSError, http.client.HTTPException) as exc:
-        raise ReleaseSyncError(f"GET {url} failed: {exc}") from exc
-    if status != 200:
-        if missing_ok and status == 404:
-            return None
-        raise ReleaseSyncError(f"GET {url} returned HTTP {status}")
-    try:
-        value = json.loads(body)
-    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
-        raise ReleaseSyncError(f"GET {url} returned malformed JSON: {exc}") from exc
-    if not isinstance(value, list):
-        raise ReleaseSyncError(f"GET {url} returned JSON that is not an array")
-    return value
+    visited: set[str] = set()
+    while url:
+        parsed = urlparse(url)
+        if parsed.scheme != "https" or parsed.netloc != "api.github.com" or parsed.fragment:
+            raise ReleaseSyncError("GitHub Packages returned an invalid pagination URL")
+        if url in visited:
+            raise ReleaseSyncError("GitHub Packages returned a repeated pagination URL")
+        visited.add(url)
+        remaining = TIMEOUT_SECONDS if deadline is None else min(TIMEOUT_SECONDS, deadline - time.monotonic())
+        if remaining <= 0:
+            raise ReleaseSyncError("GitHub Packages lookup deadline expired")
+        request = Request(url, headers=headers)
+        try:
+            with opener(request, timeout=remaining) as response:
+                status = response.getcode()
+                body = response.read()
+                link = response.headers.get("Link")
+        except HTTPError as exc:
+            code, reason = exc.code, exc.reason
+            exc.close()
+            raise ReleaseSyncError(f"GET {url} returned HTTP {code}: {reason}") from exc
+        except (URLError, TimeoutError, OSError, http.client.HTTPException) as exc:
+            raise ReleaseSyncError(f"GET {url} failed: {exc}") from exc
+        if status != 200:
+            raise ReleaseSyncError(f"GET {url} returned HTTP {status}")
+        try:
+            value = json.loads(body)
+        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            raise ReleaseSyncError(f"GET {url} returned malformed JSON: {exc}") from exc
+        if not isinstance(value, list) or any(
+            not isinstance(item, dict) or not isinstance(item.get("name"), str) or not item["name"]
+            for item in value
+        ):
+            raise ReleaseSyncError(f"GET {url} returned malformed GitHub Packages metadata")
+        url = ""
+        if link:
+            relations = [_GITHUB_LINK.fullmatch(part.strip()) for part in re.split(r",\s*(?=<)", link)]
+            if any(relation is None for relation in relations):
+                raise ReleaseSyncError("GitHub Packages returned a malformed Link header")
+            next_urls = [relation[1] for relation in relations if relation is not None and relation[2] == "next"]
+            if len(next_urls) > 1:
+                raise ReleaseSyncError("GitHub Packages returned multiple next pages")
+            if next_urls:
+                url = next_urls[0]
+        yield from value
 
 
 def _registry_url(registry: str, name: str, version: str) -> str:
@@ -382,7 +248,7 @@ def _published(registry: str, name: str, version: str, *, opener: Callable[..., 
 
 def _maven_published(name: str, version: str, *, opener: Callable[..., Any]) -> bool:
     url = _registry_url("maven", name, version)
-    request = Request(url, headers={"Accept": "application/xml", "User-Agent": "Crawlora-Platform-Release-Sync/1.0"})
+    request = Request(url, headers={"Accept": "application/xml", "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"})
     try:
         with opener(request, timeout=TIMEOUT_SECONDS) as response:
             status = getattr(response, "status", response.getcode())
@@ -412,44 +278,38 @@ def _maven_published(name: str, version: str, *, opener: Callable[..., Any]) -> 
     return True
 
 
-def _github_package_published(
+def github_package_published(
     manifest: dict[str, str],
     version: str,
     *,
     token: str,
-    opener: Callable[..., Any],
+    opener: Callable[..., Any] = urlopen,
+    deadline: float | None = None,
 ) -> bool:
+    """Check an exact Maven version after following all relevant GitHub Packages pages."""
     packages_url = f"{GITHUB_PACKAGES_API}?package_type=maven&per_page=100"
-    packages = _http_json_array(packages_url, token=token, opener=opener)
     expected_repository = manifest["repository"].lower()
     expected_names = {
         manifest["maven_artifact"],
         f"{manifest['maven_group']}:{manifest['maven_artifact']}",
         f"{manifest['maven_group']}.{manifest['maven_artifact']}",
     }
-    candidates = []
-    for package in packages or []:
-        if not isinstance(package, dict):
-            raise ReleaseSyncError("GitHub Packages returned malformed package metadata")
+    for package in _github_package_items(packages_url, token=token, opener=opener, deadline=deadline):
         repository = package.get("repository")
         repository_name = repository.get("full_name") if isinstance(repository, dict) else None
-        if str(repository_name or "").lower() == expected_repository or package.get("name") in expected_names:
-            candidates.append(package)
-    for package in candidates:
-        name = package.get("name")
-        if not isinstance(name, str) or not name:
-            raise ReleaseSyncError("GitHub Packages returned a package without a name")
-        package_url = package.get("url")
-        parsed_url = urlparse(str(package_url or ""))
-        if parsed_url.hostname != "api.github.com" or not parsed_url.path.startswith(
-            "/orgs/Crawlora-org/packages/maven/"
+        if str(repository_name or "").lower() != expected_repository and package["name"] not in expected_names:
+            continue
+        package_url = str(package.get("url") or "")
+        parsed_url = urlparse(package_url)
+        if (
+            parsed_url.scheme != "https" or parsed_url.netloc != "api.github.com"
+            or not parsed_url.path.startswith("/orgs/Crawlora-org/packages/maven/")
+            or parsed_url.query or parsed_url.fragment
         ):
             raise ReleaseSyncError("GitHub Packages returned an invalid Maven package URL")
-        versions_url = str(package_url).rstrip("/") + "/versions?per_page=100"
-        versions = _http_json_array(versions_url, token=token, opener=opener, missing_ok=True)
-        if versions is None:
-            continue
-        if any(isinstance(item, dict) and item.get("name") == version for item in versions):
+        versions_url = package_url.rstrip("/") + "/versions?per_page=100"
+        versions = _github_package_items(versions_url, token=token, opener=opener, deadline=deadline)
+        if any(item["name"] == version for item in versions):
             return True
     return False
 
@@ -845,7 +705,7 @@ def sync_release(
         "ruby": _published("ruby", manifest["ruby"], manifest["version"], opener=opener),
         "maven": _published("maven", manifest["maven_artifact"], manifest["version"], opener=opener),
         "packagist": _published("packagist", manifest["packagist"], manifest["version"], opener=opener),
-        "github_packages": _github_package_published(
+        "github_packages": github_package_published(
             manifest, manifest["version"], token=token, opener=opener
         ),
     }

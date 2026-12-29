@@ -42,6 +42,36 @@ export const operations = {
         "in": "query",
         "name": "page",
         "type": "integer"
+      },
+      {
+        "enum": [
+          "us",
+          "ca",
+          "mx",
+          "br",
+          "uk",
+          "ie",
+          "de",
+          "fr",
+          "it",
+          "es",
+          "nl",
+          "be",
+          "se",
+          "pl",
+          "tr",
+          "ae",
+          "sa",
+          "eg",
+          "in",
+          "jp",
+          "sg",
+          "au",
+          "za"
+        ],
+        "in": "query",
+        "name": "marketplace",
+        "type": "string"
       }
     ],
     "security": [
@@ -83,6 +113,139 @@ export const operations = {
         "in": "query",
         "name": "node",
         "type": "string"
+      },
+      {
+        "enum": [
+          "us",
+          "ca",
+          "mx",
+          "br",
+          "uk",
+          "ie",
+          "de",
+          "fr",
+          "it",
+          "es",
+          "nl",
+          "be",
+          "se",
+          "pl",
+          "tr",
+          "ae",
+          "sa",
+          "eg",
+          "in",
+          "jp",
+          "sg",
+          "au",
+          "za"
+        ],
+        "in": "query",
+        "name": "marketplace",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "amazon-deals": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "amazon-deals",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/amazon/deals",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "department",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "brands",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "min_price",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "max_price",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "min_discount",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "max_discount",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "4"
+        ],
+        "in": "query",
+        "name": "min_rating",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "exclusive",
+          "early_access"
+        ],
+        "in": "query",
+        "name": "prime",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "us",
+          "ca",
+          "mx",
+          "br",
+          "uk",
+          "ie",
+          "de",
+          "fr",
+          "it",
+          "es",
+          "nl",
+          "be",
+          "se",
+          "pl",
+          "tr",
+          "ae",
+          "sa",
+          "eg",
+          "in",
+          "jp",
+          "sg",
+          "au",
+          "za"
+        ],
+        "in": "query",
+        "name": "marketplace",
+        "type": "string"
       }
     ],
     "security": [
@@ -108,7 +271,19 @@ export const operations = {
     "queryParams": [
       {
         "enum": [
-          "en_US"
+          "en_US",
+          "en_CA",
+          "es_MX",
+          "pt_BR",
+          "en_GB",
+          "en_IE",
+          "pl_PL",
+          "tr_TR",
+          "en_AE",
+          "en_IN",
+          "en_SG",
+          "en_AU",
+          "en_ZA"
         ],
         "in": "query",
         "name": "language",
@@ -116,10 +291,138 @@ export const operations = {
       },
       {
         "enum": [
-          "USD"
+          "USD",
+          "CAD",
+          "MXN",
+          "BRL",
+          "GBP",
+          "EUR",
+          "SEK",
+          "PLN",
+          "TRY",
+          "AED",
+          "SAR",
+          "EGP",
+          "INR",
+          "JPY",
+          "SGD",
+          "AUD",
+          "ZAR"
         ],
         "in": "query",
         "name": "currency",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "us",
+          "ca",
+          "mx",
+          "br",
+          "uk",
+          "ie",
+          "de",
+          "fr",
+          "it",
+          "es",
+          "nl",
+          "be",
+          "se",
+          "pl",
+          "tr",
+          "ae",
+          "sa",
+          "eg",
+          "in",
+          "jp",
+          "sg",
+          "au",
+          "za"
+        ],
+        "in": "query",
+        "name": "marketplace",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "amazon-product-offers": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "amazon-product-offers",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/amazon/product/{asin}/offers",
+    "pathParams": [
+      "asin"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "new",
+          "used",
+          "used_like_new",
+          "used_very_good",
+          "used_good",
+          "used_acceptable",
+          "collectible"
+        ],
+        "in": "query",
+        "name": "condition",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "prime",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "free_shipping",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "us",
+          "ca",
+          "mx",
+          "br",
+          "uk",
+          "ie",
+          "de",
+          "fr",
+          "it",
+          "es",
+          "nl",
+          "be",
+          "se",
+          "pl",
+          "tr",
+          "ae",
+          "sa",
+          "eg",
+          "in",
+          "jp",
+          "sg",
+          "au",
+          "za"
+        ],
+        "in": "query",
+        "name": "marketplace",
         "type": "string"
       }
     ],
@@ -146,10 +449,49 @@ export const operations = {
       {
         "in": "query",
         "name": "k",
-        "required": true,
         "type": "string"
       },
       {
+        "in": "query",
+        "name": "department",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "node",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "refinements",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "min_price",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "max_price",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "seller_id",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "relevanceblender",
+          "relevancerank",
+          "featured-rank",
+          "price-asc-rank",
+          "price-desc-rank",
+          "review-rank",
+          "date-desc-rank",
+          "exact-aware-popularity-rank"
+        ],
         "in": "query",
         "name": "s",
         "type": "string"
@@ -158,6 +500,322 @@ export const operations = {
         "in": "query",
         "name": "page",
         "type": "integer"
+      },
+      {
+        "enum": [
+          "us",
+          "ca",
+          "mx",
+          "br",
+          "uk",
+          "ie",
+          "de",
+          "fr",
+          "it",
+          "es",
+          "nl",
+          "be",
+          "se",
+          "pl",
+          "tr",
+          "ae",
+          "sa",
+          "eg",
+          "in",
+          "jp",
+          "sg",
+          "au",
+          "za"
+        ],
+        "in": "query",
+        "name": "marketplace",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "amazon-search-departments": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "amazon-search-departments",
+    "method": "GET",
+    "path": "/amazon/search/departments",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "us",
+          "ca",
+          "mx",
+          "br",
+          "uk",
+          "ie",
+          "de",
+          "fr",
+          "it",
+          "es",
+          "nl",
+          "be",
+          "se",
+          "pl",
+          "tr",
+          "ae",
+          "sa",
+          "eg",
+          "in",
+          "jp",
+          "sg",
+          "au",
+          "za"
+        ],
+        "in": "query",
+        "name": "marketplace",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "amazon-search-filters": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "amazon-search-filters",
+    "method": "GET",
+    "path": "/amazon/search/filters",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "k",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "department",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "node",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "refinements",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "min_price",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "max_price",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "seller_id",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "relevanceblender",
+          "relevancerank",
+          "featured-rank",
+          "price-asc-rank",
+          "price-desc-rank",
+          "review-rank",
+          "date-desc-rank",
+          "exact-aware-popularity-rank"
+        ],
+        "in": "query",
+        "name": "s",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "us",
+          "ca",
+          "mx",
+          "br",
+          "uk",
+          "ie",
+          "de",
+          "fr",
+          "it",
+          "es",
+          "nl",
+          "be",
+          "se",
+          "pl",
+          "tr",
+          "ae",
+          "sa",
+          "eg",
+          "in",
+          "jp",
+          "sg",
+          "au",
+          "za"
+        ],
+        "in": "query",
+        "name": "marketplace",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "amazon-seller": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "amazon-seller",
+    "method": "GET",
+    "path": "/amazon/seller/{seller_id}",
+    "pathParams": [
+      "seller_id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "us",
+          "ca",
+          "mx",
+          "br",
+          "uk",
+          "ie",
+          "de",
+          "fr",
+          "it",
+          "es",
+          "nl",
+          "be",
+          "se",
+          "pl",
+          "tr",
+          "ae",
+          "sa",
+          "eg",
+          "in",
+          "jp",
+          "sg",
+          "au",
+          "za"
+        ],
+        "in": "query",
+        "name": "marketplace",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "amazon-seller-feedback": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "amazon-seller-feedback",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/amazon/seller/{seller_id}/feedback",
+    "pathParams": [
+      "seller_id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "all",
+          "5",
+          "4",
+          "3",
+          "2",
+          "1",
+          "positive",
+          "critical"
+        ],
+        "in": "query",
+        "name": "rating",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "lifetime",
+          "365d",
+          "90d",
+          "30d"
+        ],
+        "in": "query",
+        "name": "period",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "us",
+          "ca",
+          "mx",
+          "br",
+          "uk",
+          "ie",
+          "de",
+          "fr",
+          "it",
+          "es",
+          "nl",
+          "be",
+          "se",
+          "pl",
+          "tr",
+          "ae",
+          "sa",
+          "eg",
+          "in",
+          "jp",
+          "sg",
+          "au",
+          "za"
+        ],
+        "in": "query",
+        "name": "marketplace",
+        "type": "string"
       }
     ],
     "security": [
@@ -180,7 +838,43 @@ export const operations = {
     "produces": [
       "application/json"
     ],
-    "queryParams": [],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "department",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "us",
+          "ca",
+          "mx",
+          "br",
+          "uk",
+          "ie",
+          "de",
+          "fr",
+          "it",
+          "es",
+          "nl",
+          "be",
+          "se",
+          "pl",
+          "tr",
+          "ae",
+          "sa",
+          "eg",
+          "in",
+          "jp",
+          "sg",
+          "au",
+          "za"
+        ],
+        "in": "query",
+        "name": "marketplace",
+        "type": "string"
+      }
+    ],
     "security": [
       "ApiKeyAuth"
     ]
@@ -191,18 +885,30 @@ export const groups = {
   "amazon": {
     "charts": "amazon-charts",
     "chartsCategories": "amazon-charts-categories",
+    "deals": "amazon-deals",
     "product": "amazon-product",
+    "productOffers": "amazon-product-offers",
     "search": "amazon-search",
+    "searchDepartments": "amazon-search-departments",
+    "searchFilters": "amazon-search-filters",
+    "seller": "amazon-seller",
+    "sellerFeedback": "amazon-seller-feedback",
     "suggest": "amazon-suggest"
   }
 };
 
-export const operationCount = 5;
+export const operationCount = 11;
 
 export const OperationIds = Object.freeze({
   "AmazonCharts": "amazon-charts",
   "AmazonChartsCategories": "amazon-charts-categories",
+  "AmazonDeals": "amazon-deals",
   "AmazonProduct": "amazon-product",
+  "AmazonProductOffers": "amazon-product-offers",
   "AmazonSearch": "amazon-search",
+  "AmazonSearchDepartments": "amazon-search-departments",
+  "AmazonSearchFilters": "amazon-search-filters",
+  "AmazonSeller": "amazon-seller",
+  "AmazonSellerFeedback": "amazon-seller-feedback",
   "AmazonSuggest": "amazon-suggest"
 });

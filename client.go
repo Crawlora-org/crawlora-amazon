@@ -1,4 +1,4 @@
-// Package amazon is Crawlora's Amazon API client for 5 endpoints, covering product search, suggestions, product details, and chart/category discovery.
+// Package amazon is Crawlora's Amazon API client for 11 endpoints, covering product search and filters, suggestions, departments, product details and offers, charts and categories, deals, seller profiles, and seller feedback.
 // API documentation: https://crawlora.net/docs?utm_source=pkg.go.dev&utm_medium=referral&utm_campaign=platform-clients&utm_content=amazon-go-api-docs
 package amazon
 
@@ -18,7 +18,7 @@ import (
 
 const (
 	DefaultBaseURL = "https://api.crawlora.net/api/v1"
-	Version        = "0.1.3"
+	Version        = "0.2.0"
 )
 
 // Params maps the exact OpenAPI parameter names expected by this platform client.
@@ -104,7 +104,7 @@ func (c *Client) Call(ctx context.Context, operationID string, params Params) (a
 	if payload != nil {
 		request.Header.Set("Content-Type", "application/json")
 	}
-	request.Header.Set("User-Agent", "crawlora-amazon-go/0.1.3")
+	request.Header.Set("User-Agent", "crawlora-amazon-go/0.2.0")
 	for _, security := range operation.Security {
 		if security == "ApiKeyAuth" && c.APIKey != "" {
 			request.Header.Set("x-api-key", c.APIKey)

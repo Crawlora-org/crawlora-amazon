@@ -15,12 +15,12 @@ class PlatformClientTest < Minitest::Test
       transport: transport
     )
 
-    result = client.request("amazon-search", JSON.parse("{\"k\": \"sample\"}"))
+    result = client.request("amazon-search", JSON.parse("{}"))
     assert_equal({ "ok" => true }, result)
     assert_equal 1, calls.length
-    assert_includes calls.first[0], "/amazon/"
+    assert calls.first[0].start_with?("https://api.example.test/api/v1/amazon/search"), calls.first[0]
     assert_equal ["test-key"], calls.first[1]["x-api-key"]
-    assert_equal 5, Crawlora::Amazon::Client.operation_count
+    assert_equal 11, Crawlora::Amazon::Client.operation_count
     default_client = Crawlora::Amazon::Client.new(api_key: "test-key", transport: transport)
     assert_equal "https://api.crawlora.net/api/v1", default_client.base_url
     assert_raises(Crawlora::Amazon::Errors::ClientError) do

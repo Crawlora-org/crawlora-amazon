@@ -36,6 +36,8 @@ else:
 
 def _operation(platform: str, suffix: str, *, description: str = "A fixture operation") -> dict:
     tag = {
+        "firstdibs": "1stDibs",
+        "shop-app": "Shop.app",
         "tiktok-mobile": "TikTok",
         "fussballde": "Fussball.de",
         "lolesports": "LoL Esports",
@@ -50,8 +52,180 @@ def _operation(platform: str, suffix: str, *, description: str = "A fixture oper
     }
 
 
+# Preserve the argument names and wire locations used by the scaffold examples.
+_EXAMPLE_PARAMETERS = {
+    "ikea-search": [("q", "query", "string", True)],
+    "ikea-categories": [],
+    "vinted-catalog": [("search_text", "query", "string", True)],
+    "vinted-categories": [],
+    "epicgames-search": [("keywords", "query", "string", False), ("count", "query", "integer", False)],
+    "epicgames-categories": [("locale", "query", "string", False)],
+    "mercari-search": [("query", "query", "string", False)],
+    "mercari-autocomplete": [("query", "query", "string", False)],
+    "shop-app-search": [("query", "query", "string", False), ("limit", "query", "integer", False)],
+    "shop-app-categories": [],
+    "kroger-search": [("query", "query", "string", False), ("page", "query", "integer", False)],
+    "kroger-categories": [],
+    "firstdibs-search": [("q", "query", "string", False)],
+    "firstdibs-categories": [],
+    "costco-search": [("query", "query", "string", False), ("category", "query", "string", False)],
+    "costco-product": [("id", "path", "string", True)],
+    "aliexpress-categories": [("category_tab", "query", "string", False)],
+    "aliexpress-search": [("q", "query", "string", True), ("page", "query", "integer", False)],
+    "shopify-store": [("url", "query", "string", True)],
+    "shopify-products": [("url", "query", "string", True), ("limit", "query", "integer", False)],
+    "etsy-search": [("q", "query", "string", True), ("limit", "query", "integer", False)],
+    "etsy-shop-search": [("q", "query", "string", True), ("limit", "query", "integer", False)],
+    "shopee-categories": [("region", "query", "string", False)],
+    "shopee-suggest": [("region", "query", "string", False), ("keyword", "query", "string", True)],
+    "shein-countries": [],
+    "shein-categories": [],
+    "shein-category-filters": [("cat_id", "query", "string", True)],
+    "craigslist-categories": [("area", "query", "string", False)],
+    "craigslist-search": [("area", "query", "string", True), ("category", "query", "string", True), ("q", "query", "string", False)],
+    "levelsfyi-company-search": [("query", "query", "string", True)],
+    "levelsfyi-job-families": [],
+    "sec-company-search": [("q", "query", "string", True), ("limit", "query", "integer", False)],
+    "sec-company-submissions": [("ticker", "query", "string", False), ("limit", "query", "integer", False)],
+    "trustpilot-business": [("slug", "path", "string", True)],
+    "trustpilot-business-reviews": [("slug", "path", "string", True), ("page", "query", "integer", False)],
+    "producthunt-search": [("query", "query", "string", True), ("type", "query", "string", False)],
+    "producthunt-category": [("slug", "path", "string", True)],
+    "bluesky-profile": [("actor", "query", "string", True)],
+    "bluesky-author-feed": [("actor", "query", "string", True), ("limit", "query", "integer", False)],
+    "serebii-abilitydex-ability-list": [],
+    "serebii-pokemongo-pokemon": [("number", "query", "string", True)],
+    "psa-price-guide-categories": [],
+    "psa-cardfacts-categories": [],
+    "psa-autographfacts-gallery": [("subject_id", "query", "string", True)],
+    "pokedata-search": [("q", "query", "string", False), ("limit", "query", "integer", False)],
+    "pokedata-tcgs": [],
+    "mtggoldfish-autocomplete": [("q", "query", "string", True)],
+    "mtggoldfish-metagame": [("format", "query", "string", True)],
+    "openf1-meetings": [("year", "query", "integer", False), ("country_name", "query", "string", False)],
+    "openf1-sessions": [("year", "query", "integer", False), ("country_name", "query", "string", False)],
+    "nascar-tracks": [],
+    "nascar-season-races": [("season", "path", "integer", True)],
+    "spothero-airports": [],
+    "spothero-airport": [("iata", "path", "string", True)],
+    "hemmings-catalog": [("make", "query", "string", False)],
+    "hemmings-price-guide-selectors": [("make", "query", "string", False)],
+    "seatgeek-search": [("q", "query", "string", True), ("limit", "query", "integer", False)],
+    "seatgeek-categories": [],
+    "stubhub-search": [("query", "query", "string", True)],
+    "stubhub-suggested-searches": [],
+    "stockx-search": [("category", "query", "string", True), ("query", "query", "string", False), ("limit", "query", "integer", False)],
+    "stockx-categories": [],
+    "yelp-search": [("term", "query", "string", True), ("location", "query", "string", True), ("limit", "query", "integer", False)],
+    "yelp-geocode": [("address", "query", "string", True)],
+    "courtyard-recently-listed": [("limit", "query", "integer", False)],
+    "courtyard-market-search": [("body", "body", "body", True)],
+    "cbssports-news": [],
+    "cbssports-sections": [],
+    "cbssports-headlines": [("section", "query", "string", True)],
+    "fiverr-search": [("q", "query", "string", True)],
+    "fiverr-gig": [("username", "path", "string", True), ("slug", "path", "string", True)],
+    "apple-maps-search": [("query", "query", "string", True), ("latitude", "query", "number", True), ("longitude", "query", "number", True), ("limit", "query", "integer", False)],
+    "apple-maps-reverse-geocode": [("latitude", "query", "number", True), ("longitude", "query", "number", True)],
+    "googlepatents-search": [("q", "query", "string", True), ("num", "query", "integer", False)],
+    "googlepatents-detail": [("number", "query", "string", True)],
+    "espn-scoreboard": [("sport", "query", "string", True), ("league", "query", "string", True)],
+    "espn-standings": [("sport", "query", "string", True), ("league", "query", "string", True)],
+    "reverb-search": [("query", "query", "string", False), ("limit", "query", "integer", False)],
+    "reverb-categories": [],
+    "twitch-search": [("query", "query", "string", True), ("limit", "query", "integer", False)],
+    "twitch-channel": [("login", "query", "string", True)],
+    "letterboxd-search": [("q", "query", "string", True), ("limit", "query", "integer", False)],
+    "letterboxd-film": [("slug", "path", "string", True)],
+    "skyscanner-places-autosuggest": [("query", "query", "string", True)],
+    "skyscanner-markets": [],
+    "depop-search": [("query", "query", "string", True)],
+    "depop-categories": [],
+    "grailed-search": [("q", "query", "string", False), ("limit", "query", "integer", False)],
+    "grailed-categories": [],
+    "kalshi-events": [("limit", "query", "integer", False)],
+    "kalshi-exchange-status": [],
+    "coingecko-coin": [("id", "path", "string", True)],
+    "coingecko-search": [("q", "query", "string", True), ("limit", "query", "integer", False)],
+    "opensea-collection": [("slug", "path", "string", True)],
+    "opensea-rankings": [("limit", "query", "integer", False)],
+    "formula1-race-calendar": [("season", "query", "integer", False)],
+    "formula1-driver-standings": [("season", "query", "integer", False)],
+    "nhl-club-schedule": [("team", "query", "string", True), ("season", "query", "string", False)],
+    "nhl-player": [("player_id", "query", "string", True)],
+    "cricinfo-teams": [],
+    "cricinfo-records-index": [],
+    "cricinfo-news": [("limit", "query", "integer", False)],
+    "pgatour-schedule": [("season", "query", "integer", False)],
+    "pgatour-schedule-seasons": [],
+    "sportskeeda-wiki-options": [],
+    "sportskeeda-quiz-categories": [],
+    "sportskeeda-taxonomy-search": [("q", "query", "string", True)],
+    "motogp-seasons": [],
+    "motogp-categories": [("season_uuid", "query", "string", False)],
+    "wta-player-search": [("q", "query", "string", False), ("page_size", "query", "integer", False)],
+    "wta-rankings": [("view", "path", "string", True), ("page_size", "query", "integer", False)],
+    "goodreads-search": [("q", "query", "string", True), ("limit", "query", "integer", False)],
+    "goodreads-book": [("id", "path", "string", True)],
+    "substack-publication": [("publication", "query", "string", False)],
+    "substack-publication-posts": [("publication", "query", "string", True), ("limit", "query", "integer", False)],
+    "justwatch-search": [("query", "query", "string", True), ("country", "query", "string", False), ("limit", "query", "integer", False)],
+    "justwatch-providers": [("country", "query", "string", False)],
+    "ticketmaster-search-events": [("q", "query", "string", True)],
+    "ticketmaster-discover-categories": [],
+    "songkick-search": [("q", "query", "string", True), ("type", "query", "string", False)],
+    "songkick-filters": [],
+    "scryfall-named": [("exact", "query", "string", False)],
+    "scryfall-collection": [("request", "body", "body", True)],
+    "itchio-search": [("q", "query", "string", True)],
+    "itchio-top-rated": [("page", "query", "integer", False)],
+    "poshmark-search": [("query", "query", "string", True)],
+    "poshmark-categories": [],
+    "walmart-search": [("q", "query", "string", True)],
+    "walmart-product": [("item_id", "path", "string", True)],
+    "web-capabilities": [],
+    "web-search": [("request", "body", "body", True)],
+    "web-crawl-status": [("job_id", "path", "string", True)],
+    "datasets-list": [],
+    "datasets-airbnb-hosts-search": [("location", "query", "string", False), ("page_size", "query", "integer", False)],
+    "threads-search": [("q", "query", "string", True)],
+    "threads-profile": [("username", "path", "string", True)],
+    "chromewebstore-search": [("term", "query", "string", True), ("num", "query", "integer", False)],
+    "chromewebstore-reviews": [("id", "query", "string", True)],
+    "target-search": [("q", "query", "string", True)],
+    "target-stores": [("place", "query", "string", True), ("limit", "query", "integer", False)],
+    "pinterest-search": [("query", "query", "string", True)],
+    "pinterest-categories": [],
+    "comc-search": [("query", "query", "string", False)],
+    "comc-categories": [],
+    "goldin-search": [("keyword", "query", "string", False)],
+    "goldin-auctions": [],
+    "chewy-search": [("q", "query", "string", True)],
+    "chewy-brands": [("limit", "query", "integer", False)],
+    "mapgenie-homepage": [],
+    "mapgenie-game": [("game_slug", "path", "string", True)],
+    "xbox-search": [("query", "query", "string", True)],
+    "xbox-collection": [("id", "query", "string", True)],
+    "metacritic-browse": [("type", "query", "string", True), ("per_page", "query", "integer", False)],
+    "metacritic-game": [("slug", "path", "string", True)],
+    "boxofficemojo-year-worldwide": [("year", "query", "integer", True)],
+    "boxofficemojo-title": [("id", "query", "string", False)],
+    "pricecharting-search": [("q", "query", "string", True)],
+    "pricecharting-product": [("console", "query", "string", False), ("slug", "query", "string", False)],
+}
+
+
 def _raw_spec(platform: str, *, extra: bool = False) -> dict:
     operation_ids = {
+        "ikea": [("search", "search"), ("categories", "categories")],
+        "vinted": [("catalog", "catalog"), ("categories", "categories")],
+        "epicgames": [("search", "search"), ("categories", "categories")],
+        "mercari": [("search", "search"), ("autocomplete", "autocomplete")],
+        "shop-app": [("search", "search"), ("categories", "categories")],
+        "kroger": [("search", "search"), ("categories", "categories")],
+        "firstdibs": [("search", "search"), ("categories", "categories")],
+        "costco": [("search", "search"), ("product", "product/{id}")],
+        "aliexpress": [("categories", "categories"), ("search", "search")],
         "sofascore": [("search", "search")],
         "flashscore": [("search", "search"), ("sports", "sports"), ("scores", "scores")],
         "fotmob": [("leagues", "leagues"), ("search", "search")],
@@ -99,6 +273,9 @@ def _raw_spec(platform: str, *, extra: bool = False) -> dict:
         "fever": [("top-cities", "top-cities"), ("cities", "cities")],
         "boardgamegeek": [("taxonomy", "taxonomy"), ("game", "game/1")],
         "klook": [("categories", "categories"), ("search", "search")],
+        "hltv": [("matches", "matches"), ("search", "search")],
+        "livescore": [("sports", "sports"), ("live-scores", "live-scores")],
+        "netshort": [("home", "home"), ("search", "search")],
         "amazon": [("search", "search"), ("product", "product")],
         "imdb": [("search", "search"), ("charts", "charts")],
         "google": [("news", "news"), ("suggest", "suggest")],
@@ -110,11 +287,112 @@ def _raw_spec(platform: str, *, extra: bool = False) -> dict:
         "appstore": [("search", "search"), ("app", "app")],
         "airbnb": [("search", "search"), ("room", "room")],
         "spotify": [("search", "search"), ("track", "track")],
+        "alt": [("search", "search"), ("sold-listings", "sold-listings")],
+        "snkrdunk": [("search", "search"), ("sales-history", "product/sales-history")],
+        "tcgplayer": [("search", "search"), ("price-history", "price-history")],
+        "futgg": [("fc27-players", "fc27/players"), ("fc27-prices", "fc27/prices")],
+        "fanaticscollect": [("auctions", "auctions"), ("sold-items", "sold-items")],
+        "pinedrama": [("browse", "browse"), ("scenes", "scenes")],
+        "playstation": [("search", "search"), ("deals", "deals")],
+        "limitless": [("tournaments", "tournaments"), ("cards", "cards")],
+        "vk": [("music-artist", "music/artist"), ("music-playlist", "music/playlist")],
+        "tradingview": [("search", "search"), ("ideas", "ideas")],
+        "steam": [("search", "search"), ("guides", "guides")],
+        "crunchyroll": [("search", "search"), ("categories", "categories")],
+        "mastodon": [("instance", "instance"), ("trends-tags", "trends/tags")],
+        "gab": [("explore", "explore"), ("marketplace-categories", "marketplace/categories")],
+        "defillama": [("chains", "chains"), ("chain-history", "chains/{chain}/history")],
+        "flightaware": [("airlines", "airlines"), ("airport", "airport")],
+        "christies": [("artists", "artists"), ("search", "search")],
+        "coinmarketcap": [("categories", "cryptocurrency/categories"), ("altcoin-season", "altcoin-season")],
+        "flightradar24": [("aircraft-families", "aircraft/families"), ("airline", "airline")],
+        "dexscreener": [("chains", "chains"), ("search", "search")],
+        "truthsocial": [("account-lookup", "account/lookup"), ("instance", "instance")],
+        "eventbrite": [("locations", "locations"), ("things-to-do", "things-to-do")],
+        "jobs": [("company-search", "company-search"), ("ashby-board", "ashby/board")],
+        "threads": [("search", "search"), ("profile", "profile/{username}")],
+        "chromewebstore": [("search", "search"), ("reviews", "reviews")],
+        "target": [("search", "search"), ("stores", "stores")],
+        "pinterest": [("search", "search"), ("categories", "categories")],
+        "comc": [("search", "search"), ("categories", "categories")],
+        "goldin": [("search", "search"), ("auctions", "auctions")],
+        "chewy": [("search", "search"), ("brands", "brands")],
+        "mapgenie": [("homepage", "homepage"), ("game", "games/{game_slug}")],
+        "xbox": [("search", "search"), ("collection", "collection")],
+        "metacritic": [("browse", "browse"), ("game", "game/{slug}")],
+        "boxofficemojo": [("year-worldwide", "year/worldwide"), ("title", "title")],
+        "pricecharting": [("search", "search"), ("product", "product")],
+        "stockx": [("search", "search"), ("categories", "categories")],
+        "yelp": [("search", "search"), ("geocode", "geocode")],
+        "courtyard": [("recently-listed", "marketplace/recently-listed"), ("market-search", "marketplace/search")],
+        "cbssports": [("news", "news"), ("sections", "sections"), ("headlines", "headlines")],
+        "fiverr": [("search", "search"), ("gig", "gig/{username}/{slug}")],
+        "apple-maps": [("search", "search"), ("reverse-geocode", "reverse-geocode")],
+        "googlepatents": [("search", "search"), ("detail", "detail")],
+        "espn": [("scoreboard", "scoreboard"), ("standings", "standings")],
+        "reverb": [("search", "search"), ("categories", "categories")],
+        "twitch": [("search", "search"), ("channel", "channel")],
+        "letterboxd": [("search", "search"), ("film", "film/{slug}")],
+        "skyscanner": [("places-autosuggest", "places/autosuggest"), ("markets", "markets")],
+        "depop": [("search", "search"), ("categories", "categories")],
+        "grailed": [("search", "search"), ("categories", "categories")],
+        "kalshi": [("events", "events"), ("exchange-status", "exchange/status")],
+        "coingecko": [("coin", "coin/{id}"), ("search", "search")],
+        "opensea": [("collection", "collection/{slug}"), ("rankings", "rankings")],
+        "formula1": [("race-calendar", "race-calendar"), ("driver-standings", "driver-standings")],
+        "nhl": [("club-schedule", "club-schedule"), ("player", "player")],
+        "cricinfo": [("teams", "teams"), ("records-index", "records/index"), ("news", "news")],
+        "pgatour": [("schedule", "schedule"), ("schedule-seasons", "schedule/seasons")],
+        "sportskeeda": [("wiki-options", "wiki-options"), ("quiz-categories", "quiz-categories"), ("taxonomy-search", "taxonomy-search")],
+        "motogp": [("seasons", "seasons"), ("categories", "categories")],
+        "wta": [("player-search", "players/search"), ("rankings", "rankings/{view}")],
+        "goodreads": [("search", "search"), ("book", "book/{id}")],
+        "substack": [("publication", "publication"), ("publication-posts", "publication/posts")],
+        "justwatch": [("search", "search"), ("providers", "providers")],
+        "ticketmaster": [("search-events", "search-events"), ("discover-categories", "discover-categories")],
+        "songkick": [("search", "search"), ("filters", "filters")],
+        "scryfall": [("named", "cards/named"), ("collection", "cards/collection")],
+        "itchio": [("search", "search"), ("top-rated", "games/top-rated")],
+        "shopify": [("store", "store"), ("products", "products")],
+        "etsy": [("search", "search"), ("shop-search", "shop/search")],
+        "shopee": [("categories", "categories"), ("suggest", "suggest")],
+        "shein": [("countries", "countries"), ("categories", "categories"), ("category-filters", "category/filters")],
+        "craigslist": [("categories", "categories"), ("search", "search")],
+        "levelsfyi": [("company-search", "company-search"), ("job-families", "job-families")],
+        "sec": [("company-search", "company/search"), ("company-submissions", "company/submissions")],
+        "trustpilot": [("business", "business/{slug}"), ("business-reviews", "business/{slug}/reviews")],
+        "producthunt": [("search", "search"), ("category", "category/{slug}")],
+        "bluesky": [("profile", "profile"), ("author-feed", "author-feed")],
+        "serebii": [("abilitydex-ability-list", "abilitydex/ability-list"), ("pokemongo-pokemon", "pokemongo/pokemon")],
+        "psa": [("price-guide-categories", "price-guide/categories"), ("cardfacts-categories", "cardfacts/categories"), ("autographfacts-gallery", "autographfacts/gallery")],
+        "pokedata": [("search", "search"), ("tcgs", "tcgs")],
+        "mtggoldfish": [("autocomplete", "autocomplete"), ("metagame", "metagame")],
+        "openf1": [("meetings", "meetings"), ("sessions", "sessions")],
+        "nascar": [("tracks", "tracks"), ("season-races", "races/{season}")],
+        "spothero": [("airports", "airports"), ("airport", "airports/{iata}")],
+        "hemmings": [("catalog", "catalog"), ("price-guide-selectors", "price-guide/selectors")],
+        "seatgeek": [("search", "search"), ("categories", "categories")],
+        "stubhub": [("search", "search"), ("suggested-searches", "suggested-searches")],
+        "poshmark": [("search", "search"), ("categories", "categories")],
+        "walmart": [("search", "search"), ("product", "product/{item_id}")],
+        "web": [("capabilities", "capabilities"), ("search", "search"), ("crawl-status", "crawl/{job_id}")],
+        "datasets": [("list", ""), ("airbnb-hosts-search", "airbnb-hosts/search")],
     }[platform]
     paths = {}
-    path_prefix = "/tiktok/mobile/" if platform == "tiktok-mobile" else f"/{platform}/"
+    path_prefix = {
+        "tiktok-mobile": "/tiktok/mobile/",
+        "firstdibs": "/1stdibs/",
+    }.get(platform, f"/{platform}/")
     for suffix, path_suffix in operation_ids:
         operation = _operation(platform, suffix)
+        example_parameters = _EXAMPLE_PARAMETERS.get(operation["operationId"])
+        if example_parameters == []:
+            operation.pop("parameters")
+        elif example_parameters is not None:
+            operation["parameters"] = [
+                {"name": name, "in": location, "type": kind, "required": required}
+                for name, location, kind, required in example_parameters
+            ]
         if platform in {
             "tiktok-mobile", "xiaohongshu", "rednote", "kick", "wattpad", "reelshort",
             "dramabox", "wallapop", "jumia", "cardmarket", "fanduel", "fussballde",
@@ -174,23 +452,30 @@ def _raw_spec(platform: str, *, extra: bool = False) -> dict:
             }.get(platform)
             if query_name:
                 operation["parameters"][0]["name"] = query_name
-            operation["parameters"].append({"name": "X-API-Key", "in": "header", "type": "string"})
-        paths[f"{path_prefix}{path_suffix}"] = {"get": operation}
-    search = paths[f"{path_prefix}{operation_ids[0][1]}"]["get"]
+            operation.setdefault("parameters", []).append({"name": "X-API-Key", "in": "header", "type": "string"})
+        verb = "get"
+        for parameter in operation.get("parameters", []):
+            if parameter["in"] == "body":
+                verb = "post"
+                parameter.pop("type")
+                parameter["schema"] = {"type": "object"}
+        path = f"{path_prefix}{path_suffix}" if path_suffix else path_prefix.rstrip("/")
+        paths[path] = {verb: operation}
+    search = next(iter(next(iter(paths.values())).values()))
     if not any(
         param.get("in") == "header" and param.get("name", "").lower() == "x-api-key"
         for methods in paths.values()
         for operation in methods.values()
         for param in operation.get("parameters", [])
     ):
-        search["parameters"].append({"name": "X-API-Key", "in": "header", "type": "string"})
+        search.setdefault("parameters", []).append({"name": "X-API-Key", "in": "header", "type": "string"})
     if extra:
         extra_op = _operation(platform, "new-feed", description="A useful new feed")
         extra_op["parameters"] = [
             {"name": "id", "in": "path", "type": "string", "required": True},
             {"name": "X-API-Key", "in": "header", "type": "string"},
         ]
-        extra_path = "/tiktok/mobile/feeds/{id}" if platform == "tiktok-mobile" else f"/{platform}/feeds/{{id}}"
+        extra_path = f"{path_prefix}feeds/{{id}}"
         paths[extra_path] = {"get": extra_op}
     return {
         "swagger": "2.0",
@@ -229,6 +514,17 @@ def _snapshot(root: Path) -> dict[str, bytes]:
 
 
 class ContractSyncTests(unittest.TestCase):
+    def test_source_bound_accepts_current_production_size(self):
+        payload = b"{}" + b" " * (37_119_927 - 2)
+        with tempfile.TemporaryDirectory() as temp:
+            spec = Path(temp) / "swagger.json"
+            spec.write_bytes(payload)
+            raw, parsed = sync.read_source(spec_path=spec)
+            self.assertEqual(len(raw), len(payload))
+            self.assertEqual(parsed, {})
+            with patch.object(sync, "MAX_SOURCE_BYTES", 32 * 1024 * 1024):
+                with self.assertRaisesRegex(ValueError, "source exceeds"):
+                    sync.read_source(spec_path=spec)
     def test_generated_readme_crawlora_links_have_surface_specific_utms(self) -> None:
         readmes = {
             "README.md": ("github", "repository"),
@@ -360,8 +656,8 @@ class ContractSyncTests(unittest.TestCase):
                 prepared = copy.deepcopy(source)
                 prepared["securityDefinitions"] = copy.deepcopy(sync._AUTH_DEFINITIONS)
                 search = next(
-                    op["get"] for path, op in prepared["paths"].items()
-                    if any(p.get("in") == "header" for p in op["get"]["parameters"])
+                    operation for methods in prepared["paths"].values() for operation in methods.values()
+                    if any(p.get("in") == "header" for p in operation.get("parameters", []))
                 )
                 filtered = [p for p in search["parameters"] if p.get("in") != "header"]
                 if filtered:
@@ -380,6 +676,8 @@ class ContractSyncTests(unittest.TestCase):
                 _make_root(root, platform)
                 source = _raw_spec(platform, extra=True)
                 new_path = f"/{platform}/feeds/{{id}}"
+                if platform == "firstdibs":
+                    new_path = "/1stdibs/feeds/{id}"
                 if platform == "tiktok":
                     source["paths"][new_path]["get"]["tags"] = ["TikTok Creative Center"]
                 if platform == "tiktok-mobile":

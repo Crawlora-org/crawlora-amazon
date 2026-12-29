@@ -6,13 +6,138 @@ export type CrawloraBody<T = Record<string, unknown>> = T;
 export interface ModelAppResponse {
   "code"?: number;
   "data"?: unknown;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelAmazonSuggestResponseDoc {
   "code"?: number;
   "data"?: Array<string>;
   "msg"?: string;
+}
+
+export interface ModelAmazonSellerFeedbackResponseDoc {
+  "code"?: number;
+  "data"?: ModelAmazonSellerFeedback;
+  "msg"?: string;
+}
+
+export interface ModelAmazonSellerFeedback {
+  "has_next_page"?: boolean;
+  "items"?: Array<ModelAmazonSellerFeedbackItem>;
+  "page"?: number;
+  "period"?: string;
+  "rating"?: string;
+  "seller_id"?: string;
+}
+
+export interface ModelAmazonSellerFeedbackItem {
+  "content"?: string;
+  "date"?: string;
+  "is_suppressed"?: boolean;
+  "rating"?: number;
+  "seller_reply"?: string;
+  "seller_reply_date"?: string;
+  "suppress_reason"?: string;
+  "user_avatar"?: string;
+  "user_link"?: string;
+  "user_name"?: string;
+}
+
+export interface ModelAmazonSellerResponseDoc {
+  "code"?: number;
+  "data"?: ModelAmazonSeller;
+  "msg"?: string;
+}
+
+export interface ModelAmazonSeller {
+  "about"?: string;
+  "business_address"?: Array<string>;
+  "business_details"?: Record<string, string>;
+  "business_name"?: string;
+  "link"?: string;
+  "logo"?: string;
+  "name"?: string;
+  "phone"?: string;
+  "positive_percent"?: number;
+  "rating"?: number;
+  "ratings"?: ModelAmazonSellerRatings;
+  "return_policy"?: string;
+  "seller_id"?: string;
+  "shipping_policy"?: string;
+  "storefront_link"?: string;
+}
+
+export interface ModelAmazonSellerRatings {
+  "30d"?: ModelAmazonSellerRatingPeriod;
+  "365d"?: ModelAmazonSellerRatingPeriod;
+  "90d"?: ModelAmazonSellerRatingPeriod;
+  "lifetime"?: ModelAmazonSellerRatingPeriod;
+}
+
+export interface ModelAmazonSellerRatingPeriod {
+  "count"?: number;
+  "count_by_star"?: Record<string, number>;
+  "count_with_text"?: number;
+  "percent_by_star"?: Record<string, number>;
+}
+
+export interface ModelAmazonSearchFiltersResponseDoc {
+  "code"?: number;
+  "data"?: ModelAmazonSearchFilters;
+  "msg"?: string;
+}
+
+export interface ModelAmazonSearchFilters {
+  "categories"?: Array<ModelAmazonSearchCategory>;
+  "currency"?: string;
+  "filters"?: Array<ModelAmazonSearchFilterGroup>;
+  "price_range"?: ModelAmazonPriceRange;
+  "sorts"?: Array<ModelAmazonSearchSortOption>;
+  "source_url"?: string;
+  "total_results"?: number;
+}
+
+export interface ModelAmazonSearchSortOption {
+  "is_selected"?: boolean;
+  "name"?: string;
+  "value"?: string;
+}
+
+export interface ModelAmazonPriceRange {
+  "max"?: number;
+  "min"?: number;
+}
+
+export interface ModelAmazonSearchFilterGroup {
+  "id"?: string;
+  "name"?: string;
+  "options"?: Array<ModelAmazonSearchFilterOption>;
+}
+
+export interface ModelAmazonSearchFilterOption {
+  "is_selected"?: boolean;
+  "name"?: string;
+  "refinement"?: string;
+}
+
+export interface ModelAmazonSearchCategory {
+  "is_current"?: boolean;
+  "level"?: number;
+  "name"?: string;
+  "node"?: string;
+}
+
+export interface ModelAmazonSearchDepartmentsResponseDoc {
+  "code"?: number;
+  "data"?: Array<ModelAmazonSearchDepartment>;
+  "msg"?: string;
+}
+
+export interface ModelAmazonSearchDepartment {
+  "id"?: string;
+  "name"?: string;
 }
 
 export interface ModelAmazonSearchResponseDoc {
@@ -23,6 +148,10 @@ export interface ModelAmazonSearchResponseDoc {
 
 export interface ModelAmazonSearchResponseItem {
   "asin"?: string;
+  "badges"?: Array<string>;
+  "coupon"?: string;
+  "currency"?: string;
+  "delivery"?: string;
   "image"?: string;
   "is_free_delivery"?: boolean;
   "is_sponsored"?: boolean;
@@ -34,6 +163,46 @@ export interface ModelAmazonSearchResponseItem {
   "rating"?: number;
   "review_count"?: number;
   "title"?: string;
+  "unit_price"?: string;
+}
+
+export interface ModelAmazonProductOffersResponseDoc {
+  "code"?: number;
+  "data"?: ModelAmazonOfferList;
+  "msg"?: string;
+}
+
+export interface ModelAmazonOfferList {
+  "asin"?: string;
+  "currency"?: string;
+  "featured_offer"?: ModelAmazonOffer;
+  "has_next_page"?: boolean;
+  "offers"?: Array<ModelAmazonOffer>;
+  "page"?: number;
+  "rating"?: number;
+  "review_count"?: number;
+  "title"?: string;
+  "total_offers"?: number;
+}
+
+export interface ModelAmazonOffer {
+  "condition"?: string;
+  "condition_note"?: string;
+  "delivery"?: Array<ModelAmazonOfferDelivery>;
+  "list_price"?: number;
+  "price"?: number;
+  "seller_id"?: string;
+  "seller_name"?: string;
+  "seller_positive_percent"?: number;
+  "seller_rating"?: number;
+  "seller_rating_count"?: number;
+  "ships_from"?: string;
+}
+
+export interface ModelAmazonOfferDelivery {
+  "price"?: number;
+  "text"?: string;
+  "time"?: string;
 }
 
 export interface ModelAmazonProductResponseDoc {
@@ -46,27 +215,49 @@ export interface ModelAmazonProduct {
   "about"?: string;
   "asin"?: string;
   "availability"?: boolean;
+  "availability_text"?: string;
+  "badges"?: Array<string>;
+  "best_sellers_ranks"?: Array<ModelAmazonBestSellersRank>;
   "brand_link"?: string;
   "brand_name"?: string;
+  "categories"?: Array<ModelAmazonProductCategory>;
+  "contributors"?: Array<ModelAmazonProductContributor>;
+  "currency"?: string;
   "customers_say"?: string;
+  "delivery"?: string;
   "description"?: string;
+  "format"?: string;
   "images"?: Array<string>;
   "is_free_delivery"?: boolean;
   "is_free_return"?: boolean;
   "link"?: string;
+  "list_price"?: number;
   "low_confidence"?: boolean;
+  "marketplace"?: string;
   "number_of_bought_in_last_month"?: number;
+  "other_offers_count"?: number;
+  "other_offers_from_price"?: number;
   "overview"?: Record<string, string>;
+  "parent_asin"?: string;
   "price"?: number;
+  "product_details"?: Record<string, string>;
   "rating"?: number;
   "rating_hist"?: Record<string, number>;
   "review_count"?: number;
   "review_images"?: Array<ModelAmazonReviewImage>;
   "review_insights"?: Array<ModelAmazonReviewInsight>;
   "reviews"?: Array<ModelAmazonReview>;
+  "seller_id"?: string;
   "seller_link"?: string;
   "seller_name"?: string;
+  "ships_from"?: string;
   "title"?: string;
+  "variants"?: Array<ModelAmazonProductVariant>;
+}
+
+export interface ModelAmazonProductVariant {
+  "asin"?: string;
+  "attributes"?: Record<string, string>;
 }
 
 export interface ModelAmazonReview {
@@ -94,6 +285,71 @@ export interface ModelAmazonReviewImage {
   "review_id"?: string;
   "thumbnail"?: string;
   "url"?: string;
+}
+
+export interface ModelAmazonProductContributor {
+  "link"?: string;
+  "name"?: string;
+  "role"?: string;
+}
+
+export interface ModelAmazonProductCategory {
+  "name"?: string;
+  "node"?: string;
+}
+
+export interface ModelAmazonBestSellersRank {
+  "category"?: string;
+  "rank"?: number;
+}
+
+export interface ModelAmazonDealsResponseDoc {
+  "code"?: number;
+  "data"?: ModelAmazonDealsPage;
+  "msg"?: string;
+}
+
+export interface ModelAmazonDealsPage {
+  "currency"?: string;
+  "filters"?: ModelAmazonDealFilters;
+  "has_next_page"?: boolean;
+  "items"?: Array<ModelAmazonDeal>;
+  "page"?: number;
+}
+
+export interface ModelAmazonDeal {
+  "asin"?: string;
+  "badge"?: string;
+  "brand"?: string;
+  "brand_id"?: string;
+  "deal_state"?: string;
+  "deal_type"?: string;
+  "department_ids"?: Array<string>;
+  "discount_percent"?: number;
+  "image"?: string;
+  "link"?: string;
+  "list_price"?: number;
+  "list_price_label"?: string;
+  "percent_claimed"?: number;
+  "price"?: number;
+  "product_type"?: string;
+  "rating"?: number;
+  "review_count"?: number;
+  "title"?: string;
+  "unit_price"?: string;
+}
+
+export interface ModelAmazonDealFilters {
+  "brands"?: Array<ModelAmazonDealFilterOption>;
+  "departments"?: Array<ModelAmazonDealFilterOption>;
+  "discount_range"?: ModelAmazonPriceRange;
+  "price_range"?: ModelAmazonPriceRange;
+}
+
+export interface ModelAmazonDealFilterOption {
+  "id"?: string;
+  "is_selected"?: boolean;
+  "name"?: string;
 }
 
 export interface ModelAmazonChartCategoriesResponseDoc {
@@ -126,6 +382,7 @@ export interface ModelAmazonChartsResponseDoc {
 export interface ModelAmazonChartResponse {
   "category_name"?: string;
   "chart"?: string;
+  "currency"?: string;
   "department"?: string;
   "has_next_page"?: boolean;
   "items"?: Array<ModelAmazonChartItem>;
@@ -151,6 +408,7 @@ export interface AmazonChartsParams {
   "department": string;
   "node"?: string;
   "page"?: number;
+  "marketplace"?: "us" | "ca" | "mx" | "br" | "uk" | "ie" | "de" | "fr" | "it" | "es" | "nl" | "be" | "se" | "pl" | "tr" | "ae" | "sa" | "eg" | "in" | "jp" | "sg" | "au" | "za";
 }
 
 export type AmazonChartsCategoriesResponse = CrawloraResponse<ModelAmazonChartCategoriesResponseDoc>;
@@ -158,32 +416,106 @@ export interface AmazonChartsCategoriesParams {
   "chart": "best_sellers" | "new_releases" | "most_wished_for";
   "department"?: string;
   "node"?: string;
+  "marketplace"?: "us" | "ca" | "mx" | "br" | "uk" | "ie" | "de" | "fr" | "it" | "es" | "nl" | "be" | "se" | "pl" | "tr" | "ae" | "sa" | "eg" | "in" | "jp" | "sg" | "au" | "za";
+}
+
+export type AmazonDealsResponse = CrawloraResponse<ModelAmazonDealsResponseDoc>;
+export interface AmazonDealsParams {
+  "department"?: string;
+  "brands"?: string;
+  "min_price"?: number;
+  "max_price"?: number;
+  "min_discount"?: number;
+  "max_discount"?: number;
+  "min_rating"?: 4;
+  "prime"?: "exclusive" | "early_access";
+  "page"?: number;
+  "marketplace"?: "us" | "ca" | "mx" | "br" | "uk" | "ie" | "de" | "fr" | "it" | "es" | "nl" | "be" | "se" | "pl" | "tr" | "ae" | "sa" | "eg" | "in" | "jp" | "sg" | "au" | "za";
 }
 
 export type AmazonProductResponse = CrawloraResponse<ModelAmazonProductResponseDoc>;
 export interface AmazonProductParams {
   "asin": string;
-  "language"?: "en_US";
-  "currency"?: "USD";
+  "language"?: "en_US" | "en_CA" | "es_MX" | "pt_BR" | "en_GB" | "en_IE" | "pl_PL" | "tr_TR" | "en_AE" | "en_IN" | "en_SG" | "en_AU" | "en_ZA";
+  "currency"?: "USD" | "CAD" | "MXN" | "BRL" | "GBP" | "EUR" | "SEK" | "PLN" | "TRY" | "AED" | "SAR" | "EGP" | "INR" | "JPY" | "SGD" | "AUD" | "ZAR";
+  "marketplace"?: "us" | "ca" | "mx" | "br" | "uk" | "ie" | "de" | "fr" | "it" | "es" | "nl" | "be" | "se" | "pl" | "tr" | "ae" | "sa" | "eg" | "in" | "jp" | "sg" | "au" | "za";
+}
+
+export type AmazonProductOffersResponse = CrawloraResponse<ModelAmazonProductOffersResponseDoc>;
+export interface AmazonProductOffersParams {
+  "asin": string;
+  "condition"?: "new" | "used" | "used_like_new" | "used_very_good" | "used_good" | "used_acceptable" | "collectible";
+  "prime"?: boolean;
+  "free_shipping"?: boolean;
+  "page"?: number;
+  "marketplace"?: "us" | "ca" | "mx" | "br" | "uk" | "ie" | "de" | "fr" | "it" | "es" | "nl" | "be" | "se" | "pl" | "tr" | "ae" | "sa" | "eg" | "in" | "jp" | "sg" | "au" | "za";
 }
 
 export type AmazonSearchResponse = CrawloraResponse<ModelAmazonSearchResponseDoc>;
 export interface AmazonSearchParams {
-  "k": string;
-  "s"?: string;
+  "k"?: string;
+  "department"?: string;
+  "node"?: string;
+  "refinements"?: string;
+  "min_price"?: number;
+  "max_price"?: number;
+  "seller_id"?: string;
+  "s"?: "relevanceblender" | "relevancerank" | "featured-rank" | "price-asc-rank" | "price-desc-rank" | "review-rank" | "date-desc-rank" | "exact-aware-popularity-rank";
   "page"?: number;
+  "marketplace"?: "us" | "ca" | "mx" | "br" | "uk" | "ie" | "de" | "fr" | "it" | "es" | "nl" | "be" | "se" | "pl" | "tr" | "ae" | "sa" | "eg" | "in" | "jp" | "sg" | "au" | "za";
+}
+
+export type AmazonSearchDepartmentsResponse = CrawloraResponse<ModelAmazonSearchDepartmentsResponseDoc>;
+export interface AmazonSearchDepartmentsParams {
+  "marketplace"?: "us" | "ca" | "mx" | "br" | "uk" | "ie" | "de" | "fr" | "it" | "es" | "nl" | "be" | "se" | "pl" | "tr" | "ae" | "sa" | "eg" | "in" | "jp" | "sg" | "au" | "za";
+}
+
+export type AmazonSearchFiltersResponse = CrawloraResponse<ModelAmazonSearchFiltersResponseDoc>;
+export interface AmazonSearchFiltersParams {
+  "k"?: string;
+  "department"?: string;
+  "node"?: string;
+  "refinements"?: string;
+  "min_price"?: number;
+  "max_price"?: number;
+  "seller_id"?: string;
+  "s"?: "relevanceblender" | "relevancerank" | "featured-rank" | "price-asc-rank" | "price-desc-rank" | "review-rank" | "date-desc-rank" | "exact-aware-popularity-rank";
+  "marketplace"?: "us" | "ca" | "mx" | "br" | "uk" | "ie" | "de" | "fr" | "it" | "es" | "nl" | "be" | "se" | "pl" | "tr" | "ae" | "sa" | "eg" | "in" | "jp" | "sg" | "au" | "za";
+}
+
+export type AmazonSellerResponse = CrawloraResponse<ModelAmazonSellerResponseDoc>;
+export interface AmazonSellerParams {
+  "seller_id": string;
+  "marketplace"?: "us" | "ca" | "mx" | "br" | "uk" | "ie" | "de" | "fr" | "it" | "es" | "nl" | "be" | "se" | "pl" | "tr" | "ae" | "sa" | "eg" | "in" | "jp" | "sg" | "au" | "za";
+}
+
+export type AmazonSellerFeedbackResponse = CrawloraResponse<ModelAmazonSellerFeedbackResponseDoc>;
+export interface AmazonSellerFeedbackParams {
+  "seller_id": string;
+  "rating"?: "all" | "5" | "4" | "3" | "2" | "1" | "positive" | "critical";
+  "period"?: "lifetime" | "365d" | "90d" | "30d";
+  "page"?: number;
+  "marketplace"?: "us" | "ca" | "mx" | "br" | "uk" | "ie" | "de" | "fr" | "it" | "es" | "nl" | "be" | "se" | "pl" | "tr" | "ae" | "sa" | "eg" | "in" | "jp" | "sg" | "au" | "za";
 }
 
 export type AmazonSuggestResponse = CrawloraResponse<ModelAmazonSuggestResponseDoc>;
 export interface AmazonSuggestParams {
   "keyword": string;
+  "department"?: string;
+  "marketplace"?: "us" | "ca" | "mx" | "br" | "uk" | "ie" | "de" | "fr" | "it" | "es" | "nl" | "be" | "se" | "pl" | "tr" | "ae" | "sa" | "eg" | "in" | "jp" | "sg" | "au" | "za";
 }
 
 export interface AmazonService {
   charts<T = AmazonChartsResponse>(params: AmazonChartsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   chartsCategories<T = AmazonChartsCategoriesResponse>(params: AmazonChartsCategoriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  deals<T = AmazonDealsResponse>(params?: AmazonDealsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   product<T = AmazonProductResponse>(params: AmazonProductParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
-  search<T = AmazonSearchResponse>(params: AmazonSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  productOffers<T = AmazonProductOffersResponse>(params: AmazonProductOffersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  search<T = AmazonSearchResponse>(params?: AmazonSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  searchDepartments<T = AmazonSearchDepartmentsResponse>(params?: AmazonSearchDepartmentsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  searchFilters<T = AmazonSearchFiltersResponse>(params?: AmazonSearchFiltersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  seller<T = AmazonSellerResponse>(params: AmazonSellerParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  sellerFeedback<T = AmazonSellerFeedbackResponse>(params: AmazonSellerFeedbackParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   suggest<T = AmazonSuggestResponse>(params: AmazonSuggestParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
@@ -194,24 +526,42 @@ export interface CrawloraGeneratedGroups {
 export interface OperationParamsMap {
   "amazon-charts": AmazonChartsParams;
   "amazon-charts-categories": AmazonChartsCategoriesParams;
+  "amazon-deals": AmazonDealsParams;
   "amazon-product": AmazonProductParams;
+  "amazon-product-offers": AmazonProductOffersParams;
   "amazon-search": AmazonSearchParams;
+  "amazon-search-departments": AmazonSearchDepartmentsParams;
+  "amazon-search-filters": AmazonSearchFiltersParams;
+  "amazon-seller": AmazonSellerParams;
+  "amazon-seller-feedback": AmazonSellerFeedbackParams;
   "amazon-suggest": AmazonSuggestParams;
 }
 
 export interface OperationResponseMap {
   "amazon-charts": AmazonChartsResponse;
   "amazon-charts-categories": AmazonChartsCategoriesResponse;
+  "amazon-deals": AmazonDealsResponse;
   "amazon-product": AmazonProductResponse;
+  "amazon-product-offers": AmazonProductOffersResponse;
   "amazon-search": AmazonSearchResponse;
+  "amazon-search-departments": AmazonSearchDepartmentsResponse;
+  "amazon-search-filters": AmazonSearchFiltersResponse;
+  "amazon-seller": AmazonSellerResponse;
+  "amazon-seller-feedback": AmazonSellerFeedbackResponse;
   "amazon-suggest": AmazonSuggestResponse;
 }
 
 export interface OperationRequiredParamsMap {
   "amazon-charts": true;
   "amazon-charts-categories": true;
+  "amazon-deals": false;
   "amazon-product": true;
-  "amazon-search": true;
+  "amazon-product-offers": true;
+  "amazon-search": false;
+  "amazon-search-departments": false;
+  "amazon-search-filters": false;
+  "amazon-seller": true;
+  "amazon-seller-feedback": true;
   "amazon-suggest": true;
 }
 
@@ -225,14 +575,26 @@ export type OperationRequestArgs<I extends OperationId> =
 export type OperationIdLiteral =
   | "amazon-charts"
   | "amazon-charts-categories"
+  | "amazon-deals"
   | "amazon-product"
+  | "amazon-product-offers"
   | "amazon-search"
+  | "amazon-search-departments"
+  | "amazon-search-filters"
+  | "amazon-seller"
+  | "amazon-seller-feedback"
   | "amazon-suggest";
 
 export declare const OperationIds: Readonly<{
   AmazonCharts: "amazon-charts";
   AmazonChartsCategories: "amazon-charts-categories";
+  AmazonDeals: "amazon-deals";
   AmazonProduct: "amazon-product";
+  AmazonProductOffers: "amazon-product-offers";
   AmazonSearch: "amazon-search";
+  AmazonSearchDepartments: "amazon-search-departments";
+  AmazonSearchFilters: "amazon-search-filters";
+  AmazonSeller: "amazon-seller";
+  AmazonSellerFeedback: "amazon-seller-feedback";
   AmazonSuggest: "amazon-suggest";
 }>;

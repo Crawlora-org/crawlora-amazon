@@ -29,15 +29,21 @@ type operationDefinition struct {
 }
 
 var operations = map[string]operationDefinition{
-	"amazon-charts":            operationDefinition{Method: "GET", Path: "/amazon/charts", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "chart", In: "query", Type: "string", Required: true, Enum: []string{"best_sellers", "new_releases", "most_wished_for"}}, parameterDefinition{Name: "department", In: "query", Type: "string", Required: true}, parameterDefinition{Name: "node", In: "query", Type: "string"}, parameterDefinition{Name: "page", In: "query", Type: "integer"}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
-	"amazon-charts-categories": operationDefinition{Method: "GET", Path: "/amazon/charts/categories", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "chart", In: "query", Type: "string", Required: true, Enum: []string{"best_sellers", "new_releases", "most_wished_for"}}, parameterDefinition{Name: "department", In: "query", Type: "string"}, parameterDefinition{Name: "node", In: "query", Type: "string"}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
-	"amazon-product":           operationDefinition{Method: "GET", Path: "/amazon/product/{asin}", PathParams: []string{"asin"}, QueryParams: []parameterDefinition{parameterDefinition{Name: "language", In: "query", Type: "string", Enum: []string{"en_US"}}, parameterDefinition{Name: "currency", In: "query", Type: "string", Enum: []string{"USD"}}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
-	"amazon-search":            operationDefinition{Method: "GET", Path: "/amazon/search", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "k", In: "query", Type: "string", Required: true}, parameterDefinition{Name: "s", In: "query", Type: "string"}, parameterDefinition{Name: "page", In: "query", Type: "integer"}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
-	"amazon-suggest":           operationDefinition{Method: "GET", Path: "/amazon/suggest/{keyword}", PathParams: []string{"keyword"}, QueryParams: nil, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"amazon-charts":             operationDefinition{Method: "GET", Path: "/amazon/charts", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "chart", In: "query", Type: "string", Required: true, Enum: []string{"best_sellers", "new_releases", "most_wished_for"}}, parameterDefinition{Name: "department", In: "query", Type: "string", Required: true}, parameterDefinition{Name: "node", In: "query", Type: "string"}, parameterDefinition{Name: "page", In: "query", Type: "integer"}, parameterDefinition{Name: "marketplace", In: "query", Type: "string", Enum: []string{"us", "ca", "mx", "br", "uk", "ie", "de", "fr", "it", "es", "nl", "be", "se", "pl", "tr", "ae", "sa", "eg", "in", "jp", "sg", "au", "za"}}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"amazon-charts-categories":  operationDefinition{Method: "GET", Path: "/amazon/charts/categories", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "chart", In: "query", Type: "string", Required: true, Enum: []string{"best_sellers", "new_releases", "most_wished_for"}}, parameterDefinition{Name: "department", In: "query", Type: "string"}, parameterDefinition{Name: "node", In: "query", Type: "string"}, parameterDefinition{Name: "marketplace", In: "query", Type: "string", Enum: []string{"us", "ca", "mx", "br", "uk", "ie", "de", "fr", "it", "es", "nl", "be", "se", "pl", "tr", "ae", "sa", "eg", "in", "jp", "sg", "au", "za"}}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"amazon-deals":              operationDefinition{Method: "GET", Path: "/amazon/deals", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "department", In: "query", Type: "string"}, parameterDefinition{Name: "brands", In: "query", Type: "string"}, parameterDefinition{Name: "min_price", In: "query", Type: "number"}, parameterDefinition{Name: "max_price", In: "query", Type: "number"}, parameterDefinition{Name: "min_discount", In: "query", Type: "integer"}, parameterDefinition{Name: "max_discount", In: "query", Type: "integer"}, parameterDefinition{Name: "min_rating", In: "query", Type: "integer", Enum: []string{"4"}}, parameterDefinition{Name: "prime", In: "query", Type: "string", Enum: []string{"exclusive", "early_access"}}, parameterDefinition{Name: "page", In: "query", Type: "integer"}, parameterDefinition{Name: "marketplace", In: "query", Type: "string", Enum: []string{"us", "ca", "mx", "br", "uk", "ie", "de", "fr", "it", "es", "nl", "be", "se", "pl", "tr", "ae", "sa", "eg", "in", "jp", "sg", "au", "za"}}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"amazon-product":            operationDefinition{Method: "GET", Path: "/amazon/product/{asin}", PathParams: []string{"asin"}, QueryParams: []parameterDefinition{parameterDefinition{Name: "language", In: "query", Type: "string", Enum: []string{"en_US", "en_CA", "es_MX", "pt_BR", "en_GB", "en_IE", "pl_PL", "tr_TR", "en_AE", "en_IN", "en_SG", "en_AU", "en_ZA"}}, parameterDefinition{Name: "currency", In: "query", Type: "string", Enum: []string{"USD", "CAD", "MXN", "BRL", "GBP", "EUR", "SEK", "PLN", "TRY", "AED", "SAR", "EGP", "INR", "JPY", "SGD", "AUD", "ZAR"}}, parameterDefinition{Name: "marketplace", In: "query", Type: "string", Enum: []string{"us", "ca", "mx", "br", "uk", "ie", "de", "fr", "it", "es", "nl", "be", "se", "pl", "tr", "ae", "sa", "eg", "in", "jp", "sg", "au", "za"}}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"amazon-product-offers":     operationDefinition{Method: "GET", Path: "/amazon/product/{asin}/offers", PathParams: []string{"asin"}, QueryParams: []parameterDefinition{parameterDefinition{Name: "condition", In: "query", Type: "string", Enum: []string{"new", "used", "used_like_new", "used_very_good", "used_good", "used_acceptable", "collectible"}}, parameterDefinition{Name: "prime", In: "query", Type: "boolean"}, parameterDefinition{Name: "free_shipping", In: "query", Type: "boolean"}, parameterDefinition{Name: "page", In: "query", Type: "integer"}, parameterDefinition{Name: "marketplace", In: "query", Type: "string", Enum: []string{"us", "ca", "mx", "br", "uk", "ie", "de", "fr", "it", "es", "nl", "be", "se", "pl", "tr", "ae", "sa", "eg", "in", "jp", "sg", "au", "za"}}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"amazon-search":             operationDefinition{Method: "GET", Path: "/amazon/search", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "k", In: "query", Type: "string"}, parameterDefinition{Name: "department", In: "query", Type: "string"}, parameterDefinition{Name: "node", In: "query", Type: "string"}, parameterDefinition{Name: "refinements", In: "query", Type: "string"}, parameterDefinition{Name: "min_price", In: "query", Type: "number"}, parameterDefinition{Name: "max_price", In: "query", Type: "number"}, parameterDefinition{Name: "seller_id", In: "query", Type: "string"}, parameterDefinition{Name: "s", In: "query", Type: "string", Enum: []string{"relevanceblender", "relevancerank", "featured-rank", "price-asc-rank", "price-desc-rank", "review-rank", "date-desc-rank", "exact-aware-popularity-rank"}}, parameterDefinition{Name: "page", In: "query", Type: "integer"}, parameterDefinition{Name: "marketplace", In: "query", Type: "string", Enum: []string{"us", "ca", "mx", "br", "uk", "ie", "de", "fr", "it", "es", "nl", "be", "se", "pl", "tr", "ae", "sa", "eg", "in", "jp", "sg", "au", "za"}}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"amazon-search-departments": operationDefinition{Method: "GET", Path: "/amazon/search/departments", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "marketplace", In: "query", Type: "string", Enum: []string{"us", "ca", "mx", "br", "uk", "ie", "de", "fr", "it", "es", "nl", "be", "se", "pl", "tr", "ae", "sa", "eg", "in", "jp", "sg", "au", "za"}}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"amazon-search-filters":     operationDefinition{Method: "GET", Path: "/amazon/search/filters", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "k", In: "query", Type: "string"}, parameterDefinition{Name: "department", In: "query", Type: "string"}, parameterDefinition{Name: "node", In: "query", Type: "string"}, parameterDefinition{Name: "refinements", In: "query", Type: "string"}, parameterDefinition{Name: "min_price", In: "query", Type: "number"}, parameterDefinition{Name: "max_price", In: "query", Type: "number"}, parameterDefinition{Name: "seller_id", In: "query", Type: "string"}, parameterDefinition{Name: "s", In: "query", Type: "string", Enum: []string{"relevanceblender", "relevancerank", "featured-rank", "price-asc-rank", "price-desc-rank", "review-rank", "date-desc-rank", "exact-aware-popularity-rank"}}, parameterDefinition{Name: "marketplace", In: "query", Type: "string", Enum: []string{"us", "ca", "mx", "br", "uk", "ie", "de", "fr", "it", "es", "nl", "be", "se", "pl", "tr", "ae", "sa", "eg", "in", "jp", "sg", "au", "za"}}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"amazon-seller":             operationDefinition{Method: "GET", Path: "/amazon/seller/{seller_id}", PathParams: []string{"seller_id"}, QueryParams: []parameterDefinition{parameterDefinition{Name: "marketplace", In: "query", Type: "string", Enum: []string{"us", "ca", "mx", "br", "uk", "ie", "de", "fr", "it", "es", "nl", "be", "se", "pl", "tr", "ae", "sa", "eg", "in", "jp", "sg", "au", "za"}}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"amazon-seller-feedback":    operationDefinition{Method: "GET", Path: "/amazon/seller/{seller_id}/feedback", PathParams: []string{"seller_id"}, QueryParams: []parameterDefinition{parameterDefinition{Name: "rating", In: "query", Type: "string", Enum: []string{"all", "5", "4", "3", "2", "1", "positive", "critical"}}, parameterDefinition{Name: "period", In: "query", Type: "string", Enum: []string{"lifetime", "365d", "90d", "30d"}}, parameterDefinition{Name: "page", In: "query", Type: "integer"}, parameterDefinition{Name: "marketplace", In: "query", Type: "string", Enum: []string{"us", "ca", "mx", "br", "uk", "ie", "de", "fr", "it", "es", "nl", "be", "se", "pl", "tr", "ae", "sa", "eg", "in", "jp", "sg", "au", "za"}}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"amazon-suggest":            operationDefinition{Method: "GET", Path: "/amazon/suggest/{keyword}", PathParams: []string{"keyword"}, QueryParams: []parameterDefinition{parameterDefinition{Name: "department", In: "query", Type: "string"}, parameterDefinition{Name: "marketplace", In: "query", Type: "string", Enum: []string{"us", "ca", "mx", "br", "uk", "ie", "de", "fr", "it", "es", "nl", "be", "se", "pl", "tr", "ae", "sa", "eg", "in", "jp", "sg", "au", "za"}}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 }
 
 // OperationCount reports how many selected-platform operations this module exposes.
-const OperationCount = 5
+const OperationCount = 11
 
 // OperationIDs returns the selected operation IDs in stable sorted order.
 func OperationIDs() []string {
@@ -59,14 +65,44 @@ func (c *Client) ChartsCategories(ctx context.Context, params Params) (any, erro
 	return c.Call(ctx, "amazon-charts-categories", params)
 }
 
+// Deals calls the amazon-deals operation.
+func (c *Client) Deals(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "amazon-deals", params)
+}
+
 // Product calls the amazon-product operation.
 func (c *Client) Product(ctx context.Context, params Params) (any, error) {
 	return c.Call(ctx, "amazon-product", params)
 }
 
+// ProductOffers calls the amazon-product-offers operation.
+func (c *Client) ProductOffers(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "amazon-product-offers", params)
+}
+
 // Search calls the amazon-search operation.
 func (c *Client) Search(ctx context.Context, params Params) (any, error) {
 	return c.Call(ctx, "amazon-search", params)
+}
+
+// SearchDepartments calls the amazon-search-departments operation.
+func (c *Client) SearchDepartments(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "amazon-search-departments", params)
+}
+
+// SearchFilters calls the amazon-search-filters operation.
+func (c *Client) SearchFilters(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "amazon-search-filters", params)
+}
+
+// Seller calls the amazon-seller operation.
+func (c *Client) Seller(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "amazon-seller", params)
+}
+
+// SellerFeedback calls the amazon-seller-feedback operation.
+func (c *Client) SellerFeedback(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "amazon-seller-feedback", params)
 }
 
 // Suggest calls the amazon-suggest operation.

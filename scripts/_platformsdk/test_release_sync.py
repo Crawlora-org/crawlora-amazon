@@ -25,6 +25,7 @@ from .release_sync import (
     GITHUB_PACKAGES_API,
     SUPPORTED,
     ReleaseSyncError,
+    github_package_published,
     _published,
     _registry_url,
     sync_release,
@@ -38,7 +39,8 @@ REVISION = "contract-abc123"
 
 
 class Response:
-    def __init__(self, status: int, body: bytes):
+    def __init__(self, status: int, body: bytes, headers=None):
+        self.headers = headers or {}
         self.status = status
         self._body = body
 
@@ -56,7 +58,8 @@ class Response:
 
 
 class FakeHTTP:
-    def __init__(self, answers: dict[str, tuple[int, bytes]]):
+    def __init__(self, answers: dict[str, tuple[int, bytes]], headers=None):
+        self.headers = headers or {}
         self.answers = answers
         self.requests = []
 
@@ -65,7 +68,7 @@ class FakeHTTP:
         status, body = self.answers.get(request.full_url, (404, b"{}"))
         if status >= 400:
             raise HTTPError(request.full_url, status, "mocked status", {}, None)
-        return Response(status, body)
+        return Response(status, body, self.headers.get(request.full_url))
 
 
 class FakeRunner:
@@ -243,6 +246,61 @@ def http_fixture(platform: str = "sofascore", *, npm: int = 404, pypi: int = 404
 
 
 class ReleaseSyncTests(unittest.TestCase):
+    def test_github_packages_finds_package_and_exact_version_on_second_pages(self):
+        manifest = SUPPORTED["poshmark"]
+        package_url = f"{GITHUB_PACKAGES_API}/maven/net.crawlora.crawlora-poshmark"
+        packages = f"{GITHUB_PACKAGES_API}?package_type=maven&per_page=100"
+        versions = package_url + "/versions?per_page=100"
+        packages_next = packages + "&page=2"
+        versions_next = versions + "&page=2"
+        mock = FakeHTTP(
+            {
+                packages: (200, json.dumps([{"name": f"other-{i}"} for i in range(100)]).encode()),
+                packages_next: (200, json.dumps([{"name": "net.crawlora.crawlora-poshmark", "url": package_url}]).encode()),
+                versions: (200, json.dumps([{"name": f"1.0.{i}"} for i in range(100)]).encode()),
+                versions_next: (200, json.dumps([{"name": VERSION}]).encode()),
+            },
+            {
+                packages: {"Link": f'<{packages_next}>; rel="next", <{packages_next}>; rel="last"'},
+                versions: {"Link": f'<{versions_next}>; rel="next"'},
+            },
+        )
+        self.assertTrue(github_package_published(manifest, VERSION, token="fixture", opener=mock))
+        self.assertEqual([url for url, _, _ in mock.requests], [packages, packages_next, versions, versions_next])
+        self.assertFalse(github_package_published(manifest, "9.8.7", token="fixture", opener=mock))
+
+    def test_github_packages_errors_on_unverifiable_continuation(self):
+        packages = f"{GITHUB_PACKAGES_API}?package_type=maven&per_page=100"
+        for next_url, expected, page_two in (
+            (packages + "&page=2", "HTTP 403", (403, b"{}")),
+            (packages + "&page=2", "HTTP 404", (404, b"{}")),
+            (packages + "&page=2", "malformed GitHub Packages metadata", (200, b"[{}]")),
+            (packages, "repeated pagination URL", (200, b"[]")),
+            ("https://example.com/packages", "invalid pagination URL", (200, b"[]")),
+        ):
+            with self.subTest(expected=expected):
+                mock = FakeHTTP(
+                    {packages: (200, b"[]"), **({next_url: page_two} if next_url != packages else {})},
+                    {packages: {"Link": f'<{next_url}>; rel="next"'}},
+                )
+                with self.assertRaisesRegex(ReleaseSyncError, expected):
+                    github_package_published(SUPPORTED["poshmark"], VERSION, token="fixture", opener=mock)
+                self.assertNotIn("https://example.com/packages", [url for url, _, _ in mock.requests])
+
+    def test_platform_registry_names_match_generated_config(self):
+        for platform in SUPPORTED:
+            with self.subTest(platform=platform):
+                expected = SUPPORTED[platform]
+                self.assertEqual(expected["repository"], f"Crawlora-org/crawlora-{platform}")
+                self.assertEqual(expected["npm"], f"@crawlora-org/{platform}")
+                self.assertEqual(expected["pypi"], f"crawlora-{platform}")
+                self.assertEqual(expected["go"], f"github.com/Crawlora-org/crawlora-{platform}")
+                self.assertEqual(expected["ruby"], f"crawlora-{platform}")
+                self.assertEqual(expected["maven_group"], "net.crawlora")
+                self.assertEqual(expected["maven_artifact"], f"crawlora-{platform}")
+                self.assertEqual(expected["packagist"], f"crawlora/{platform}")
+                self.assertEqual(expected["rust"], f"crawlora-{platform}")
+
     @unittest.skipIf(os.environ.get("PLATFORMSDK_RELEASE_SYNC_EXPORTED_TEST") == "1", "nested export check")
     def test_copied_package_discovers_tests_with_only_public_toolkit_files(self):
         with tempfile.TemporaryDirectory(prefix="platform-release-export-") as tmp:
@@ -251,11 +309,11 @@ class ReleaseSyncTests(unittest.TestCase):
             package = scripts / "_platformsdk"
             package.mkdir(parents=True)
             source = Path(__file__).resolve().parent
-            for name in ("__init__.py", "release_sync.py", "test_release_sync.py"):
+            for name in ("__init__.py", "release_sync.py", "spec.py", "test_release_sync.py"):
                 shutil.copyfile(source / name, package / name)
             self.assertEqual(
                 {path.name for path in package.iterdir()},
-                {"__init__.py", "release_sync.py", "test_release_sync.py"},
+                {"__init__.py", "release_sync.py", "spec.py", "test_release_sync.py"},
             )
             env = dict(os.environ, PLATFORMSDK_RELEASE_SYNC_EXPORTED_TEST="1")
             result = subprocess.run(

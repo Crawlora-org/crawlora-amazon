@@ -213,6 +213,409 @@ def endpoint_table_from_spec(spec: dict[str, Any], platform: str) -> str:
     return _endpoint_table(operations)
 
 
+_PLATFORM_EXAMPLES = {
+    "ikea": (
+        ("ikea-search", {"q": "desk"}),
+        ("ikea-categories", {}),
+    ),
+    "vinted": (
+        ("vinted-catalog", {"search_text": "camera"}),
+        ("vinted-categories", {}),
+    ),
+    "epicgames": (
+        ("epicgames-search", {"keywords": "Hades", "count": 5}),
+        ("epicgames-categories", {"locale": "en-US"}),
+    ),
+    "mercari": (
+        ("mercari-search", {"query": "camera"}),
+        ("mercari-autocomplete", {"query": "camera"}),
+    ),
+    "shop-app": (
+        ("shop-app-search", {"query": "coffee grinder", "limit": 3}),
+        ("shop-app-categories", {}),
+    ),
+    "kroger": (
+        ("kroger-search", {"query": "milk", "page": 1}),
+        ("kroger-categories", {}),
+    ),
+    "firstdibs": (
+        ("firstdibs-search", {"q": "chair"}),
+        ("firstdibs-categories", {}),
+    ),
+    "costco": (
+        ("costco-search", {"query": "olive oil"}),
+        ("costco-product", {"id": "100368230"}),
+    ),
+    "aliexpress": (
+        ("aliexpress-categories", {}),
+        ("aliexpress-search", {"q": "wireless earbuds", "page": 1}),
+    ),
+    "shopify": (
+        ("shopify-store", {"url": "https://www.allbirds.com"}),
+        ("shopify-products", {"url": "https://www.allbirds.com", "limit": 3}),
+    ),
+    "etsy": (
+        ("etsy-search", {"q": "ceramic mug", "limit": 3}),
+        ("etsy-shop-search", {"q": "ceramics", "limit": 3}),
+    ),
+    "shopee": (
+        ("shopee-categories", {"region": "sg"}),
+        ("shopee-suggest", {"region": "sg", "keyword": "headphones"}),
+    ),
+    "shein": (
+        ("shein-countries", {}),
+        ("shein-categories", {}),
+    ),
+    "craigslist": (
+        ("craigslist-categories", {"area": "sfbay"}),
+        ("craigslist-search", {"area": "sfbay", "category": "bia", "q": "bicycle"}),
+    ),
+    "levelsfyi": (
+        ("levelsfyi-company-search", {"query": "Google"}),
+        ("levelsfyi-job-families", {}),
+    ),
+    "sec": (
+        ("sec-company-search", {"q": "Apple", "limit": 3}),
+        ("sec-company-submissions", {"ticker": "AAPL", "limit": 3}),
+    ),
+    "trustpilot": (
+        ("trustpilot-business", {"slug": "www.ikea.com"}),
+        ("trustpilot-business-reviews", {"slug": "www.ikea.com", "page": 1}),
+    ),
+    "producthunt": (
+        ("producthunt-search", {"query": "Notion", "type": "product"}),
+        ("producthunt-category", {"slug": "productivity"}),
+    ),
+    "bluesky": (
+        ("bluesky-profile", {"actor": "bsky.app"}),
+        ("bluesky-author-feed", {"actor": "bsky.app", "limit": 3}),
+    ),
+    "serebii": (
+        ("serebii-abilitydex-ability-list", {}),
+        ("serebii-pokemongo-pokemon", {"number": "025"}),
+    ),
+    "psa": (
+        ("psa-price-guide-categories", {}),
+        ("psa-cardfacts-categories", {}),
+    ),
+    "pokedata": (
+        ("pokedata-search", {"q": "Charizard", "limit": 3}),
+        ("pokedata-tcgs", {}),
+    ),
+    "mtggoldfish": (
+        ("mtggoldfish-autocomplete", {"q": "Lightning Bolt"}),
+        ("mtggoldfish-metagame", {"format": "modern"}),
+    ),
+    "openf1": (
+        ("openf1-meetings", {"year": 2025, "country_name": "Japan"}),
+        ("openf1-sessions", {"year": 2025, "country_name": "Japan"}),
+    ),
+    "nascar": (
+        ("nascar-tracks", {}),
+        ("nascar-season-races", {"season": 2025}),
+    ),
+    "spothero": (
+        ("spothero-airports", {}),
+        ("spothero-airport", {"iata": "ORD"}),
+    ),
+    "hemmings": (
+        ("hemmings-catalog", {}),
+        ("hemmings-price-guide-selectors", {}),
+    ),
+    "seatgeek": (
+        ("seatgeek-search", {"q": "basketball", "limit": 3}),
+        ("seatgeek-categories", {}),
+    ),
+    "stubhub": (
+        ("stubhub-search", {"query": "basketball"}),
+        ("stubhub-suggested-searches", {}),
+    ),
+    "kalshi": (
+        ("kalshi-events", {"limit": 3}),
+        ("kalshi-exchange-status", {}),
+    ),
+    "coingecko": (
+        ("coingecko-coin", {"id": "bitcoin"}),
+        ("coingecko-search", {"q": "ethereum", "limit": 3}),
+    ),
+    "opensea": (
+        ("opensea-collection", {"slug": "cryptopunks"}),
+        ("opensea-rankings", {"limit": 3}),
+    ),
+    "formula1": (
+        ("formula1-race-calendar", {"season": 2025}),
+        ("formula1-driver-standings", {"season": 2025}),
+    ),
+    "nhl": (
+        ("nhl-club-schedule", {"team": "TOR", "season": "20252026"}),
+        ("nhl-player", {"player_id": "8478402"}),
+    ),
+    "cricinfo": (
+        ("cricinfo-teams", {}),
+        ("cricinfo-records-index", {}),
+    ),
+    "pgatour": (
+        ("pgatour-schedule", {}),
+        ("pgatour-schedule-seasons", {}),
+    ),
+    "sportskeeda": (
+        ("sportskeeda-wiki-options", {}),
+        ("sportskeeda-quiz-categories", {}),
+    ),
+    "motogp": (
+        ("motogp-seasons", {}),
+        ("motogp-categories", {"season_uuid": "ae6c6f0d-c652-44f8-94aa-420fc5b3dab4"}),
+    ),
+    "wta": (
+        ("wta-player-search", {"q": "Swiatek", "page_size": 3}),
+        ("wta-rankings", {"view": "singles", "page_size": 3}),
+    ),
+    "goodreads": (
+        ("goodreads-search", {"q": "Pride and Prejudice", "limit": 3}),
+        ("goodreads-book", {"id": "1885"}),
+    ),
+    "substack": (
+        ("substack-publication", {"publication": "platformer"}),
+        ("substack-publication-posts", {"publication": "platformer", "limit": 3}),
+    ),
+    "justwatch": (
+        ("justwatch-search", {"query": "The Matrix", "country": "US", "limit": 3}),
+        ("justwatch-providers", {"country": "US"}),
+    ),
+    "ticketmaster": (
+        ("ticketmaster-search-events", {"q": "basketball"}),
+        ("ticketmaster-discover-categories", {}),
+    ),
+    "songkick": (
+        ("songkick-search", {"q": "Radiohead", "type": "artists"}),
+        ("songkick-filters", {}),
+    ),
+    "scryfall": (
+        ("scryfall-named", {"exact": "Lightning Bolt"}),
+        ("scryfall-collection", {"request": {"identifiers": [{"name": "Lightning Bolt"}, {"name": "Sol Ring"}]}}),
+    ),
+    "itchio": (
+        ("itchio-search", {"q": "Celeste"}),
+        ("itchio-top-rated", {"page": 1}),
+    ),
+    "stockx": (
+        ("stockx-search", {"category": "sneakers", "query": "Jordan 1", "limit": 3}),
+        ("stockx-categories", {}),
+    ),
+    "yelp": (
+        ("yelp-search", {"term": "coffee", "location": "Seattle, WA", "limit": 3}),
+        ("yelp-geocode", {"address": "Seattle, WA"}),
+    ),
+    "courtyard": (
+        ("courtyard-recently-listed", {"limit": 3}),
+        ("courtyard-market-search", {"body": {"q": "Pikachu", "page_size": 24}}),
+    ),
+    "cbssports": (
+        ("cbssports-news", {}),
+        ("cbssports-sections", {}),
+    ),
+    "fiverr": (
+        ("fiverr-search", {"q": "logo design"}),
+        ("fiverr-gig", {
+            "username": "inshape_studio",
+            "slug": "do-modern-minimalist-logo-design-for-your-business",
+        }),
+    ),
+    "apple-maps": (
+        ("apple-maps-search", {"query": "coffee", "latitude": 47.6062, "longitude": -122.3321, "limit": 3}),
+        ("apple-maps-reverse-geocode", {"latitude": 47.6062, "longitude": -122.3321}),
+    ),
+    "googlepatents": (
+        ("googlepatents-search", {"q": "wireless charging", "num": 3}),
+        ("googlepatents-detail", {"number": "US7657848B2"}),
+    ),
+    "espn": (
+        ("espn-scoreboard", {"sport": "basketball", "league": "nba"}),
+        ("espn-standings", {"sport": "basketball", "league": "nba"}),
+    ),
+    "reverb": (
+        ("reverb-search", {"query": "Fender Stratocaster", "limit": 3}),
+        ("reverb-categories", {}),
+    ),
+    "twitch": (
+        ("twitch-search", {"query": "chess", "limit": 3}),
+        ("twitch-channel", {"login": "chess"}),
+    ),
+    "letterboxd": (
+        ("letterboxd-search", {"q": "Spirited Away", "limit": 3}),
+        ("letterboxd-film", {"slug": "spirited-away"}),
+    ),
+    "skyscanner": (
+        ("skyscanner-places-autosuggest", {"query": "London"}),
+        ("skyscanner-markets", {}),
+    ),
+    "depop": (
+        ("depop-search", {"query": "denim jacket"}),
+        ("depop-categories", {}),
+    ),
+    "grailed": (
+        ("grailed-search", {"q": "denim jacket", "limit": 3}),
+        ("grailed-categories", {}),
+    ),
+    "poshmark": (
+        ("poshmark-search", {"query": "denim jacket"}),
+        ("poshmark-categories", {}),
+    ),
+    "walmart": (
+        ("walmart-search", {"q": "coffee filters"}),
+        ("walmart-product", {"item_id": "5689919121"}),
+    ),
+    "web": (
+        ("web-capabilities", {}),
+        ("web-search", {"request": {"q": "Python language documentation", "limit": 3}}),
+    ),
+    "datasets": (
+        ("datasets-list", {}),
+        ("datasets-airbnb-hosts-search", {"location": "New York", "page_size": 3}),
+    ),
+    "alt": (
+        ("alt-search", {"q": "Jordan", "per_page": 3}),
+        ("alt-sold-listings", {"q": "Jordan", "per_page": 3}),
+    ),
+    "snkrdunk": (
+        ("snkrdunk-search", {"q": "Nike", "per_page": 3}),
+        ("snkrdunk-sales-history", {"code": "DH3227-105", "per_page": 3}),
+    ),
+    "tcgplayer": (
+        ("tcgplayer-search", {"q": "Pikachu", "limit": 3}),
+        ("tcgplayer-price-history", {"id": 268213, "range": "month"}),
+    ),
+    "futgg": (
+        ("futgg-fc27-players", {"count": 3}),
+        ("futgg-fc27-prices", {"dataset": "player-prices-ps5-dyn"}),
+    ),
+    "fanaticscollect": (
+        ("fanaticscollect-auctions", {}),
+        ("fanaticscollect-sold-items", {"title": "aaron judge"}),
+    ),
+    "pinedrama": (
+        ("pinedrama-browse", {"count": 3}),
+        ("pinedrama-scenes", {}),
+    ),
+    "playstation": (
+        ("playstation-search", {"term": "Gran Turismo", "cc": "US", "l": "en"}),
+        ("playstation-deals", {"cc": "US", "l": "en"}),
+    ),
+    "limitless": (
+        ("limitless-tournaments", {}),
+        ("limitless-cards", {"q": "Pikachu"}),
+    ),
+    "vk": (
+        ("vk-music-artist", {"artist_id": "morgenshtern"}),
+        ("vk-music-playlist", {"owner_id": -147845620, "playlist_id": 2949}),
+    ),
+    "tradingview": (
+        ("tradingview-search", {"q": "AAPL"}),
+        ("tradingview-ideas", {"symbol": "NASDAQ:AAPL"}),
+    ),
+    "steam": (
+        ("steam-search", {"term": "Counter-Strike 2"}),
+        ("steam-guides", {"appid": "730"}),
+    ),
+    "crunchyroll": (
+        ("crunchyroll-search", {"q": "One Piece", "n": 3}),
+        ("crunchyroll-categories", {}),
+    ),
+    "mastodon": (
+        ("mastodon-instance", {"instance": "mastodon.social"}),
+        ("mastodon-trends-tags", {"instance": "mastodon.social", "limit": 5}),
+    ),
+    "gab": (
+        ("gab-explore", {"page": 1}),
+        ("gab-marketplace-categories", {}),
+    ),
+    "defillama": (
+        ("defillama-chains", {}),
+        ("defillama-chain-history", {"chain": "Ethereum"}),
+    ),
+    "flightaware": (
+        ("flightaware-airlines", {}),
+        ("flightaware-airport", {"code": "KJFK"}),
+    ),
+    "christies": (
+        ("christies-artists", {}),
+        ("christies-search", {"keyword": "Picasso"}),
+    ),
+    "coinmarketcap": (
+        ("coinmarketcap-categories", {"start": 1, "limit": 10}),
+        ("coinmarketcap-altcoin-season", {}),
+    ),
+    "flightradar24": (
+        ("flightradar24-aircraft-families", {}),
+        ("flightradar24-airline", {"airline": "UAL"}),
+    ),
+    "dexscreener": (
+        ("dexscreener-chains", {}),
+        ("dexscreener-search", {"q": "SOL/USDC"}),
+    ),
+    "truthsocial": (
+        ("truthsocial-account-lookup", {"acct": "realDonaldTrump"}),
+        ("truthsocial-instance", {}),
+    ),
+    "eventbrite": (
+        ("eventbrite-locations", {"q": "New York"}),
+        ("eventbrite-things-to-do", {"location": "ny--new-york"}),
+    ),
+    "jobs": (
+        ("jobs-company-search", {"slug": "openai"}),
+        ("jobs-ashby-board", {"org": "openai", "include_compensation": True}),
+    ),
+    "threads": (
+        ("threads-search", {"q": "python"}),
+        ("threads-profile", {"username": "nasa"}),
+    ),
+    "chromewebstore": (
+        ("chromewebstore-search", {"term": "notion", "num": 5}),
+        ("chromewebstore-reviews", {"id": "aapbdbdomjkkjkaonfhkkikfgjllcleb"}),
+    ),
+    "target": (
+        ("target-search", {"q": "coffee"}),
+        ("target-stores", {"place": "98101", "limit": 3}),
+    ),
+    "pinterest": (
+        ("pinterest-search", {"query": "interior design"}),
+        ("pinterest-categories", {}),
+    ),
+    "comc": (
+        ("comc-search", {"query": "Jordan"}),
+        ("comc-categories", {}),
+    ),
+    "goldin": (
+        ("goldin-search", {"keyword": "Jordan"}),
+        ("goldin-auctions", {}),
+    ),
+    "chewy": (
+        ("chewy-search", {"q": "dog food"}),
+        ("chewy-brands", {"limit": 5}),
+    ),
+    "mapgenie": (
+        ("mapgenie-homepage", {}),
+        ("mapgenie-game", {"game_slug": "elden-ring"}),
+    ),
+    "xbox": (
+        ("xbox-search", {"query": "Forza"}),
+        ("xbox-collection", {"id": "TopFreeGames"}),
+    ),
+    "metacritic": (
+        ("metacritic-browse", {"type": "game", "per_page": 5}),
+        ("metacritic-game", {"slug": "elden-ring"}),
+    ),
+    "boxofficemojo": (
+        ("boxofficemojo-year-worldwide", {"year": 2024}),
+        ("boxofficemojo-title", {"id": "tt1630029"}),
+    ),
+    "pricecharting": (
+        ("pricecharting-search", {"q": "super mario world"}),
+        ("pricecharting-product", {"console": "super-nintendo", "slug": "super-mario-world"}),
+    ),
+}
+
+
 def _example_values(platform: str, operations: list[dict[str, Any]]) -> list[tuple[dict[str, Any], dict[str, Any]]]:
     """Choose useful calls using only methods and parameter names in this spec."""
     by_id = {op["id"].lower(): op for op in operations}
@@ -225,7 +628,10 @@ def _example_values(platform: str, operations: list[dict[str, Any]]) -> list[tup
         known = {str(p.get("name")) for p in op["params"]}
         selected.append((op, {k: v for k, v in values.items() if k in known}))
 
-    if platform == "sofascore":
+    if platform in _PLATFORM_EXAMPLES:
+        for operation_id, values in _PLATFORM_EXAMPLES[platform]:
+            add(operation_id, values)
+    elif platform == "sofascore":
         add("sofascore-search", {"q": "Liverpool"})
         add("sofascore-live-events", {"sport": "football"})
     elif platform == "flashscore":
@@ -302,6 +708,15 @@ def _example_values(platform: str, operations: list[dict[str, Any]]) -> list[tup
     elif platform == "bo3":
         add("bo3-match-history", {})
         add("bo3-economy-baseline", {})
+    elif platform == "hltv":
+        add("hltv-news", {})
+        add("hltv-search", {"query": "Natus Vincere"})
+    elif platform == "livescore":
+        add("livescore-sports", {})
+        add("livescore-live-scores", {"sport": "soccer"})
+    elif platform == "netshort":
+        add("netshort-home", {})
+        add("netshort-search", {"query": "romance"})
     elif platform == "modrinth":
         add("modrinth-search", {"query": "sodium", "limit": 5})
         add("modrinth-statistics", {})
@@ -404,6 +819,22 @@ def _example_values(platform: str, operations: list[dict[str, Any]]) -> list[tup
         add("spotify-search", {"q": "daft punk"})
         add("spotify-track", {"id": "4cOdK2wGLETKBW3PvgPWqT"})
     return selected
+
+
+def _model_example_call(platform: str, model: Any) -> tuple[str, dict[str, Any]] | None:
+    """Select the same real GET example for each language's package README."""
+    for operation_id, values in _PLATFORM_EXAMPLES.get(platform, ()):
+        operation = model.operations.get(operation_id)
+        if not operation or operation["method"] != "GET":
+            continue
+        params = {
+            param["name"]: param for param in model.meta[operation_id]["params"]
+            if param.get("in") in {"path", "query"}
+        }
+        required = {name for name, param in params.items() if param.get("required")}
+        if required <= values.keys() <= params.keys():
+            return operation_id, values
+    return None
 
 
 def _render_examples(platform: str, config: dict[str, Any], operations: list[dict[str, Any]]) -> tuple[str, str]:
@@ -572,6 +1003,11 @@ def _values(config: dict[str, Any], operations: list[dict[str, Any]]) -> dict[st
         transcript_formats = fmt_param.get("enum") or (fmt_param.get("items") or {}).get("enum") or []
     if platform == "flashscore":
         special_notes = "The Flashscore scores feed preserves its upstream delimited text response."
+    elif platform == "hltv":
+        special_notes = (
+            "Availability varies by endpoint. Crawlora may return HTTP 503 when an HLTV resource is temporarily "
+            "unavailable. Use the news example to verify your setup and retry a 503 later."
+        )
     elif platform == "youtube":
         formats = ", ".join(f"`{item}`" for item in transcript_formats)
         special_notes = (
@@ -640,6 +1076,108 @@ def _values(config: dict[str, Any], operations: list[dict[str, Any]]) -> dict[st
         "fever": "22 9 * * *",
         "boardgamegeek": "27 9 * * *",
         "klook": "32 9 * * *",
+        "hltv": "37 9 * * *",
+        "livescore": "42 9 * * *",
+        "netshort": "47 9 * * *",
+        "alt": "52 9 * * *",
+        "snkrdunk": "57 9 * * *",
+        "tcgplayer": "02 10 * * *",
+        "futgg": "07 10 * * *",
+        "fanaticscollect": "12 10 * * *",
+        "pinedrama": "17 10 * * *",
+        "playstation": "22 10 * * *",
+        "limitless": "27 10 * * *",
+        "vk": "32 10 * * *",
+        "tradingview": "37 10 * * *",
+        "steam": "42 10 * * *",
+        "crunchyroll": "47 10 * * *",
+        "mastodon": "52 10 * * *",
+        "gab": "57 10 * * *",
+        "defillama": "02 11 * * *",
+        "flightaware": "07 11 * * *",
+        "christies": "12 11 * * *",
+        "coinmarketcap": "17 11 * * *",
+        "flightradar24": "22 11 * * *",
+        "dexscreener": "27 11 * * *",
+        "truthsocial": "32 11 * * *",
+        "eventbrite": "37 11 * * *",
+        "jobs": "42 11 * * *",
+        "threads": "47 11 * * *",
+        "chromewebstore": "52 11 * * *",
+        "target": "57 11 * * *",
+        "pinterest": "02 12 * * *",
+        "comc": "07 12 * * *",
+        "goldin": "12 12 * * *",
+        "chewy": "17 12 * * *",
+        "mapgenie": "22 12 * * *",
+        "xbox": "27 12 * * *",
+        "metacritic": "32 12 * * *",
+        "boxofficemojo": "37 12 * * *",
+        "pricecharting": "42 12 * * *",
+        "stockx": "47 12 * * *",
+        "yelp": "52 12 * * *",
+        "courtyard": "57 12 * * *",
+        "cbssports": "02 13 * * *",
+        "fiverr": "07 13 * * *",
+        "apple-maps": "12 13 * * *",
+        "googlepatents": "17 13 * * *",
+        "espn": "22 13 * * *",
+        "reverb": "27 13 * * *",
+        "twitch": "32 13 * * *",
+        "letterboxd": "37 13 * * *",
+        "skyscanner": "42 13 * * *",
+        "depop": "47 13 * * *",
+        "grailed": "52 13 * * *",
+        "poshmark": "57 13 * * *",
+        "walmart": "02 14 * * *",
+        "web": "07 14 * * *",
+        "datasets": "12 14 * * *",
+        "kalshi": "17 14 * * *",
+        "coingecko": "22 14 * * *",
+        "opensea": "27 14 * * *",
+        "formula1": "32 14 * * *",
+        "nhl": "37 14 * * *",
+        "cricinfo": "42 14 * * *",
+        "pgatour": "47 14 * * *",
+        "sportskeeda": "52 14 * * *",
+        "motogp": "57 14 * * *",
+        "wta": "02 15 * * *",
+        "goodreads": "07 15 * * *",
+        "substack": "12 15 * * *",
+        "justwatch": "17 15 * * *",
+        "ticketmaster": "22 15 * * *",
+        "songkick": "27 15 * * *",
+        "scryfall": "32 15 * * *",
+        "itchio": "37 15 * * *",
+        "shopify": "42 15 * * *",
+        "etsy": "47 15 * * *",
+        "shopee": "52 15 * * *",
+        "shein": "57 15 * * *",
+        "craigslist": "02 16 * * *",
+        "levelsfyi": "07 16 * * *",
+        "sec": "12 16 * * *",
+        "trustpilot": "17 16 * * *",
+        "producthunt": "22 16 * * *",
+        "bluesky": "27 16 * * *",
+        "serebii": "32 16 * * *",
+        "psa": "37 16 * * *",
+        "pokedata": "42 16 * * *",
+        "mtggoldfish": "47 16 * * *",
+        "openf1": "52 16 * * *",
+        "nascar": "57 16 * * *",
+        "spothero": "02 17 * * *",
+        "hemmings": "07 17 * * *",
+        "seatgeek": "12 17 * * *",
+        "stubhub": "17 17 * * *",
+        "costco": "22 17 * * *",
+        "aliexpress": "27 17 * * *",
+        "mercari": "32 17 * * *",
+        "shop-app": "37 17 * * *",
+        "kroger": "42 17 * * *",
+        "firstdibs": "47 17 * * *",
+        "ikea": "52 17 * * *",
+        "vinted": "57 17 * * *",
+        "epicgames": "02 18 * * *",
     }
     try:
         sync_cron = sync_schedules[platform]
@@ -647,10 +1185,44 @@ def _values(config: dict[str, Any], operations: list[dict[str, Any]]) -> dict[st
         raise ValueError(f"no daily contract sync schedule is configured for {platform}") from error
     catalog = _operation_catalog(operations)
     oidc_dispatch_input, oidc_validation_job = _npm_oidc_validation_values(platform)
+    if platform == "jobs":
+        client_runtime = "These clients call Crawlora's hosted API to read public job boards."
+        javascript_runtime = "Requests retrieve public job board data through the hosted API."
+        python_runtime = " to retrieve public job board data."
+        affiliation = "Crawlora operates independently of the job board providers."
+        javascript_affiliation = affiliation
+        python_affiliation = affiliation
+        usage_affiliation = affiliation
+    elif platform in {"web", "datasets"}:
+        client_runtime = {
+            "web": "Python and JavaScript helpers poll crawl jobs and scrape URL batches with bounded concurrency.",
+            "datasets": "Python and JavaScript helpers stream JSONL and CSV with checkpoints and support incremental sync.",
+        }[platform]
+        javascript_runtime = "Requests go to Crawlora's hosted API."
+        python_runtime = "."
+        affiliation = javascript_affiliation = python_affiliation = usage_affiliation = ""
+    else:
+        client_runtime = f"These clients call Crawlora's hosted API; they do not scrape {display} locally."
+        javascript_runtime = f"It does not run a browser or scrape {display} locally."
+        python_runtime = f"; the package does not run a browser or scrape\n{display} locally."
+        affiliation = f"Crawlora is independent from and not affiliated with or endorsed by {display} or its owners."
+        javascript_affiliation = f"Crawlora is independent from and not endorsed by {display} or its owners."
+        python_affiliation = f"Crawlora is independent from and not endorsed by\n{display} or its owners."
+        usage_affiliation = (
+            f"These clients do not run a browser or scrape {display} locally; "
+            f"Crawlora is independent from and not endorsed by {display} or its owners."
+        )
     return {
         "PLATFORM": platform,
         "CONTEXT7_LIBRARY": f"/crawlora-org/crawlora-{platform}",
         "DISPLAY_NAME": display,
+        "CLIENT_RUNTIME": client_runtime,
+        "JAVASCRIPT_RUNTIME": javascript_runtime,
+        "PYTHON_RUNTIME": python_runtime,
+        "PYTHON_AFFILIATION": python_affiliation,
+        "AFFILIATION": affiliation,
+        "JAVASCRIPT_AFFILIATION": javascript_affiliation,
+        "USAGE_AFFILIATION": usage_affiliation,
         "API_PATH_PREFIX": str(config.get("api_path_prefix", "/" + platform + "/")),
         "CLASS_NAME": cls,
         "ASYNC_CLASS_NAME": async_cls,

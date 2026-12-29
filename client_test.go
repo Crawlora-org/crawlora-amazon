@@ -26,8 +26,13 @@ func TestGeneratedClientRequestAndAllowlist(t *testing.T) {
 			if got := r.URL.Query().Get("language"); got != "en_US" {
 				t.Errorf("query value = %q", got)
 			}
-			if false && len(r.URL.Query()["language"]) != 2 {
-				t.Errorf("array query values = %#v", r.URL.Query()["language"])
+			if false {
+				if got := r.URL.Query().Get("language"); got != "" {
+					t.Errorf("array query value = %q, want %q", got, "")
+				}
+				if false && len(r.URL.Query()["language"]) != 2 {
+					t.Errorf("array query values = %#v", r.URL.Query()["language"])
+				}
 			}
 		}
 		if "language" != "" && !strings.Contains(r.URL.RawQuery, "language=en_US") {
@@ -40,21 +45,21 @@ func TestGeneratedClientRequestAndAllowlist(t *testing.T) {
 	client := NewClient("test-key")
 	client.BaseURL = server.URL + "/api/v1"
 	client.HTTPClient = server.Client()
-	got, err := client.Call(context.Background(), "amazon-product", Params{"asin": "folder/item", "language": "en_US", "currency": "USD"})
+	got, err := client.Call(context.Background(), "amazon-product", Params{"asin": "folder/item", "language": "en_US", "currency": "USD", "marketplace": "us"})
 	if err != nil {
 		t.Fatal(err)
 	}
 	if got.(map[string]any)["ok"] != true {
 		t.Fatalf("JSON result = %#v", got)
 	}
-	if OperationCount != 5 || len(OperationIDs()) != OperationCount {
+	if OperationCount != 11 || len(OperationIDs()) != OperationCount {
 		t.Fatalf("operation count = %d IDs=%d", OperationCount, len(OperationIDs()))
 	}
 	if _, err := client.Call(context.Background(), "unselected-operation", nil); err == nil || !strings.Contains(err.Error(), "unknown") {
 		t.Fatalf("unselected operation error = %v", err)
 	}
 	if "language" != "" {
-		if _, err := client.Call(context.Background(), "amazon-product", Params{"asin": "folder/item", "language": "__invalid_enum__", "currency": "__invalid_enum__"}); err == nil || !strings.Contains(err.Error(), "invalid value") {
+		if _, err := client.Call(context.Background(), "amazon-product", Params{"asin": "folder/item", "language": "__invalid_enum__", "currency": "__invalid_enum__", "marketplace": "__invalid_enum__"}); err == nil || !strings.Contains(err.Error(), "invalid value") {
 			t.Fatalf("invalid enum error = %v", err)
 		}
 	}
@@ -72,7 +77,7 @@ func TestGeneratedClientTextResponse(t *testing.T) {
 	client := NewClient("key")
 	client.BaseURL = server.URL + "/api/v1"
 	client.HTTPClient = server.Client()
-	got, err := client.Call(context.Background(), "amazon-product", Params{"asin": "folder/item", "language": "en_US", "currency": "USD", "responseType": "text"})
+	got, err := client.Call(context.Background(), "amazon-product", Params{"asin": "folder/item", "language": "en_US", "currency": "USD", "marketplace": "us", "responseType": "text"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -90,7 +95,7 @@ func TestGeneratedClientErrorsAndTimeout(t *testing.T) {
 		client := NewClient("key")
 		client.BaseURL = server.URL + "/api/v1"
 		client.HTTPClient = server.Client()
-		_, err := client.Call(context.Background(), "amazon-product", Params{"asin": "folder/item", "language": "en_US", "currency": "USD"})
+		_, err := client.Call(context.Background(), "amazon-product", Params{"asin": "folder/item", "language": "en_US", "currency": "USD", "marketplace": "us"})
 		if err == nil || !strings.Contains(err.Error(), "502") {
 			t.Fatalf("HTTP error = %v", err)
 		}
@@ -105,7 +110,7 @@ func TestGeneratedClientErrorsAndTimeout(t *testing.T) {
 		client.BaseURL = server.URL + "/api/v1"
 		client.HTTPClient = server.Client()
 		client.Timeout = 10 * time.Millisecond
-		_, err := client.Call(context.Background(), "amazon-product", Params{"asin": "folder/item", "language": "en_US", "currency": "USD"})
+		_, err := client.Call(context.Background(), "amazon-product", Params{"asin": "folder/item", "language": "en_US", "currency": "USD", "marketplace": "us"})
 		if err == nil {
 			t.Fatal("expected request timeout")
 		}

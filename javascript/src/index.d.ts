@@ -87,15 +87,27 @@ export class AmazonClient extends CrawloraClient {
   operation<I extends OperationId>(operationId: I, params: OperationParamsMap[I], options: CrawloraRequestOptions & { responseType: "stream" }): Promise<Response>;
   charts(params: OperationParamsMap["amazon-charts"], options: CrawloraRequestOptions & { responseType: "stream" }): Promise<Response>;
   chartsCategories(params: OperationParamsMap["amazon-charts-categories"], options: CrawloraRequestOptions & { responseType: "stream" }): Promise<Response>;
+  deals(params?: OperationParamsMap["amazon-deals"], options?: CrawloraRequestOptions & { responseType: "stream" }): Promise<Response>;
   product(params: OperationParamsMap["amazon-product"], options: CrawloraRequestOptions & { responseType: "stream" }): Promise<Response>;
-  search(params: OperationParamsMap["amazon-search"], options: CrawloraRequestOptions & { responseType: "stream" }): Promise<Response>;
+  productOffers(params: OperationParamsMap["amazon-product-offers"], options: CrawloraRequestOptions & { responseType: "stream" }): Promise<Response>;
+  search(params?: OperationParamsMap["amazon-search"], options?: CrawloraRequestOptions & { responseType: "stream" }): Promise<Response>;
+  searchDepartments(params?: OperationParamsMap["amazon-search-departments"], options?: CrawloraRequestOptions & { responseType: "stream" }): Promise<Response>;
+  searchFilters(params?: OperationParamsMap["amazon-search-filters"], options?: CrawloraRequestOptions & { responseType: "stream" }): Promise<Response>;
+  seller(params: OperationParamsMap["amazon-seller"], options: CrawloraRequestOptions & { responseType: "stream" }): Promise<Response>;
+  sellerFeedback(params: OperationParamsMap["amazon-seller-feedback"], options: CrawloraRequestOptions & { responseType: "stream" }): Promise<Response>;
   suggest(params: OperationParamsMap["amazon-suggest"], options: CrawloraRequestOptions & { responseType: "stream" }): Promise<Response>;
   request<I extends OperationId>(operationId: I, params: OperationParamsMap[I], options: CrawloraRequestOptions & { responseType: "text" }): Promise<string>;
   operation<I extends OperationId>(operationId: I, params: OperationParamsMap[I], options: CrawloraRequestOptions & { responseType: "text" }): Promise<string>;
   charts(params: OperationParamsMap["amazon-charts"], options: CrawloraRequestOptions & { responseType: "text" }): Promise<string>;
   chartsCategories(params: OperationParamsMap["amazon-charts-categories"], options: CrawloraRequestOptions & { responseType: "text" }): Promise<string>;
+  deals(params?: OperationParamsMap["amazon-deals"], options?: CrawloraRequestOptions & { responseType: "text" }): Promise<string>;
   product(params: OperationParamsMap["amazon-product"], options: CrawloraRequestOptions & { responseType: "text" }): Promise<string>;
-  search(params: OperationParamsMap["amazon-search"], options: CrawloraRequestOptions & { responseType: "text" }): Promise<string>;
+  productOffers(params: OperationParamsMap["amazon-product-offers"], options: CrawloraRequestOptions & { responseType: "text" }): Promise<string>;
+  search(params?: OperationParamsMap["amazon-search"], options?: CrawloraRequestOptions & { responseType: "text" }): Promise<string>;
+  searchDepartments(params?: OperationParamsMap["amazon-search-departments"], options?: CrawloraRequestOptions & { responseType: "text" }): Promise<string>;
+  searchFilters(params?: OperationParamsMap["amazon-search-filters"], options?: CrawloraRequestOptions & { responseType: "text" }): Promise<string>;
+  seller(params: OperationParamsMap["amazon-seller"], options: CrawloraRequestOptions & { responseType: "text" }): Promise<string>;
+  sellerFeedback(params: OperationParamsMap["amazon-seller-feedback"], options: CrawloraRequestOptions & { responseType: "text" }): Promise<string>;
   suggest(params: OperationParamsMap["amazon-suggest"], options: CrawloraRequestOptions & { responseType: "text" }): Promise<string>;
 
   request<I extends OperationId>(operationId: I, params: OperationParamsMap[I], options: CrawloraRequestOptions & { responseType: "stream" }): Promise<Response>;
@@ -104,8 +116,14 @@ export class AmazonClient extends CrawloraClient {
   operation<I extends OperationId>(operationId: I, ...args: OperationRequestArgs<I>): Promise<OperationResponseMap[I]>;
   charts(...args: OperationRequestArgs<"amazon-charts">): Promise<OperationResponseMap["amazon-charts"]>;
   chartsCategories(...args: OperationRequestArgs<"amazon-charts-categories">): Promise<OperationResponseMap["amazon-charts-categories"]>;
+  deals(...args: OperationRequestArgs<"amazon-deals">): Promise<OperationResponseMap["amazon-deals"]>;
   product(...args: OperationRequestArgs<"amazon-product">): Promise<OperationResponseMap["amazon-product"]>;
+  productOffers(...args: OperationRequestArgs<"amazon-product-offers">): Promise<OperationResponseMap["amazon-product-offers"]>;
   search(...args: OperationRequestArgs<"amazon-search">): Promise<OperationResponseMap["amazon-search"]>;
+  searchDepartments(...args: OperationRequestArgs<"amazon-search-departments">): Promise<OperationResponseMap["amazon-search-departments"]>;
+  searchFilters(...args: OperationRequestArgs<"amazon-search-filters">): Promise<OperationResponseMap["amazon-search-filters"]>;
+  seller(...args: OperationRequestArgs<"amazon-seller">): Promise<OperationResponseMap["amazon-seller"]>;
+  sellerFeedback(...args: OperationRequestArgs<"amazon-seller-feedback">): Promise<OperationResponseMap["amazon-seller-feedback"]>;
   suggest(...args: OperationRequestArgs<"amazon-suggest">): Promise<OperationResponseMap["amazon-suggest"]>;
 }
 export { AmazonClient as Client };

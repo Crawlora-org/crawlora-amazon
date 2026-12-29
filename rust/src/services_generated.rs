@@ -30,6 +30,8 @@ pub struct AmazonChartsParams {
     pub node: Option<String>,
     #[serde(rename = "page", skip_serializing_if = "Option::is_none")]
     pub page: Option<i64>,
+    #[serde(rename = "marketplace", skip_serializing_if = "Option::is_none")]
+    pub marketplace: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, serde::Serialize)]
@@ -40,6 +42,32 @@ pub struct AmazonChartsCategoriesParams {
     pub department: Option<String>,
     #[serde(rename = "node", skip_serializing_if = "Option::is_none")]
     pub node: Option<String>,
+    #[serde(rename = "marketplace", skip_serializing_if = "Option::is_none")]
+    pub marketplace: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct AmazonDealsParams {
+    #[serde(rename = "department", skip_serializing_if = "Option::is_none")]
+    pub department: Option<String>,
+    #[serde(rename = "brands", skip_serializing_if = "Option::is_none")]
+    pub brands: Option<String>,
+    #[serde(rename = "min_price", skip_serializing_if = "Option::is_none")]
+    pub min_price: Option<f64>,
+    #[serde(rename = "max_price", skip_serializing_if = "Option::is_none")]
+    pub max_price: Option<f64>,
+    #[serde(rename = "min_discount", skip_serializing_if = "Option::is_none")]
+    pub min_discount: Option<i64>,
+    #[serde(rename = "max_discount", skip_serializing_if = "Option::is_none")]
+    pub max_discount: Option<i64>,
+    #[serde(rename = "min_rating", skip_serializing_if = "Option::is_none")]
+    pub min_rating: Option<String>,
+    #[serde(rename = "prime", skip_serializing_if = "Option::is_none")]
+    pub prime: Option<String>,
+    #[serde(rename = "page", skip_serializing_if = "Option::is_none")]
+    pub page: Option<i64>,
+    #[serde(rename = "marketplace", skip_serializing_if = "Option::is_none")]
+    pub marketplace: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, serde::Serialize)]
@@ -50,22 +78,108 @@ pub struct AmazonProductParams {
     pub language: Option<String>,
     #[serde(rename = "currency", skip_serializing_if = "Option::is_none")]
     pub currency: Option<String>,
+    #[serde(rename = "marketplace", skip_serializing_if = "Option::is_none")]
+    pub marketplace: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct AmazonProductOffersParams {
+    #[serde(rename = "asin", skip_serializing_if = "Option::is_none")]
+    pub asin: Option<String>,
+    #[serde(rename = "condition", skip_serializing_if = "Option::is_none")]
+    pub condition: Option<String>,
+    #[serde(rename = "prime", skip_serializing_if = "Option::is_none")]
+    pub prime: Option<bool>,
+    #[serde(rename = "free_shipping", skip_serializing_if = "Option::is_none")]
+    pub free_shipping: Option<bool>,
+    #[serde(rename = "page", skip_serializing_if = "Option::is_none")]
+    pub page: Option<i64>,
+    #[serde(rename = "marketplace", skip_serializing_if = "Option::is_none")]
+    pub marketplace: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, serde::Serialize)]
 pub struct AmazonSearchParams {
     #[serde(rename = "k", skip_serializing_if = "Option::is_none")]
     pub k: Option<String>,
+    #[serde(rename = "department", skip_serializing_if = "Option::is_none")]
+    pub department: Option<String>,
+    #[serde(rename = "node", skip_serializing_if = "Option::is_none")]
+    pub node: Option<String>,
+    #[serde(rename = "refinements", skip_serializing_if = "Option::is_none")]
+    pub refinements: Option<String>,
+    #[serde(rename = "min_price", skip_serializing_if = "Option::is_none")]
+    pub min_price: Option<f64>,
+    #[serde(rename = "max_price", skip_serializing_if = "Option::is_none")]
+    pub max_price: Option<f64>,
+    #[serde(rename = "seller_id", skip_serializing_if = "Option::is_none")]
+    pub seller_id: Option<String>,
     #[serde(rename = "s", skip_serializing_if = "Option::is_none")]
     pub s: Option<String>,
     #[serde(rename = "page", skip_serializing_if = "Option::is_none")]
     pub page: Option<i64>,
+    #[serde(rename = "marketplace", skip_serializing_if = "Option::is_none")]
+    pub marketplace: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct AmazonSearchDepartmentsParams {
+    #[serde(rename = "marketplace", skip_serializing_if = "Option::is_none")]
+    pub marketplace: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct AmazonSearchFiltersParams {
+    #[serde(rename = "k", skip_serializing_if = "Option::is_none")]
+    pub k: Option<String>,
+    #[serde(rename = "department", skip_serializing_if = "Option::is_none")]
+    pub department: Option<String>,
+    #[serde(rename = "node", skip_serializing_if = "Option::is_none")]
+    pub node: Option<String>,
+    #[serde(rename = "refinements", skip_serializing_if = "Option::is_none")]
+    pub refinements: Option<String>,
+    #[serde(rename = "min_price", skip_serializing_if = "Option::is_none")]
+    pub min_price: Option<f64>,
+    #[serde(rename = "max_price", skip_serializing_if = "Option::is_none")]
+    pub max_price: Option<f64>,
+    #[serde(rename = "seller_id", skip_serializing_if = "Option::is_none")]
+    pub seller_id: Option<String>,
+    #[serde(rename = "s", skip_serializing_if = "Option::is_none")]
+    pub s: Option<String>,
+    #[serde(rename = "marketplace", skip_serializing_if = "Option::is_none")]
+    pub marketplace: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct AmazonSellerParams {
+    #[serde(rename = "seller_id", skip_serializing_if = "Option::is_none")]
+    pub seller_id: Option<String>,
+    #[serde(rename = "marketplace", skip_serializing_if = "Option::is_none")]
+    pub marketplace: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct AmazonSellerFeedbackParams {
+    #[serde(rename = "seller_id", skip_serializing_if = "Option::is_none")]
+    pub seller_id: Option<String>,
+    #[serde(rename = "rating", skip_serializing_if = "Option::is_none")]
+    pub rating: Option<String>,
+    #[serde(rename = "period", skip_serializing_if = "Option::is_none")]
+    pub period: Option<String>,
+    #[serde(rename = "page", skip_serializing_if = "Option::is_none")]
+    pub page: Option<i64>,
+    #[serde(rename = "marketplace", skip_serializing_if = "Option::is_none")]
+    pub marketplace: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, serde::Serialize)]
 pub struct AmazonSuggestParams {
     #[serde(rename = "keyword", skip_serializing_if = "Option::is_none")]
     pub keyword: Option<String>,
+    #[serde(rename = "department", skip_serializing_if = "Option::is_none")]
+    pub department: Option<String>,
+    #[serde(rename = "marketplace", skip_serializing_if = "Option::is_none")]
+    pub marketplace: Option<String>,
 }
 
 #[derive(Clone)]
@@ -93,15 +207,67 @@ impl AmazonApi {
             .await
     }
 
+    pub async fn deals(&self, params: AmazonDealsParams) -> Result<ApiResponse, Error> {
+        self.inner
+            .call("amazon-deals", &params, RequestOptions::default())
+            .await
+    }
+
     pub async fn product(&self, params: AmazonProductParams) -> Result<ApiResponse, Error> {
         self.inner
             .call("amazon-product", &params, RequestOptions::default())
             .await
     }
 
+    pub async fn product_offers(
+        &self,
+        params: AmazonProductOffersParams,
+    ) -> Result<ApiResponse, Error> {
+        self.inner
+            .call("amazon-product-offers", &params, RequestOptions::default())
+            .await
+    }
+
     pub async fn search(&self, params: AmazonSearchParams) -> Result<ApiResponse, Error> {
         self.inner
             .call("amazon-search", &params, RequestOptions::default())
+            .await
+    }
+
+    pub async fn search_departments(
+        &self,
+        params: AmazonSearchDepartmentsParams,
+    ) -> Result<ApiResponse, Error> {
+        self.inner
+            .call(
+                "amazon-search-departments",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
+    }
+
+    pub async fn search_filters(
+        &self,
+        params: AmazonSearchFiltersParams,
+    ) -> Result<ApiResponse, Error> {
+        self.inner
+            .call("amazon-search-filters", &params, RequestOptions::default())
+            .await
+    }
+
+    pub async fn seller(&self, params: AmazonSellerParams) -> Result<ApiResponse, Error> {
+        self.inner
+            .call("amazon-seller", &params, RequestOptions::default())
+            .await
+    }
+
+    pub async fn seller_feedback(
+        &self,
+        params: AmazonSellerFeedbackParams,
+    ) -> Result<ApiResponse, Error> {
+        self.inner
+            .call("amazon-seller-feedback", &params, RequestOptions::default())
             .await
     }
 

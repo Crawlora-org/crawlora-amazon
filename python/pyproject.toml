@@ -4,10 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "crawlora-amazon"
-version = "0.1.3"
-description = "Python client for Crawlora's hosted Amazon API. Access product search, suggestions, product details, and chart/category discovery."
+version = "0.2.0"
+description = "Python client for Crawlora's hosted Amazon API. Access product search and filters, suggestions, departments, product details and offers, charts and categories, deals, seller profiles, and seller feedback."
 readme = "README.md"
-keywords = ["crawlora", "api-client", "sdk", "web-scraping", "scraping-api", "amazon", "amazon-api", "amazon-scraper", "amazon-data", "amazon-product-search", "amazon-suggestions", "amazon-product-details", "amazon-chart-category-discovery"]
+keywords = ["crawlora", "api-client", "sdk", "web-scraping", "scraping-api", "amazon", "amazon-api", "amazon-scraper", "amazon-data", "amazon-product-search-filters", "amazon-suggestions", "amazon-departments", "amazon-product-details-offers", "amazon-charts-categories", "amazon-deals", "amazon-seller-profiles", "amazon-seller-feedback"]
 requires-python = ">=3.10"
 license = "MIT"
 license-files = ["LICENSE"]

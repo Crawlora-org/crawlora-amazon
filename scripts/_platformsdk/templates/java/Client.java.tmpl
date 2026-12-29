@@ -32,7 +32,7 @@ public final class Client implements AutoCloseable {
         Map<String, Operation> operations = new LinkedHashMap<>();
 {{operation_rows}}
         OPERATIONS = Collections.unmodifiableMap(operations);
-    }
+    }{{operation_chunk_methods}}
 
     private final String apiKey;
     private final String baseUrl;
@@ -69,10 +69,11 @@ public final class Client implements AutoCloseable {
         if (operation == null) throw new IllegalArgumentException("unknown {{display_name}} operation: " + operationId);
         Map<String, ?> values = params == null ? Map.of() : params;
         boolean post = operation.method().equals("POST");
+        boolean hasBodyParam = !operation.bodyParam().isEmpty();
         Set<String> unknown = new TreeSet<>(values.keySet());
         unknown.removeAll(operation.params().keySet());
         // POST operations take their JSON body under the body parameter name or "body".
-        if (post) {
+        if (hasBodyParam) {
             unknown.remove("body");
             unknown.remove(operation.bodyParam());
         }
@@ -103,13 +104,15 @@ public final class Client implements AutoCloseable {
                 .timeout(timeout)
                 .header("x-api-key", apiKey)
                 .header("Accept", acceptHeader(operation));
-        if (post) {
+        if (hasBodyParam) {
             Object body = values.get(operation.bodyParam());
             if (body == null) body = values.get("body");
             if (body == null) throw new IllegalArgumentException("missing request body for " + operationId);
             String payload = body instanceof String text ? text : Json.write(body);
             builder.header("Content-Type", "application/json")
                     .POST(HttpRequest.BodyPublishers.ofString(payload, StandardCharsets.UTF_8));
+        } else if (post) {
+            builder.POST(HttpRequest.BodyPublishers.noBody());
         } else {
             builder.GET();
         }

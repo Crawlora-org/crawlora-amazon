@@ -119,11 +119,11 @@ def _operation_literal(operation: dict[str, Any]) -> str:
 
 
 def _check_supported(operation_id: str, definition: dict[str, Any]) -> None:
-    """Platform clients send GET requests and POST requests with a JSON body."""
+    """Platform clients send GET requests and POST requests with an optional JSON body."""
     method = definition["method"]
     if method == "GET":
         return
-    if method != "POST" or not definition.get("bodyParam") or definition.get("formParams"):
+    if method != "POST" or definition.get("formParams"):
         raise ValueError(f"Go platform clients support GET and JSON-body POST only: {operation_id}")
 
 
@@ -156,7 +156,16 @@ def emit(root: Path, config: dict, spec: dict, assets: Path) -> None:
     }
     if not get_meta:
         raise ValueError("the sliced specification contains no GET operations")
-    from .documentation import public_api_summary
+    from .documentation import _model_example_call, public_api_summary
+
+    if example := _model_example_call(platform, model):
+        sample_operation, example_params = example
+        sample_params = "Params{" + ", ".join(
+            f"{_go_string(name)}: {_go_value(value)}" for name, value in example_params.items()
+        ) + "}"
+    else:
+        sample_operation = next(iter(get_meta))
+        sample_params = _sample_params(get_meta[sample_operation]["params"])
 
     values = {
         "platform": platform,
@@ -171,8 +180,8 @@ def emit(root: Path, config: dict, spec: dict, assets: Path) -> None:
         "user_agent": f"crawlora-{platform}-go/{version}",
         "version_json": _go_string(version),
         "user_agent_json": _go_string(f"crawlora-{platform}-go/{version}"),
-        "sample_operation": next(iter(get_meta)),
-        "sample_params": _sample_params(get_meta[next(iter(get_meta))]["params"]),
+        "sample_operation": sample_operation,
+        "sample_params": sample_params,
     }
 
     operations = []
@@ -211,24 +220,37 @@ def emit(root: Path, config: dict, spec: dict, assets: Path) -> None:
     invalid_enum_params = []
     path_values = {}
     query_name = ""
-    query_value = ""
+    query_value: Any = ""
     query_check_name = ""
     query_check_value = ""
     query_array = False
+    query_array_expected = ""
+    query_array_multi = False
     invalid_enum_name = ""
     for param in test_meta["params"]:
         location = param.get("in")
         if location not in {"path", "query"}:
             continue
+        enum_values = param.get("enum") or param.get("items", {}).get("enum") or []
         if location == "path":
             value: Any = "folder/item"
             path_values[param["name"]] = value
-        elif param.get("enum"):
-            value = param["enum"][0]
         elif param.get("type") == "array":
-            value = ["one", "two"]
+            value = [str(enum_values[0]), str(enum_values[-1])] if enum_values else ["one", "two"]
             if not query_array:
-                query_name, query_value, query_array = param["name"], "one", True
+                query_name, query_array = param["name"], True
+                collection_format = param.get("collectionFormat", "csv")
+                separator = {"csv": ",", "ssv": " ", "tsv": "\t", "pipes": "|"}.get(collection_format)
+                if collection_format == "multi":
+                    query_array_expected = value[0]
+                    query_array_multi = True
+                elif separator is not None:
+                    query_array_expected = separator.join(value)
+                else:
+                    query_array_expected = value[0]
+                query_value = query_array_expected
+        elif enum_values:
+            value = enum_values[0]
         elif param.get("type") == "integer":
             value = 1
         elif param.get("type") == "number":
@@ -240,12 +262,13 @@ def emit(root: Path, config: dict, spec: dict, assets: Path) -> None:
         if location == "query" and not query_check_name and isinstance(value, str):
             query_check_name, query_check_value = param["name"], value
         if location == "query" and not query_name:
-            query_name, query_value = param["name"], str(value if not isinstance(value, list) else value[0])
+            query_name, query_value = param["name"], value if not isinstance(value, list) else value[0]
         test_params.append(f"{_go_string(str(param['name']))}: {_go_value(value)}")
-        invalid_value = "__invalid_enum__" if location == "query" and param.get("enum") else value
+        invalid_value = value
+        if location == "query" and enum_values:
+            invalid_value = ["__invalid_enum__"] if isinstance(value, list) else "__invalid_enum__"
+            invalid_enum_name = invalid_enum_name or _go_string(str(param["name"]))
         invalid_enum_params.append(f"{_go_string(str(param['name']))}: {_go_value(invalid_value)}")
-        if location == "query" and param.get("enum") and not invalid_enum_name:
-            invalid_enum_name = _go_string(str(param["name"]))
     expected_path = test_meta["path"]
     for name, value in path_values.items():
         expected_path = expected_path.replace("{" + name + "}", urllib.parse.quote(value, safe=""))
@@ -256,15 +279,22 @@ def emit(root: Path, config: dict, spec: dict, assets: Path) -> None:
     values["invalid_enum_name"] = invalid_enum_name or '""'
     values["fixture_path"] = expected_path.lstrip("/")
     values["query_name"] = _go_string(query_name)
-    values["query_value"] = _go_string(query_value)
+    values["query_value"] = (
+        _go_string(query_value) if isinstance(query_value, str) else f"fmt.Sprint({_go_value(query_value)})"
+    )
     values["query_array"] = "true" if query_array else "false"
+    values["query_array_expected"] = _go_string(query_array_expected)
+    values["query_array_multi"] = "true" if query_array_multi else "false"
     values["query_check_name"] = _go_string(query_check_name)
     values["query_check_encoded"] = _go_string(
         urllib.parse.quote(query_check_name, safe="") + "=" + urllib.parse.quote_plus(query_check_value, safe="")
         if query_check_name else ""
     )
     values["text_operation"] = _go_string(test_operation_id)
-    values["text_params"] = values["request_params"][:-1] + ', "responseType": "text"}'
+    if values["request_params"] == "Params{}":
+        values["text_params"] = 'Params{"responseType": "text"}'
+    else:
+        values["text_params"] = values["request_params"][:-1] + ', "responseType": "text"}'
     values["search_operation"] = _go_string(test_operation_id)
     for source, target in (("go.mod.tmpl", "go.mod"), ("client.go.tmpl", "client.go"), ("operations.go.tmpl", "operations.go"), ("README.md.tmpl", "README.md"), ("client_test.go.tmpl", "client_test.go")):
         (root / target).write_text(_replace((templates / source).read_text(), values), encoding="utf-8")
