@@ -115,10 +115,12 @@ ModelAmazonSearchFiltersResponseDoc = TypedDict('ModelAmazonSearchFiltersRespons
 }, total=False)
 
 ModelAmazonSearchFilters = TypedDict('ModelAmazonSearchFilters', {
+    'ads': NotRequired[list[ModelAmazonSearchAd]],
     'categories': NotRequired[list[ModelAmazonSearchCategory]],
     'currency': NotRequired[str],
     'filters': NotRequired[list[ModelAmazonSearchFilterGroup]],
     'price_range': NotRequired[ModelAmazonPriceRange],
+    'product_rows': NotRequired[list[ModelAmazonSearchProductRow]],
     'sorts': NotRequired[list[ModelAmazonSearchSortOption]],
     'source_url': NotRequired[str],
     'total_results': NotRequired[int],
@@ -128,6 +130,32 @@ ModelAmazonSearchSortOption = TypedDict('ModelAmazonSearchSortOption', {
     'is_selected': NotRequired[bool],
     'name': NotRequired[str],
     'value': NotRequired[str],
+}, total=False)
+
+ModelAmazonSearchProductRow = TypedDict('ModelAmazonSearchProductRow', {
+    'after_result': NotRequired[int],
+    'products': NotRequired[list[ModelAmazonSearchResponseItem]],
+    'title': NotRequired[str],
+}, total=False)
+
+ModelAmazonSearchResponseItem = TypedDict('ModelAmazonSearchResponseItem', {
+    'asin': NotRequired[str],
+    'badges': NotRequired[list[str]],
+    'coupon': NotRequired[str],
+    'currency': NotRequired[str],
+    'delivery': NotRequired[str],
+    'image': NotRequired[str],
+    'is_free_delivery': NotRequired[bool],
+    'is_sponsored': NotRequired[bool],
+    'link': NotRequired[str],
+    'list_price': NotRequired[float],
+    'more_choice': NotRequired[str],
+    'number_of_bought_in_last_month': NotRequired[int],
+    'price': NotRequired[float],
+    'rating': NotRequired[float],
+    'review_count': NotRequired[int],
+    'title': NotRequired[str],
+    'unit_price': NotRequired[str],
 }, total=False)
 
 ModelAmazonPriceRange = TypedDict('ModelAmazonPriceRange', {
@@ -154,6 +182,28 @@ ModelAmazonSearchCategory = TypedDict('ModelAmazonSearchCategory', {
     'node': NotRequired[str],
 }, total=False)
 
+ModelAmazonSearchAd = TypedDict('ModelAmazonSearchAd', {
+    'brand': NotRequired[str],
+    'headline': NotRequired[str],
+    'image': NotRequired[str],
+    'link': NotRequired[str],
+    'logo': NotRequired[str],
+    'position': NotRequired[Literal['top', 'results', 'bottom']],
+    'products': NotRequired[list[ModelAmazonSearchAdProduct]],
+    'type': NotRequired[Literal['brand', 'video']],
+    'video': NotRequired[str],
+}, total=False)
+
+ModelAmazonSearchAdProduct = TypedDict('ModelAmazonSearchAdProduct', {
+    'asin': NotRequired[str],
+    'image': NotRequired[str],
+    'link': NotRequired[str],
+    'list_price': NotRequired[float],
+    'price': NotRequired[float],
+    'rating': NotRequired[float],
+    'title': NotRequired[str],
+}, total=False)
+
 ModelAmazonSearchDepartmentsResponseDoc = TypedDict('ModelAmazonSearchDepartmentsResponseDoc', {
     'code': NotRequired[int],
     'data': NotRequired[list[ModelAmazonSearchDepartment]],
@@ -169,26 +219,6 @@ ModelAmazonSearchResponseDoc = TypedDict('ModelAmazonSearchResponseDoc', {
     'code': NotRequired[int],
     'data': NotRequired[list[ModelAmazonSearchResponseItem]],
     'msg': NotRequired[str],
-}, total=False)
-
-ModelAmazonSearchResponseItem = TypedDict('ModelAmazonSearchResponseItem', {
-    'asin': NotRequired[str],
-    'badges': NotRequired[list[str]],
-    'coupon': NotRequired[str],
-    'currency': NotRequired[str],
-    'delivery': NotRequired[str],
-    'image': NotRequired[str],
-    'is_free_delivery': NotRequired[bool],
-    'is_sponsored': NotRequired[bool],
-    'link': NotRequired[str],
-    'list_price': NotRequired[float],
-    'more_choice': NotRequired[str],
-    'number_of_bought_in_last_month': NotRequired[int],
-    'price': NotRequired[float],
-    'rating': NotRequired[float],
-    'review_count': NotRequired[int],
-    'title': NotRequired[str],
-    'unit_price': NotRequired[str],
 }, total=False)
 
 ModelAmazonProductOffersResponseDoc = TypedDict('ModelAmazonProductOffersResponseDoc', {
@@ -276,6 +306,8 @@ ModelAmazonProduct = TypedDict('ModelAmazonProduct', {
     'seller_link': NotRequired[str],
     'seller_name': NotRequired[str],
     'ships_from': NotRequired[str],
+    'subscribe_price': NotRequired[float],
+    'subscribe_price_lowest': NotRequired[float],
     'title': NotRequired[str],
     'variants': NotRequired[list[ModelAmazonProductVariant]],
 }, total=False)

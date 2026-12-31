@@ -90,10 +90,12 @@ export interface ModelAmazonSearchFiltersResponseDoc {
 }
 
 export interface ModelAmazonSearchFilters {
+  "ads"?: Array<ModelAmazonSearchAd>;
   "categories"?: Array<ModelAmazonSearchCategory>;
   "currency"?: string;
   "filters"?: Array<ModelAmazonSearchFilterGroup>;
   "price_range"?: ModelAmazonPriceRange;
+  "product_rows"?: Array<ModelAmazonSearchProductRow>;
   "sorts"?: Array<ModelAmazonSearchSortOption>;
   "source_url"?: string;
   "total_results"?: number;
@@ -103,6 +105,32 @@ export interface ModelAmazonSearchSortOption {
   "is_selected"?: boolean;
   "name"?: string;
   "value"?: string;
+}
+
+export interface ModelAmazonSearchProductRow {
+  "after_result"?: number;
+  "products"?: Array<ModelAmazonSearchResponseItem>;
+  "title"?: string;
+}
+
+export interface ModelAmazonSearchResponseItem {
+  "asin"?: string;
+  "badges"?: Array<string>;
+  "coupon"?: string;
+  "currency"?: string;
+  "delivery"?: string;
+  "image"?: string;
+  "is_free_delivery"?: boolean;
+  "is_sponsored"?: boolean;
+  "link"?: string;
+  "list_price"?: number;
+  "more_choice"?: string;
+  "number_of_bought_in_last_month"?: number;
+  "price"?: number;
+  "rating"?: number;
+  "review_count"?: number;
+  "title"?: string;
+  "unit_price"?: string;
 }
 
 export interface ModelAmazonPriceRange {
@@ -129,6 +157,28 @@ export interface ModelAmazonSearchCategory {
   "node"?: string;
 }
 
+export interface ModelAmazonSearchAd {
+  "brand"?: string;
+  "headline"?: string;
+  "image"?: string;
+  "link"?: string;
+  "logo"?: string;
+  "position"?: "top" | "results" | "bottom";
+  "products"?: Array<ModelAmazonSearchAdProduct>;
+  "type"?: "brand" | "video";
+  "video"?: string;
+}
+
+export interface ModelAmazonSearchAdProduct {
+  "asin"?: string;
+  "image"?: string;
+  "link"?: string;
+  "list_price"?: number;
+  "price"?: number;
+  "rating"?: number;
+  "title"?: string;
+}
+
 export interface ModelAmazonSearchDepartmentsResponseDoc {
   "code"?: number;
   "data"?: Array<ModelAmazonSearchDepartment>;
@@ -144,26 +194,6 @@ export interface ModelAmazonSearchResponseDoc {
   "code"?: number;
   "data"?: Array<ModelAmazonSearchResponseItem>;
   "msg"?: string;
-}
-
-export interface ModelAmazonSearchResponseItem {
-  "asin"?: string;
-  "badges"?: Array<string>;
-  "coupon"?: string;
-  "currency"?: string;
-  "delivery"?: string;
-  "image"?: string;
-  "is_free_delivery"?: boolean;
-  "is_sponsored"?: boolean;
-  "link"?: string;
-  "list_price"?: number;
-  "more_choice"?: string;
-  "number_of_bought_in_last_month"?: number;
-  "price"?: number;
-  "rating"?: number;
-  "review_count"?: number;
-  "title"?: string;
-  "unit_price"?: string;
 }
 
 export interface ModelAmazonProductOffersResponseDoc {
@@ -251,6 +281,8 @@ export interface ModelAmazonProduct {
   "seller_link"?: string;
   "seller_name"?: string;
   "ships_from"?: string;
+  "subscribe_price"?: number;
+  "subscribe_price_lowest"?: number;
   "title"?: string;
   "variants"?: Array<ModelAmazonProductVariant>;
 }

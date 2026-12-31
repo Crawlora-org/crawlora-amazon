@@ -349,7 +349,7 @@
           "type": "string"
         },
         "delivery": {
-          "description": "Delivery terms. More than one when a faster option is sold separately. They are for an address in the country on uk, de, fr, it, es, jp, sg and au, and for the location Amazon assumes elsewhere.",
+          "description": "Delivery terms. More than one when a faster option is sold separately. They are for an address in the country on us, uk, de, fr, it, es, jp, sg and au, and for the location Amazon assumes elsewhere.",
           "items": {
             "$ref": "#/definitions/amazon.OfferDelivery"
           },
@@ -565,7 +565,7 @@
           "type": "string"
         },
         "delivery": {
-          "description": "Delivery promise shown on the page. It is for an address in the country on uk, de, fr, it, es, jp, sg and au, and for the location Amazon assumes elsewhere. Omitted when there is none.",
+          "description": "Delivery promise shown on the page. It is for an address in the country on us, uk, de, fr, it, es, jp, sg and au, and for the location Amazon assumes elsewhere. Omitted when there is none.",
           "example": "FREE delivery Saturday, January 2 on orders shipped by Amazon over $35",
           "type": "string"
         },
@@ -643,7 +643,7 @@
           "type": "string"
         },
         "price": {
-          "description": "Current price of the product.",
+          "description": "Current price for a one-time purchase. 0 when the page offers none, for example when the product is sold by subscription only.",
           "example": 189,
           "type": "number"
         },
@@ -712,6 +712,16 @@
           "description": "Who sends the item, when the page names it apart from the seller. Omitted otherwise.",
           "example": "Amazon",
           "type": "string"
+        },
+        "subscribe_price": {
+          "description": "Price with a Subscribe & Save subscription. Omitted when the page offers none.",
+          "example": 179.55,
+          "type": "number"
+        },
+        "subscribe_price_lowest": {
+          "description": "Lowest price with a subscription, for customers who get five or more products in one delivery. Omitted when it is not below `subscribe_price`.",
+          "example": 160.65,
+          "type": "number"
         },
         "title": {
           "description": "Product title as shown on the Amazon product page.",
@@ -879,6 +889,107 @@
       },
       "type": "object"
     },
+    "amazon.SearchAd": {
+      "properties": {
+        "brand": {
+          "description": "Advertised brand. Omitted when the ad does not state it as text, which is so for most video ads.",
+          "example": "Sony",
+          "type": "string"
+        },
+        "headline": {
+          "description": "Text of the ad. Omitted for video ads and banners without text.",
+          "example": "Escape the noise. Own the style.",
+          "type": "string"
+        },
+        "image": {
+          "description": "Large picture of a banner below the results.",
+          "example": "https://m.media-amazon.com/images/S/al-na-9d5791cf-3faf/banner.jpg",
+          "type": "string"
+        },
+        "link": {
+          "description": "Page the ad leads to: the brand's store on Amazon or a product.",
+          "example": "https://www.amazon.com/stores/page/228B9B34-8BDB-4C70-B93C-E463E0AAA9DA",
+          "type": "string"
+        },
+        "logo": {
+          "description": "Brand logo. Omitted when the ad has none, which is so for video ads.",
+          "example": "https://m.media-amazon.com/images/S/al-na-9d5791cf-3faf/logo.jpg",
+          "type": "string"
+        },
+        "position": {
+          "description": "Where the ad is: `top` above the results, `results` between them, `bottom` below them.",
+          "enum": [
+            "top",
+            "results",
+            "bottom"
+          ],
+          "example": "top",
+          "type": "string"
+        },
+        "products": {
+          "description": "Products shown in the ad. Empty for banners that show none.",
+          "items": {
+            "$ref": "#/definitions/amazon.SearchAdProduct"
+          },
+          "type": "array"
+        },
+        "type": {
+          "description": "`brand` for a brand's banner, `video` for a video ad of one product.",
+          "enum": [
+            "brand",
+            "video"
+          ],
+          "example": "brand",
+          "type": "string"
+        },
+        "video": {
+          "description": "Video file, for video ads and banners with a video.",
+          "example": "https://m.media-amazon.com/images/S/al-na-9d5791cf-3faf/video.mp4",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "amazon.SearchAdProduct": {
+      "properties": {
+        "asin": {
+          "description": "ASIN of the product.",
+          "example": "B09DT48V16",
+          "type": "string"
+        },
+        "image": {
+          "description": "Product picture.",
+          "example": "https://m.media-amazon.com/images/I/61uEvVoizoL.jpg",
+          "type": "string"
+        },
+        "link": {
+          "description": "Link of the product page.",
+          "example": "https://www.amazon.com/dp/B09DT48V16/",
+          "type": "string"
+        },
+        "list_price": {
+          "description": "Struck-through list price. Omitted when the ad shows none.",
+          "example": 35.99,
+          "type": "number"
+        },
+        "price": {
+          "description": "Price in the currency of the response. Omitted when the ad shows none.",
+          "example": 25.99,
+          "type": "number"
+        },
+        "rating": {
+          "description": "Star rating out of 5. Omitted when the ad shows none.",
+          "example": 4.4,
+          "type": "number"
+        },
+        "title": {
+          "description": "Title of the product. Omitted when the ad shows only its picture.",
+          "example": "Wireless Headphones",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "amazon.SearchCategory": {
       "properties": {
         "is_current": {
@@ -963,6 +1074,13 @@
     },
     "amazon.SearchFilters": {
       "properties": {
+        "ads": {
+          "description": "Brand banners and video ads around the results, in page order. Omitted when the page has none. Sponsored products in the result list are in amazon-search, marked `is_sponsored`.",
+          "items": {
+            "$ref": "#/definitions/amazon.SearchAd"
+          },
+          "type": "array"
+        },
         "categories": {
           "description": "Category list beside the results, from the widest to the narrowest. Empty when Amazon shows none.",
           "items": {
@@ -990,6 +1108,13 @@
           ],
           "description": "Price range offered by the page's price slider. Omitted when the page has none."
         },
+        "product_rows": {
+          "description": "Product rows between the results, such as \"New arrivals\", in page order. Omitted when the page has none. They are not search results: amazon-search does not return them.",
+          "items": {
+            "$ref": "#/definitions/amazon.SearchProductRow"
+          },
+          "type": "array"
+        },
         "sorts": {
           "description": "Sort orders offered for this search, usable as `s`.",
           "items": {
@@ -999,13 +1124,35 @@
         },
         "source_url": {
           "description": "Link of the result page the filters were read from.",
-          "example": "https://www.amazon.com/s?k=headphones",
+          "example": "https://www.amazon.com/-/en/s?k=headphones",
           "type": "string"
         },
         "total_results": {
           "description": "Amazon's own count of matching products. An estimate on large result sets.",
           "example": 12205,
           "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "amazon.SearchProductRow": {
+      "properties": {
+        "after_result": {
+          "description": "Number of search results on the page above the row.",
+          "example": 5,
+          "type": "integer"
+        },
+        "products": {
+          "description": "Products in the row, with the fields of a search result. They are usually ads, marked `is_sponsored`.",
+          "items": {
+            "$ref": "#/definitions/amazon.SearchResponseItem"
+          },
+          "type": "array"
+        },
+        "title": {
+          "description": "Heading of the row, in the language of the page.",
+          "example": "New arrivals",
+          "type": "string"
         }
       },
       "type": "object"
@@ -1038,7 +1185,7 @@
           "type": "string"
         },
         "delivery": {
-          "description": "Delivery promise shown on the card. It is for an address in the country on uk, de, fr, it, es, jp, sg and au, and for the location Amazon assumes elsewhere. Omitted when the card has none.",
+          "description": "Delivery promise shown on the card. It is for an address in the country on us, uk, de, fr, it, es, jp, sg and au, and for the location Amazon assumes elsewhere. Omitted when the card has none.",
           "example": "FREE delivery Fri, Jan 8 on $35 of items shipped by Amazon",
           "type": "string"
         },
@@ -2565,7 +2712,7 @@
         "consumes": [
           "application/json"
         ],
-        "description": "Returns what Amazon offers to narrow a search: the number of matches, sort orders, the category list, every filter group with its options (brand, rating, delivery, condition, seller and category-specific ones) and the price range. Each value can be passed to amazon-search. Takes the same parameters as amazon-search, so filters can be added step by step. Reads amazon.com by default; `marketplace` selects another of Amazon's 23 country sites, each with its own filters.",
+        "description": "Returns what Amazon offers to narrow a search: the number of matches, sort orders, the category list, every filter group with its options (brand, rating, delivery, condition, seller and category-specific ones) and the price range. Each value can be passed to amazon-search. Also returns the brand banners and video ads around the results in `ads`, and the product rows between the results in `product_rows`. Takes the same parameters as amazon-search, so filters can be added step by step. Reads amazon.com by default; `marketplace` selects another of Amazon's 23 country sites, each with its own filters.",
         "operationId": "amazon-search-filters",
         "parameters": [
           {

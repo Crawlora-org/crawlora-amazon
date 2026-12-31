@@ -6,10 +6,10 @@ from .operations import OPERATION_COUNT, OPERATION_IDS, PLATFORM
 
 Client = AmazonClient
 AsyncClient = AsyncAmazonClient
-__version__ = '0.2.0'
+__version__ = '0.3.0'
 DISPLAY_NAME = 'Amazon'
 PLATFORM = 'amazon'
-CONTRACT_REVISION = 'sha256:cb62b87feb9adfb530a31adf8d5cb49da94938bda2af00b39d0304704fb7b9ac'
+CONTRACT_REVISION = 'sha256:bf6cf094b2d94694fd49897c610e78cdcd44cb492ebd6fd3dbab9750909cc8c0'
 
 __all__ = [
     "AmazonClient", "AsyncAmazonClient", "Client", "AsyncClient",

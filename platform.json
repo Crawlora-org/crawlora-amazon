@@ -2,12 +2,12 @@
   "api_path_prefix": "/amazon/",
   "async_class_name": "AsyncAmazonClient",
   "class_name": "AmazonClient",
-  "contract_revision": "sha256:cb62b87feb9adfb530a31adf8d5cb49da94938bda2af00b39d0304704fb7b9ac",
+  "contract_revision": "sha256:bf6cf094b2d94694fd49897c610e78cdcd44cb492ebd6fd3dbab9750909cc8c0",
   "coverage_summary": "product search and filters, suggestions, departments, product details and offers, charts and categories, deals, seller profiles, and seller feedback",
   "display_name": "Amazon",
   "general_sdk_version": "1.46.0-sdk.1",
   "golang_module_name": "github.com/Crawlora-org/crawlora-amazon",
-  "golang_version": "0.2.0",
+  "golang_version": "0.3.0",
   "group_name": "amazon",
   "java_description": "Java client for Crawlora's hosted Amazon API. Access product search and filters, suggestions, departments, product details and offers, charts and categories, deals, seller profiles, and seller feedback. Requires a Crawlora API key.",
   "maven_artifact_id": "crawlora-amazon",
@@ -20,6 +20,13 @@
   "platform": "amazon",
   "python_name": "crawlora-amazon",
   "releases": [
+    {
+      "changes": [
+        "Updated operation contracts: amazon-product, amazon-product-offers, amazon-search, amazon-search-filters."
+      ],
+      "date": "2026-12-31",
+      "version": "0.3.0"
+    },
     {
       "changes": [
         "Added operations: amazon-deals, amazon-product-offers, amazon-search-departments, amazon-search-filters, amazon-seller, amazon-seller-feedback.",
@@ -64,6 +71,6 @@
   "ruby_history": "# Changelog\n\n## 0.2.0\n\n- Added operations: amazon-deals, amazon-product-offers, amazon-search-departments, amazon-search-filters, amazon-seller, amazon-seller-feedback.\n- Updated operation contracts: amazon-charts, amazon-charts-categories, amazon-product, amazon-search, amazon-suggest.\n\n## 0.1.1\n\n- Align generated Amazon client package versions for the next release.\n\n## 0.1.0\n\n- Initial focused Amazon Ruby client for Crawlora's hosted API.",
   "rust_crate_name": "crawlora-amazon",
   "rust_module_name": "crawlora_amazon",
-  "source_contract_sha256": "b5588ce396e4d7cc3eafde36789c3b21e67d0d08d510e2df62bcc4d7b54adb28",
-  "version": "0.2.0"
+  "source_contract_sha256": "7a230eda28d880eae999f2ab515fe1acddd0a2d0df5b4bc45e887b4f7fa3ce66",
+  "version": "0.3.0"
 }

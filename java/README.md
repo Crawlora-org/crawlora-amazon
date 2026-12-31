@@ -10,7 +10,7 @@ The official Java client for Crawlora's hosted Amazon API. It exposes 11 endpoin
 <dependency>
   <groupId>net.crawlora</groupId>
   <artifactId>crawlora-amazon</artifactId>
-  <version>0.2.0</version>
+  <version>0.3.0</version>
 </dependency>
 ```
 

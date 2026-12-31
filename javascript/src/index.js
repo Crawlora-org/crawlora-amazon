@@ -9,7 +9,7 @@ import {
 
 export class AmazonClient extends CrawloraClient {
   constructor(options = {}) {
-    super({ ...options, userAgent: options.userAgent ?? "crawlora-amazon-js/0.2.0" });
+    super({ ...options, userAgent: options.userAgent ?? "crawlora-amazon-js/0.3.0" });
     this["charts"] = (...args) => this.request("amazon-charts", ...args);
     this["chartsCategories"] = (...args) => this.request("amazon-charts-categories", ...args);
     this["deals"] = (...args) => this.request("amazon-deals", ...args);
@@ -33,5 +33,5 @@ export {
   CrawloraServerError
 };
 export { groups, operations, operationCount, OperationIds } from "./operations.js";
-export const VERSION = "0.2.0";
+export const VERSION = "0.3.0";
 export default AmazonClient;

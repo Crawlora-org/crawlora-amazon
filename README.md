@@ -10,7 +10,7 @@ Official Crawlora client packages for the hosted Amazon API. Access 11 API endpo
 - Python: [`crawlora-amazon`](python/README.md)
 - Go: [`github.com/Crawlora-org/crawlora-amazon`](go.mod)
 - Ruby: [`crawlora-amazon`](ruby/README.md)
-- Java: [`net.crawlora:crawlora-amazon:0.2.0`](java/README.md)
+- Java: [`net.crawlora:crawlora-amazon:0.3.0`](java/README.md)
 - PHP: [`crawlora/amazon`](php/README.md)
 - Rust: [`crawlora-amazon`](rust/README.md)
 
